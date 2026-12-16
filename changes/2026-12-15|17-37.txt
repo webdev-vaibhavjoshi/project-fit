@@ -1,0 +1,38 @@
+1. can we add datepicker in meal log screen? matched with our theme
+2. no landscape rotation
+3. do not show add meal card in meal log screen, because we already have inside the popup
+4. meallog top calender is not working, remove blue highlight click color
+5. add top padding in header, because status bar and header are overlapping slightly
+6. remove blue touch hightlight from all comps,
+7. use animations all across the apps, live animations, interactive animations on click, floating animations, bounce animations, fade animations, slide animations, zoom animations, graph animcations and etcs.
+8. use dark mode and light mode toggle
+9. create an onboarding flow, 
+10. rename add meal button to just add, in all screen
+11. add settings page, and move all settings into it.
+12. remove top add weight and meal buttons.
+13. use better placement for the add water button
+14. in steps show distance, active calories, burned calories, and etcs.
+15. in summary page add feature to re-arrange the dashboard cards. and should able to resize them and also expand and collapse them. and toggle on and off.
+
+
+
+# TASK:  notification system (UI only)
+
+## 2. Notification placement (Log entry sheet and app-wide)
+A) RESULT BANNER (replaces the bottom toast "Gemini estimated nutrition — review & tap Add."):
+- Inline, directly under the "Meal description + Estimate" row, above Category/Date. Full width of the form, radius 16px, padding 12px 14px.
+- bg var(--accent-tint), 1px border rgba(238,90,111,.25), sparkle icon in var(--accent-text), text var(--ink) 13px: "**Estimated by Gemini** · review the values, then tap Add".
+- Persistent: stays until user edits any estimated field, taps Add, or taps the close (x, 44px hit area). role="status", aria-live="polite". Slide/fade in 180ms (respect prefers-reduced-motion).
+B) AUTO-FILLED FIELD MARKERS: each field Gemini filled gets a 2px ring rgba(238,90,111,.55) and a small "AI" chip (bg var(--accent-tint), text #A8243F, 11px/600, top-right inside the input). Marker clears when that field is edited.
+C) TOASTS (transient, for everything else):
+- Position: TOP, centered, 16px side margin, top = env(safe-area-inset-top) + 8px, max-width 358px, z-index above sheets and scrim. NEVER at the bottom and never over form fields or the Add button.
+- Auto-dismiss 3s (errors 5s), swipe up or tap to dismiss, one at a time (queue the rest). role="status" (errors: role="alert").
+- Variants: Success = bg var(--ink), text var(--on-ink), icon check in #8DB3FF. Info = bg var(--ok-bg), text var(--ok-fg). Warning = bg var(--warn-bg), text var(--warn-fg). Error = bg var(--err-bg), text var(--err-fg), 1px border rgba(196,43,90,.25).
+- Copy: success "Added to Meal log" / error "Gemini couldn't estimate — try again" / warning "You're offline — using saved meals".
+- Pill radius, 14px/500 text, icon 18px, padding 12px 16px, shadow 0 8px 20px rgba(0,0,0,.18).
+
+## 3. Done when
+- No green/teal values remain (grep). Only tokens used in components.
+- Estimate result never covers any input at 360px and 390px widths.
+- Banner shows after Estimate, clears on edit/Add. Toast shows at top and auto-dismisses.
+- Lighthouse a11y >= 95. List changed files.

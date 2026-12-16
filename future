@@ -1,0 +1,2 @@
+5. using gemini, create an storage of added meals saparetly. like If I add "1 bwol of rice with 3 roties", it should store 1 bowl of rice nutrition saparetlyand 1 roti nutrition saparetly.
+6. show dropdown while typing the meal. like If I type "roti", it should show all the rotis that i have added before. dont show the big giant dropdown, it should be visible and easy to type
