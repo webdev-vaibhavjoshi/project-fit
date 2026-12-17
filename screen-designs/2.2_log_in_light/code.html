@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.2 · Log In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#1D46C4',
+        'light-on-primary': '#FFFFFF',
+        'light-protein': '#1D46C4',
+        'light-on-protein': '#FFFFFF',
+        'light-carbs': '#1F8A8A',
+        'light-on-carbs': '#121212',
+        'light-water': '#0E7C7B',
+        'light-on-water': '#FFFFFF',
+        'light-fat': '#D08A1D',
+        'light-on-fat': '#0E1B45',
+        'light-success': '#137A4B',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B25E09',
+        'light-on-warning': '#FFFFFF',
+        'light-danger': '#C62828',
+        'light-on-danger': '#FFFFFF',
+        'light-surface': '#F5F7FE',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#DBE4FB',
+        'light-surface-raised': '#FFFFFF',
+        'light-on-surface': '#0E1B45',
+        'light-on-surface-variant': '#3D4C75',
+        'light-text-muted': '#47557D',
+        'light-outline': '#B8C4E0',
+        'light-outline-variant': '#DCE3F5',
+        'light-bar-dot': '#FFFFFF',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#080F2E',
+        'dark-protein': '#7C9BFF',
+        'dark-on-protein': '#080F2E',
+        'dark-carbs': '#3CC4C0',
+        'dark-on-carbs': '#080F2E',
+        'dark-water': '#3CC4C0',
+        'dark-on-water': '#080F2E',
+        'dark-fat': '#EBB04E',
+        'dark-on-fat': '#080F2E',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#080F2E',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#080F2E',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#080F2E',
+        'dark-surface': '#080F2E',
+        'dark-surface-container-low': '#0E1842',
+        'dark-surface-container': '#122566',
+        'dark-surface-raised': '#162B75',
+        'dark-on-surface': '#F4F5F7',
+        'dark-on-surface-variant': '#B8C2DC',
+        'dark-text-muted': '#A6B4D6',
+        'dark-outline': '#2C3E7A',
+        'dark-outline-variant': '#1D2C61',
+        'dark-bar-dot': '#080F2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '22px',
+        'lg': '28px',
+        'card': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-row': '12px',
+        'gutter-panel': '14px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'card-pad': '22px',
+        'gutter-lg': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['54px', { lineHeight: '54px', letterSpacing: '-1.62px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>/**
+ * Single source of truth for [AppName] mock data (UI-only, no schema/API changes).
+ * All screens read from window.APP_MOCK_DATA so numbers stay 100% consistent.
+ */
+window.APP_MOCK_DATA = {
+  appName: '[AppName]',
+  version: '2.0.0',
+  dateLabel: 'Wed, Dec 16, 2026',
+  user: {
+    name: 'Aarav Patel',
+    initials: 'AP',
+    sex: 'Male',
+    dob: '1994-05-14',
+    heightCm: 176,
+    activityLevel: 'Moderately active',
+    dietPreference: 'Vegetarian',
+    cuisineFocus: 'Gujarati / Indian',
+  },
+  goals: {
+    caloriesMin: 2294,
+    caloriesMax: 2502,
+    proteinG: 126,
+    carbsG: 305,
+    fatG: 75,
+    waterL: 3.65,
+    steps: 10400,
+    startWeightKg: 104.25,
+    currentWeightKg: 104.25,
+    targetWeightKg: 70.0,
+    weeklyPaceMinKg: 0.52,
+    weeklyPaceMaxKg: 1.04,
+    projectedGoalDate: 'Sep 24, 2027',
+  },
+  today: {
+    mealsCount: 2,
+    caloriesEaten: 940,
+    caloriesLeft: 1354,
+    caloriesBurned: 2711,
+    activeBurn: 417,
+    netBalance: -1771,
+    proteinG: 26,
+    carbsG: 140,
+    fatG: 32,
+    waterL: 3.0,
+    waterPct: 82,
+    steps: 7000,
+    stepsPct: 67,
+    distanceKm: 5.32,
+    activeMin: 70,
+    streakDays: 5,
+    bestStreakDays: 12,
+  },
+  meals: [
+    {
+      id: 'm1',
+      slot: 'Lunch',
+      time: '1:15 PM',
+      title: '4 bhakhri with 150g moong daal sabji',
+      p: 18,
+      c: 82,
+      f: 14,
+      kcal: 520,
+      confidence: 'High',
+      items: [
+        { name: 'Wheat bhakhri (4 pcs)', p: 10, c: 58, f: 11, kcal: 371 },
+        { name: 'Moong daal sabji (150g)', p: 8, c: 24, f: 3, kcal: 149 },
+      ],
+    },
+    {
+      id: 'm2',
+      slot: 'Breakfast',
+      time: '8:30 AM',
+      title: '1 cup gujarati tea with 3 bhakhri',
+      p: 8,
+      c: 58,
+      f: 18,
+      kcal: 420,
+      confidence: 'High',
+      items: [
+        { name: 'Gujarati masala chai (1 cup)', p: 2, c: 12, f: 4, kcal: 92 },
+        { name: 'Wheat bhakhri (3 pcs)', p: 6, c: 46, f: 14, kcal: 328 },
+      ],
+    },
+  ],
+  waterEntries: [
+    { id: 'w1', time: '2:10 PM', ml: 500, label: 'Steel bottle' },
+    { id: 'w2', time: '11:45 AM', ml: 1000, label: 'Morning hydration' },
+    { id: 'w3', time: '9:00 AM', ml: 750, label: 'After walk' },
+    { id: 'w4', time: '7:15 AM', ml: 750, label: 'Wake-up water' },
+  ],
+  weightEntries: [
+    { id: 'wt1', date: '16 Wed', kg: 104.25, delta: 0.0 },
+    { id: 'wt2', date: '15 Tue', kg: 104.25, delta: 0.0 },
+  ],
+  steps7d: [
+    { day: 'Thu', steps: 8100 },
+    { day: 'Fri', steps: 9600 },
+    { day: 'Sat', steps: 6400 },
+    { day: 'Sun', steps: 10600 },
+    { day: 'Mon', steps: 8900 },
+    { day: 'Tue', steps: 9400 },
+    { day: 'Today', steps: 7000 },
+  ],
+  foodLibrary: [
+    { name: 'Wheat bhakhri (1 pc, 45g)', p: 3, c: 15, f: 4, kcal: 108, category: 'Favorites' },
+    { name: 'Methi thepla (1 pc, 35g)', p: 3, c: 14, f: 4, kcal: 104, category: 'Favorites' },
+    { name: 'Phulka roti (1 pc, 30g)', p: 3, c: 15, f: 1, kcal: 81, category: 'Recents' },
+    { name: 'Dal tadka (1 katori, 150g)', p: 7, c: 18, f: 5, kcal: 145, category: 'Recents' },
+    { name: 'Paneer bhurji (150g)', p: 21, c: 6, f: 18, kcal: 270, category: 'My foods' },
+    { name: 'Buttermilk / Chaas (1 glass, 250ml)', p: 3, c: 5, f: 2, kcal: 50, category: 'My foods' },
+  ],
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --page-bg: linear-gradient(160deg, #DBE4FB, #F5F7FE);
+      --text: #0E1B45;
+      --text-muted: #47557D;
+      --surface: rgba(255,255,255,0.82);
+      --surface-border: rgba(255,255,255,0.95);
+      --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.70), 0 20px 40px rgba(20,30,50,0.10);
+      --control: rgba(255,255,255,0.80);
+      --panel: rgba(20,30,40,0.045);
+      --panel-border: rgba(20,30,40,0.09);
+      --primary: #1D46C4;
+      --primary-fg: #FFFFFF;
+    }
+    [data-theme="dark"] {
+      --page-bg: linear-gradient(160deg, #122566, #080F2E);
+      --text: #F4F5F7;
+      --text-muted: #A6B4D6;
+      --surface: rgba(255,255,255,0.08);
+      --surface-border: rgba(255,255,255,0.14);
+      --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 24px 48px rgba(0,0,0,0.40);
+      --control: rgba(255,255,255,0.08);
+      --panel: rgba(255,255,255,0.06);
+      --panel-border: rgba(255,255,255,0.14);
+      --primary: #7C9BFF;
+      --primary-fg: #080F2E;
+    }
+    body { background: var(--page-bg); color: var(--text); }
+    .cobalt-card { background: var(--surface); border: 1px solid var(--surface-border); box-shadow: var(--surface-shadow); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%); }
+    .cobalt-control { background: var(--control); border: 1px solid var(--surface-border); }
+    .cobalt-panel { background: var(--panel); border: 1px solid var(--panel-border); }
+    .cobalt-header-title { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; }
+  </style>
+</head>
+<body class="min-h-[884px] font-body antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <main class="min-h-[884px] w-full max-w-[430px] min-w-[360px] mx-auto px-page-margin pt-6 pb-10 flex flex-col justify-between gap-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-md">
+      <header class="flex items-center gap-3">
+        <button type="button" aria-label="Back" class="cobalt-control w-11 h-11 rounded-full flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+        </button>
+        <div>
+          <h1 class="cobalt-header-title">Welcome back</h1>
+          <p class="font-body text-body-sm" style="color: var(--text-muted);">Log in to your [AppName] account</p>
+        </div>
+      </header>
+
+      <form class="cobalt-card rounded-card p-card-pad flex flex-col gap-4" onsubmit="return false;">
+        <div class="flex flex-col gap-1">
+          <label for="li-email" class="font-label text-label-sm font-medium" style="color: var(--text-muted);">Email address</label>
+          <input id="li-email" type="email" value="aarav@example.com" class="cobalt-panel rounded px-3.5 min-h-[44px] font-body text-body-md border">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="li-pass" class="font-label text-label-sm font-medium" style="color: var(--text-muted);">Password</label>
+          <div class="relative flex items-center">
+            <input id="li-pass" type="password" value="Cobalt2026!" class="cobalt-panel rounded pl-3.5 pr-16 min-h-[44px] w-full font-body text-body-md border">
+            <button type="button" id="toggle-pw" class="absolute right-1 min-h-[44px] px-3 font-label text-label-sm font-semibold" style="color: var(--primary);">Show</button>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" class="min-h-[44px] px-2 font-label text-label-sm font-semibold" style="color: var(--primary);">Forgot password?</button>
+        </div>
+        <button type="submit" class="w-full min-h-[48px] rounded-full font-label text-label-lg font-semibold active:scale-95 transition-transform" style="background: var(--primary); color: var(--primary-fg);">Log in</button>
+      </form>
+    </div>
+
+    <div class="flex flex-col items-center gap-2">
+      <button type="button" class="min-h-[44px] font-label text-label-sm font-semibold" style="color: var(--primary);">Continue without account</button>
+      <p class="font-body text-body-sm" style="color: var(--text-muted);">New here? <span class="font-semibold" style="color: var(--text);">Create an account</span></p>
+    </div>
+  </main>
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    const pw = document.getElementById('li-pass');
+    const btn = document.getElementById('toggle-pw');
+    btn.addEventListener('click', () => {
+      const show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Hide' : 'Show';
+    });
+  </script>
+
+
+</body></html>

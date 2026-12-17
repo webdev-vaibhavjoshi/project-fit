@@ -1,6 +1,7 @@
 # System Architecture
 
 ## 1. High-Level Topology
+
 NutriTrack AI is an **offline-first mobile application** (`apps/mobile`, React + Capacitor Android/PWA) backed by a **Fastify + MySQL 8.4 sync & auth service** (`apps/api`) and a shared contract package (`packages/shared`).
 
 ```mermaid
@@ -16,6 +17,7 @@ flowchart LR
 ```
 
 ## 2. Mobile Layer Boundaries (`apps/mobile/src/`)
+
 - `app/` — Router (`react-router-dom`), QueryClient, ThemeProvider, Auth/Lock gate, Sync orchestrator.
 - `features/<name>/` — Domain slices: `auth`, `onboarding`, `today`, `meals`, `body`, `insights`, `foods`, `settings`, `system`.
   - Inside each feature: `screens -> hooks -> services -> repositories -> db`.
@@ -25,11 +27,13 @@ flowchart LR
 - `sync/` — Outbox dispatcher, pull cursor processor, network/lifecycle listeners, Capacitor background runner.
 
 ## 3. Backend Layer Boundaries (`apps/api/src/`)
+
 - `plugins/` — Helmet, CORS allowlist, Rate-limit, Zod type provider, Auth JWT verifier, Error mapper.
 - `modules/<domain>/` — `routes.ts -> service.ts -> repository.ts`.
 - `db/` — Kysely MySQL 8.4 pool, versioned migrations, `change_log` writer inside transactions.
 
 ## 4. Shared Package (`packages/shared/src/`)
+
 - `schemas/` — Zod schemas & TypeScript DTOs for auth, profile, goals, foods, meals, body logs, sync push/pull, backup/export.
 - `nutrition/` — Mifflin-St Jeor target calculator, macro validation (`4P + 4C + 9F`), fuzzy matcher utilities.
 - `errors/` — `AppError` class and canonical `ErrorCode` enum.

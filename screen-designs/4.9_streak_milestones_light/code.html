@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4.9 · Streak &amp; Milestones</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#1D46C4',
+        'light-on-primary': '#FFFFFF',
+        'light-protein': '#1D46C4',
+        'light-on-protein': '#FFFFFF',
+        'light-carbs': '#1F8A8A',
+        'light-on-carbs': '#121212',
+        'light-water': '#0E7C7B',
+        'light-on-water': '#FFFFFF',
+        'light-fat': '#D08A1D',
+        'light-on-fat': '#0E1B45',
+        'light-success': '#137A4B',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B25E09',
+        'light-on-warning': '#FFFFFF',
+        'light-danger': '#C62828',
+        'light-on-danger': '#FFFFFF',
+        'light-surface': '#F5F7FE',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#DBE4FB',
+        'light-surface-raised': '#FFFFFF',
+        'light-on-surface': '#0E1B45',
+        'light-on-surface-variant': '#3D4C75',
+        'light-text-muted': '#47557D',
+        'light-outline': '#B8C4E0',
+        'light-outline-variant': '#DCE3F5',
+        'light-bar-dot': '#FFFFFF',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#080F2E',
+        'dark-protein': '#7C9BFF',
+        'dark-on-protein': '#080F2E',
+        'dark-carbs': '#3CC4C0',
+        'dark-on-carbs': '#080F2E',
+        'dark-water': '#3CC4C0',
+        'dark-on-water': '#080F2E',
+        'dark-fat': '#EBB04E',
+        'dark-on-fat': '#080F2E',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#080F2E',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#080F2E',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#080F2E',
+        'dark-surface': '#080F2E',
+        'dark-surface-container-low': '#0E1842',
+        'dark-surface-container': '#122566',
+        'dark-surface-raised': '#162B75',
+        'dark-on-surface': '#F4F5F7',
+        'dark-on-surface-variant': '#B8C2DC',
+        'dark-text-muted': '#A6B4D6',
+        'dark-outline': '#2C3E7A',
+        'dark-outline-variant': '#1D2C61',
+        'dark-bar-dot': '#080F2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '22px',
+        'lg': '28px',
+        'card': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-row': '12px',
+        'gutter-panel': '14px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'card-pad': '22px',
+        'gutter-lg': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['54px', { lineHeight: '54px', letterSpacing: '-1.62px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --page-bg: linear-gradient(160deg, #DBE4FB, #F5F7FE);
+      --text: #0E1B45;
+      --text-muted: #47557D;
+      --surface: rgba(255,255,255,0.82);
+      --surface-border: rgba(255,255,255,0.95);
+      --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.70), 0 20px 40px rgba(20,30,50,0.10);
+      --control: rgba(255,255,255,0.80);
+      --panel: rgba(20,30,40,0.045);
+      --panel-border: rgba(20,30,40,0.09);
+      --primary: #1D46C4;
+      --primary-fg: #FFFFFF;
+      --success: #137A4B;
+    }
+    [data-theme="dark"] {
+      --page-bg: linear-gradient(160deg, #122566, #080F2E);
+      --text: #F4F5F7;
+      --text-muted: #A6B4D6;
+      --surface: rgba(255,255,255,0.08);
+      --surface-border: rgba(255,255,255,0.14);
+      --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 24px 48px rgba(0,0,0,0.40);
+      --control: rgba(255,255,255,0.08);
+      --panel: rgba(255,255,255,0.06);
+      --panel-border: rgba(255,255,255,0.14);
+      --primary: #7C9BFF;
+      --primary-fg: #080F2E;
+      --success: #4ADE80;
+    }
+    body { background: var(--page-bg); color: var(--text); }
+    .cobalt-card { background: var(--surface); border: 1px solid var(--surface-border); box-shadow: var(--surface-shadow); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%); }
+    .cobalt-control { background: var(--control); border: 1px solid var(--surface-border); }
+    .cobalt-panel { background: var(--panel); border: 1px solid var(--panel-border); }
+    .cobalt-header-title { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; }
+    .cobalt-hero-num { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.03em; }
+  </style>
+</head>
+<body class="min-h-[884px] font-body antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] w-full max-w-[430px] min-w-[360px] mx-auto px-page-margin pt-6 pb-12 flex flex-col gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="flex items-center gap-3">
+      <button type="button" aria-label="Back" class="cobalt-control w-11 h-11 rounded-full flex items-center justify-center shrink-0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+      </button>
+      <div>
+        <h1 class="cobalt-header-title">Streak</h1>
+        <p class="font-body text-body-sm" style="color: var(--text-muted);">Consistency milestones</p>
+      </div>
+    </header>
+
+    <section class="rounded-card p-card-pad text-white flex items-center justify-between" style="background: var(--primary); color: var(--primary-fg);">
+      <div>
+        <span class="font-label text-label-sm uppercase tracking-wider opacity-85">Current streak</span>
+        <p class="cobalt-hero-num tabular-nums mt-1">5 days</p>
+        <p class="font-body text-body-sm mt-1 opacity-90">Best streak: 12 days</p>
+      </div>
+      <div class="w-14 h-14 rounded-full flex items-center justify-center" style="background: rgba(255,255,255,0.18);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+      </div>
+    </section>
+
+    <section class="cobalt-card rounded-card p-card-pad flex flex-col gap-2.5">
+      <h2 class="font-title text-title-md">Milestones</h2>
+      <div class="cobalt-panel rounded-md p-3.5 flex items-center justify-between">
+        <div><p class="font-title text-title-md">First 3-day streak</p><p class="font-body text-body-sm" style="color: var(--text-muted);">Log at least 1 entry for 3 days</p></div>
+        <span class="px-2.5 py-1 rounded-full font-label text-label-sm font-semibold text-white" style="background: var(--success);">Earned</span>
+      </div>
+      <div class="cobalt-panel rounded-md p-3.5 flex items-center justify-between">
+        <div><p class="font-title text-title-md">7-day steady week</p><p class="font-body text-body-sm" style="color: var(--text-muted);">2 more days to unlock</p></div>
+        <span class="cobalt-control px-2.5 py-1 rounded-full font-label text-label-sm tabular-nums" style="color: var(--text-muted);">5 / 7</span>
+      </div>
+      <div class="cobalt-panel rounded-md p-3.5 flex items-center justify-between">
+        <div><p class="font-title text-title-md">30-day habit</p><p class="font-body text-body-sm" style="color: var(--text-muted);">Keep logging at your own pace</p></div>
+        <span class="cobalt-control px-2.5 py-1 rounded-full font-label text-label-sm tabular-nums" style="color: var(--text-muted);">5 / 30</span>
+      </div>
+    </section>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  </script>
+
+
+</body></html>

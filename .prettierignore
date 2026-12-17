@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+coverage
+playwright-report
+test-results
+screen-designs
+apps/mobile/android
+*.tsbuildinfo
+*.apk
+*.aab
+pnpm-lock.yaml

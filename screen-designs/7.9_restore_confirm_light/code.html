@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7.9 · Restore Confirm</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#1D46C4',
+        'light-on-primary': '#FFFFFF',
+        'light-protein': '#1D46C4',
+        'light-on-protein': '#FFFFFF',
+        'light-carbs': '#1F8A8A',
+        'light-on-carbs': '#121212',
+        'light-water': '#0E7C7B',
+        'light-on-water': '#FFFFFF',
+        'light-fat': '#D08A1D',
+        'light-on-fat': '#0E1B45',
+        'light-success': '#137A4B',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B25E09',
+        'light-on-warning': '#FFFFFF',
+        'light-danger': '#C62828',
+        'light-on-danger': '#FFFFFF',
+        'light-surface': '#F5F7FE',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#DBE4FB',
+        'light-surface-raised': '#FFFFFF',
+        'light-on-surface': '#0E1B45',
+        'light-on-surface-variant': '#3D4C75',
+        'light-text-muted': '#47557D',
+        'light-outline': '#B8C4E0',
+        'light-outline-variant': '#DCE3F5',
+        'light-bar-dot': '#FFFFFF',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#080F2E',
+        'dark-protein': '#7C9BFF',
+        'dark-on-protein': '#080F2E',
+        'dark-carbs': '#3CC4C0',
+        'dark-on-carbs': '#080F2E',
+        'dark-water': '#3CC4C0',
+        'dark-on-water': '#080F2E',
+        'dark-fat': '#EBB04E',
+        'dark-on-fat': '#080F2E',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#080F2E',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#080F2E',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#080F2E',
+        'dark-surface': '#080F2E',
+        'dark-surface-container-low': '#0E1842',
+        'dark-surface-container': '#122566',
+        'dark-surface-raised': '#162B75',
+        'dark-on-surface': '#F4F5F7',
+        'dark-on-surface-variant': '#B8C2DC',
+        'dark-text-muted': '#A6B4D6',
+        'dark-outline': '#2C3E7A',
+        'dark-outline-variant': '#1D2C61',
+        'dark-bar-dot': '#080F2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '22px',
+        'lg': '28px',
+        'card': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-row': '12px',
+        'gutter-panel': '14px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'card-pad': '22px',
+        'gutter-lg': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['54px', { lineHeight: '54px', letterSpacing: '-1.62px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --page-bg: linear-gradient(160deg, #DBE4FB, #F5F7FE);
+      --text: #0E1B45;
+      --text-muted: #47557D;
+      --surface: rgba(255,255,255,0.92);
+      --surface-border: rgba(255,255,255,0.95);
+      --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.70), 0 20px 40px rgba(20,30,50,0.12);
+      --control: rgba(255,255,255,0.85);
+      --panel: rgba(20,30,40,0.045);
+      --panel-border: rgba(20,30,40,0.09);
+      --primary: #1D46C4;
+      --primary-fg: #FFFFFF;
+    }
+    [data-theme="dark"] {
+      --page-bg: linear-gradient(160deg, #122566, #080F2E);
+      --text: #F4F5F7;
+      --text-muted: #A6B4D6;
+      --surface: rgba(14,24,66,0.94);
+      --surface-border: rgba(255,255,255,0.14);
+      --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 24px 48px rgba(0,0,0,0.45);
+      --control: rgba(255,255,255,0.08);
+      --panel: rgba(255,255,255,0.06);
+      --panel-border: rgba(255,255,255,0.14);
+      --primary: #7C9BFF;
+      --primary-fg: #080F2E;
+    }
+    body { background: var(--page-bg); color: var(--text); }
+    .cobalt-card { background: var(--surface); border: 1px solid var(--surface-border); box-shadow: var(--surface-shadow); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%); }
+    .cobalt-control { background: var(--control); border: 1px solid var(--surface-border); }
+    .cobalt-panel { background: var(--panel); border: 1px solid var(--panel-border); }
+    .cobalt-header-title { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
+  </style>
+</head>
+<body class="min-h-[884px] font-body antialiased flex flex-col justify-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[430px] min-w-[360px] mx-auto px-3 pb-3 pt-10">
+    <section class="cobalt-card rounded-card p-card-pad flex flex-col gap-4">
+      <div class="w-10 h-1 rounded-full mx-auto" style="background: var(--panel-border);"></div>
+      <h1 class="cobalt-header-title">Restore backup?</h1>
+      <p class="font-body text-body-sm" style="color: var(--text-muted);">File: <strong>backup-2026-12-14.json</strong> (42 meals, 14 weight logs)</p>
+
+      <button type="button" class="cobalt-control rounded-md p-3.5 text-left border-2" style="border-color: var(--primary);">
+        <p class="font-title text-title-md">Merge with existing logs</p>
+        <p class="font-body text-body-sm" style="color: var(--text-muted);">Keeps today’s entries and adds missing history.</p>
+      </button>
+
+      <button type="button" class="cobalt-panel rounded-md p-3.5 text-left">
+        <p class="font-title text-title-md">Replace all local data</p>
+        <p class="font-body text-body-sm" style="color: var(--text-muted);">Overwrites current device logs with this backup.</p>
+      </button>
+
+      <div class="flex gap-2">
+        <button type="button" class="cobalt-control flex-1 min-h-[48px] rounded-full font-label text-label-lg font-semibold">Cancel</button>
+        <button type="button" class="flex-1 min-h-[48px] rounded-full font-label text-label-lg font-semibold" style="background: var(--primary); color: var(--primary-fg);">Restore</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  </script>
+
+
+</body></html>

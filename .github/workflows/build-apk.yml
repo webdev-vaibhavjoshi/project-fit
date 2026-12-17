@@ -3,7 +3,7 @@ name: Build Android Debug APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches: [main]
 
 jobs:
   build-apk:
@@ -11,25 +11,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.29.0
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
 
-      - name: Install dependencies & build web bundle
+      - name: Install & build mobile bundle
         run: |
-          npm ci
-          npm test
-          npm run build
-          npx cap sync android
+          pnpm install --frozen-lockfile
+          pnpm check
+          pnpm --filter @nutritrack/mobile build
+          pnpm --filter @nutritrack/mobile cap:sync
 
       - name: Build Android Debug APK
-        working-directory: android
+        working-directory: apps/mobile/android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -38,4 +42,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: NutriTrackAI-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk

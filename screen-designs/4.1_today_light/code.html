@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today · [AppName]</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#1D46C4',
+        'light-on-primary': '#FFFFFF',
+        'light-protein': '#1D46C4',
+        'light-on-protein': '#FFFFFF',
+        'light-carbs': '#1F8A8A',
+        'light-on-carbs': '#121212',
+        'light-water': '#0E7C7B',
+        'light-on-water': '#FFFFFF',
+        'light-fat': '#D08A1D',
+        'light-on-fat': '#0E1B45',
+        'light-success': '#137A4B',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B25E09',
+        'light-on-warning': '#FFFFFF',
+        'light-danger': '#C62828',
+        'light-on-danger': '#FFFFFF',
+        'light-surface': '#F5F7FE',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#DBE4FB',
+        'light-surface-raised': '#FFFFFF',
+        'light-on-surface': '#0E1B45',
+        'light-on-surface-variant': '#3D4C75',
+        'light-text-muted': '#47557D',
+        'light-outline': '#B8C4E0',
+        'light-outline-variant': '#DCE3F5',
+        'light-bar-dot': '#FFFFFF',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#080F2E',
+        'dark-protein': '#7C9BFF',
+        'dark-on-protein': '#080F2E',
+        'dark-carbs': '#3CC4C0',
+        'dark-on-carbs': '#080F2E',
+        'dark-water': '#3CC4C0',
+        'dark-on-water': '#080F2E',
+        'dark-fat': '#EBB04E',
+        'dark-on-fat': '#080F2E',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#080F2E',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#080F2E',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#080F2E',
+        'dark-surface': '#080F2E',
+        'dark-surface-container-low': '#0E1842',
+        'dark-surface-container': '#122566',
+        'dark-surface-raised': '#162B75',
+        'dark-on-surface': '#F4F5F7',
+        'dark-on-surface-variant': '#B8C2DC',
+        'dark-text-muted': '#A6B4D6',
+        'dark-outline': '#2C3E7A',
+        'dark-outline-variant': '#1D2C61',
+        'dark-bar-dot': '#080F2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '22px',
+        'lg': '28px',
+        'card': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-row': '12px',
+        'gutter-panel': '14px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'card-pad': '22px',
+        'gutter-lg': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['54px', { lineHeight: '54px', letterSpacing: '-1.62px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>/**
+ * Single source of truth for [AppName] mock data (UI-only, no schema/API changes).
+ * All screens read from window.APP_MOCK_DATA so numbers stay 100% consistent.
+ */
+window.APP_MOCK_DATA = {
+  appName: '[AppName]',
+  version: '2.0.0',
+  dateLabel: 'Wed, Dec 16, 2026',
+  user: {
+    name: 'Aarav Patel',
+    initials: 'AP',
+    sex: 'Male',
+    dob: '1994-05-14',
+    heightCm: 176,
+    activityLevel: 'Moderately active',
+    dietPreference: 'Vegetarian',
+    cuisineFocus: 'Gujarati / Indian',
+  },
+  goals: {
+    caloriesMin: 2294,
+    caloriesMax: 2502,
+    proteinG: 126,
+    carbsG: 305,
+    fatG: 75,
+    waterL: 3.65,
+    steps: 10400,
+    startWeightKg: 104.25,
+    currentWeightKg: 104.25,
+    targetWeightKg: 70.0,
+    weeklyPaceMinKg: 0.52,
+    weeklyPaceMaxKg: 1.04,
+    projectedGoalDate: 'Sep 24, 2027',
+  },
+  today: {
+    mealsCount: 2,
+    caloriesEaten: 940,
+    caloriesLeft: 1354,
+    caloriesBurned: 2711,
+    activeBurn: 417,
+    netBalance: -1771,
+    proteinG: 26,
+    carbsG: 140,
+    fatG: 32,
+    waterL: 3.0,
+    waterPct: 82,
+    steps: 7000,
+    stepsPct: 67,
+    distanceKm: 5.32,
+    activeMin: 70,
+    streakDays: 5,
+    bestStreakDays: 12,
+  },
+  meals: [
+    {
+      id: 'm1',
+      slot: 'Lunch',
+      time: '1:15 PM',
+      title: '4 bhakhri with 150g moong daal sabji',
+      p: 18,
+      c: 82,
+      f: 14,
+      kcal: 520,
+      confidence: 'High',
+      items: [
+        { name: 'Wheat bhakhri (4 pcs)', p: 10, c: 58, f: 11, kcal: 371 },
+        { name: 'Moong daal sabji (150g)', p: 8, c: 24, f: 3, kcal: 149 },
+      ],
+    },
+    {
+      id: 'm2',
+      slot: 'Breakfast',
+      time: '8:30 AM',
+      title: '1 cup gujarati tea with 3 bhakhri',
+      p: 8,
+      c: 58,
+      f: 18,
+      kcal: 420,
+      confidence: 'High',
+      items: [
+        { name: 'Gujarati masala chai (1 cup)', p: 2, c: 12, f: 4, kcal: 92 },
+        { name: 'Wheat bhakhri (3 pcs)', p: 6, c: 46, f: 14, kcal: 328 },
+      ],
+    },
+  ],
+  waterEntries: [
+    { id: 'w1', time: '2:10 PM', ml: 500, label: 'Steel bottle' },
+    { id: 'w2', time: '11:45 AM', ml: 1000, label: 'Morning hydration' },
+    { id: 'w3', time: '9:00 AM', ml: 750, label: 'After walk' },
+    { id: 'w4', time: '7:15 AM', ml: 750, label: 'Wake-up water' },
+  ],
+  weightEntries: [
+    { id: 'wt1', date: '16 Wed', kg: 104.25, delta: 0.0 },
+    { id: 'wt2', date: '15 Tue', kg: 104.25, delta: 0.0 },
+  ],
+  steps7d: [
+    { day: 'Thu', steps: 8100 },
+    { day: 'Fri', steps: 9600 },
+    { day: 'Sat', steps: 6400 },
+    { day: 'Sun', steps: 10600 },
+    { day: 'Mon', steps: 8900 },
+    { day: 'Tue', steps: 9400 },
+    { day: 'Today', steps: 7000 },
+  ],
+  foodLibrary: [
+    { name: 'Wheat bhakhri (1 pc, 45g)', p: 3, c: 15, f: 4, kcal: 108, category: 'Favorites' },
+    { name: 'Methi thepla (1 pc, 35g)', p: 3, c: 14, f: 4, kcal: 104, category: 'Favorites' },
+    { name: 'Phulka roti (1 pc, 30g)', p: 3, c: 15, f: 1, kcal: 81, category: 'Recents' },
+    { name: 'Dal tadka (1 katori, 150g)', p: 7, c: 18, f: 5, kcal: 145, category: 'Recents' },
+    { name: 'Paneer bhurji (150g)', p: 21, c: 6, f: 18, kcal: 270, category: 'My foods' },
+    { name: 'Buttermilk / Chaas (1 glass, 250ml)', p: 3, c: 5, f: 2, kcal: 50, category: 'My foods' },
+  ],
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --page-bg: linear-gradient(160deg, #DBE4FB, #F5F7FE);
+      --text: #0E1B45;
+      --text-muted: #47557D;
+      --surface: rgba(255,255,255,0.82);
+      --surface-border: rgba(255,255,255,0.95);
+      --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.70), 0 20px 40px rgba(20,30,50,0.10);
+      --control: rgba(255,255,255,0.82);
+      --control-shadow: inset 0 1px 0 rgba(255,255,255,0.40);
+      --panel: rgba(20,30,40,0.045);
+      --panel-border: rgba(20,30,40,0.08);
+      --track: rgba(20,30,40,0.12);
+      --primary: #1D46C4;
+      --primary-fg: #FFFFFF;
+      --protein: #1D46C4;
+      --carbs: #1F8A8A;
+      --water: #0E7C7B;
+      --fat: #D08A1D;
+      --success: #137A4B;
+      --danger: #C62828;
+      --bar-dot: #FFFFFF;
+    }
+    [data-theme="dark"] {
+      --page-bg: linear-gradient(160deg, #122566, #080F2E);
+      --text: #F4F5F7;
+      --text-muted: #A6B4D6;
+      --surface: rgba(255,255,255,0.08);
+      --surface-border: rgba(255,255,255,0.14);
+      --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 24px 48px rgba(0,0,0,0.40);
+      --control: rgba(255,255,255,0.08);
+      --control-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      --panel: rgba(255,255,255,0.06);
+      --panel-border: rgba(255,255,255,0.14);
+      --track: rgba(255,255,255,0.14);
+      --primary: #7C9BFF;
+      --primary-fg: #080F2E;
+      --protein: #7C9BFF;
+      --carbs: #3CC4C0;
+      --water: #3CC4C0;
+      --fat: #EBB04E;
+      --success: #4ADE80;
+      --danger: #F87171;
+      --bar-dot: #080F2E;
+    }
+    body { background: var(--page-bg); color: var(--text); }
+    .cobalt-card { background: var(--surface); border: 1px solid var(--surface-border); box-shadow: var(--surface-shadow); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%); }
+    @supports not (backdrop-filter: blur(1px)) { :root, [data-theme="light"] { --surface: rgba(255,255,255,0.96); } [data-theme="dark"] { --surface: rgba(14,24,66,0.96); } }
+    .cobalt-control { background: var(--control); border: 1px solid var(--surface-border); box-shadow: var(--control-shadow); }
+    .cobalt-panel { background: var(--panel); border: 1px solid var(--panel-border); }
+    .cobalt-track { background: var(--track); }
+    .cobalt-tab-active { background: var(--control); box-shadow: var(--control-shadow); color: var(--primary); }
+    .cobalt-header-title { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; }
+    .cobalt-hero-num { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 46px; line-height: 1; letter-spacing: -0.03em; }
+    .cobalt-stat-num { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -0.03em; }
+    *:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="min-h-[884px] font-body antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] w-full max-w-[430px] min-w-[360px] mx-auto px-page-margin pt-gutter-lg pb-44 flex flex-col gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="flex items-center justify-between gap-2">
+      <div>
+        <h1 class="cobalt-header-title">Today</h1>
+        <p class="font-body text-body-sm mt-0.5" style="color: var(--text-muted);">Wed, Dec 16 · Today so far</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="density-btn" type="button" aria-label="Toggle compact or rich layout" class="cobalt-control min-h-[44px] px-3 rounded-full font-label text-label-sm font-semibold">Rich</button>
+        <button id="theme-btn" type="button" aria-label="Toggle light or dark theme" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+        </button>
+        <button type="button" aria-label="Open calendar history" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="today-main" class="flex flex-col gap-gutter-md">
+      <!-- Calories & Macros Card (plain progress bars, no slider knobs) -->
+      <article class="cobalt-card rounded-card p-card-pad flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-title text-title-md">Today · 2 meals</h2>
+          <button id="info-btn" type="button" aria-expanded="false" aria-label="Explain target range versus kcal left" class="cobalt-control min-h-[44px] px-3 rounded-full font-label text-label-sm inline-flex items-center gap-1.5" style="color: var(--text-muted);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+            <span>Target info</span>
+          </button>
+        </div>
+
+        <div id="info-popover" class="hidden cobalt-panel rounded-md p-3 text-body-sm" style="color: var(--text-muted);">
+          <b style="color: var(--text);">kcal left</b> counts down from your 2,294 kcal floor. Staying anywhere in <b style="color: var(--text);">2,294–2,502 kcal</b> keeps your weekly pace on track.
+        </div>
+
+        <div class="flex items-baseline justify-between gap-2 flex-wrap">
+          <div class="flex items-baseline gap-2">
+            <span class="cobalt-hero-num tabular-nums">1,354</span>
+            <span class="font-title text-title-lg">kcal left</span>
+          </div>
+          <span class="font-body text-body-md tabular-nums" style="color: var(--text-muted);">940 of 2,294</span>
+        </div>
+
+        <div class="h-4 rounded-full cobalt-track overflow-hidden" role="progressbar" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" aria-label="Calories eaten">
+          <div class="h-full rounded-full transition-transform duration-surface-enter" style="width: 41%; background-color: var(--primary);"></div>
+        </div>
+
+        <div class="cobalt-panel rounded-md p-gutter-md flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-16 font-body text-body-md shrink-0">Protein</span>
+            <div class="flex-1 h-2.5 rounded-full cobalt-track overflow-hidden"><div class="h-full rounded-full" style="width: 21%; background: var(--protein);"></div></div>
+            <span class="w-20 text-right font-body text-body-sm tabular-nums shrink-0"><b>26</b> / 126 g</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-16 font-body text-body-md shrink-0">Carbs</span>
+            <div class="flex-1 h-2.5 rounded-full cobalt-track overflow-hidden"><div class="h-full rounded-full" style="width: 46%; background: var(--carbs);"></div></div>
+            <span class="w-20 text-right font-body text-body-sm tabular-nums shrink-0"><b>140</b> / 305 g</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-16 font-body text-body-md shrink-0">Fat</span>
+            <div class="flex-1 h-2.5 rounded-full cobalt-track overflow-hidden"><div class="h-full rounded-full" style="width: 43%; background: var(--fat);"></div></div>
+            <span class="w-20 text-right font-body text-body-sm tabular-nums shrink-0"><b>32</b> / 75 g</span>
+          </div>
+        </div>
+
+        <p class="font-label text-label-sm tabular-nums" style="color: var(--text-muted);">Target range 2,294–2,502 kcal</p>
+      </article>
+
+      <!-- Energy Balance Card -->
+      <article class="cobalt-card rounded-card p-card-pad flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md">Energy balance</h2>
+          <span class="cobalt-control px-3 py-1 rounded-full font-label text-label-sm tabular-nums" style="color: var(--success);">Deficit · 1,771 kcal</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="cobalt-panel rounded-md p-3 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm" style="color: var(--text-muted);">Eaten</span>
+            <span class="font-title text-title-md tabular-nums">940 kcal</span>
+          </div>
+          <div class="cobalt-panel rounded-md p-3 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm" style="color: var(--text-muted);">Burned</span>
+            <span class="font-title text-title-md tabular-nums">2,711 kcal</span>
+          </div>
+          <div class="cobalt-panel rounded-md p-3 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm" style="color: var(--text-muted);">Net</span>
+            <span class="font-title text-title-md tabular-nums" style="color: var(--primary);">-1,771</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Water Row Card -->
+      <a href="#body-water" class="cobalt-card rounded-card p-card-pad flex items-center justify-between gap-gutter-md min-h-[76px]">
+        <div class="flex items-center gap-gutter-md">
+          <div class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center shrink-0" style="color: var(--water);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg>
+          </div>
+          <div>
+            <p class="font-body text-body-sm" style="color: var(--text-muted);">Water</p>
+            <p class="font-title text-title-lg tabular-nums">3.00 / 3.65 L <span class="font-label text-label-sm" style="color: var(--water);">(82%)</span></p>
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+      </a>
+
+      <!-- Weight Card -->
+      <article class="cobalt-card rounded-card p-card-pad flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="font-title text-title-md">Weight</p>
+            <div class="flex items-baseline gap-1.5 mt-1">
+              <span class="cobalt-stat-num tabular-nums">104.25</span>
+              <span class="font-title text-title-lg" style="color: var(--text-muted);">kg</span>
+            </div>
+            <p class="font-body text-body-sm mt-1" style="color: var(--text-muted);">34.25 kg to your 70.0 kg goal</p>
+          </div>
+          <span class="cobalt-control px-3 py-1.5 rounded-full font-label text-label-sm tabular-nums whitespace-nowrap shrink-0">0.00 kg vs Tue</span>
+        </div>
+
+        <div class="cobalt-panel rounded-md p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between font-label text-label-sm tabular-nums" style="color: var(--text-muted);">
+            <span>Start 104.25 kg</span>
+            <span>Goal 70.0 kg</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full cobalt-track flex items-center px-0.5">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: var(--primary); border: 2px solid var(--bar-dot);"></span>
+          </div>
+        </div>
+
+        <p class="font-label text-label-sm" style="color: var(--text-muted);">Weekly pace 0.52–1.04 kg · Projected Sep 24, 2027</p>
+      </article>
+
+      <!-- Steps & Streak Bento -->
+      <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <article class="cobalt-card rounded-card p-card-pad flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md">Steps</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path></svg>
+          </div>
+          <div>
+            <p class="cobalt-stat-num tabular-nums">7,000</p>
+            <p class="font-label text-label-sm mt-1 tabular-nums" style="color: var(--text-muted);">of 10,400 goal (67%)</p>
+          </div>
+        </article>
+
+        <article class="rounded-card p-card-pad flex flex-col justify-between gap-3" style="background-color: var(--primary); color: var(--primary-fg); box-shadow: var(--surface-shadow);">
+          <span class="font-title text-title-md">Streak</span>
+          <div>
+            <p class="cobalt-stat-num tabular-nums">5 days</p>
+            <p class="font-label text-label-sm mt-1 tabular-nums opacity-85">Best: 12 days · Tap for milestones</p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- Floating Log + Bottom Navigation (Today | Meals | Body | Insights | Settings) -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-page-margin flex flex-col items-end gap-3 z-30 pointer-events-none">
+      <button type="button" aria-label="Log meal, water, steps, or weight" class="pointer-events-auto min-h-[52px] px-5 rounded-full font-label text-label-lg inline-flex items-center justify-center gap-2 active:scale-95 transition-transform" style="background-color: var(--primary); color: var(--primary-fg); box-shadow: var(--surface-shadow);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        <span>Log</span>
+      </button>
+
+      <nav aria-label="Primary navigation" class="pointer-events-auto w-full cobalt-card rounded-full p-1.5 flex items-center justify-between gap-1">
+        <a href="#today" aria-current="page" class="cobalt-tab-active min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>
+          <span class="font-label text-label-sm">Today</span>
+        </a>
+        <a href="#meals" class="min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full" style="color: var(--text-muted);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+          <span class="font-label text-label-sm">Meals</span>
+        </a>
+        <a href="#body" class="min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full" style="color: var(--text-muted);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path></svg>
+          <span class="font-label text-label-sm">Body</span>
+        </a>
+        <a href="#insights" class="min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full" style="color: var(--text-muted);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+          <span class="font-label text-label-sm">Insights</span>
+        </a>
+        <a href="#settings" class="min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full" style="color: var(--text-muted);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path></svg>
+          <span class="font-label text-label-sm">Settings</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-btn');
+      const infoBtn = document.getElementById('info-btn');
+      const infoPopover = document.getElementById('info-popover');
+      const densityBtn = document.getElementById('density-btn');
+      const main = document.getElementById('today-main');
+
+      if (new URLSearchParams(location.search).get('theme') === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+      }
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      });
+      infoBtn.addEventListener('click', () => {
+        const open = infoPopover.classList.toggle('hidden');
+        infoBtn.setAttribute('aria-expanded', String(!open));
+      });
+      densityBtn.addEventListener('click', () => {
+        const compact = densityBtn.textContent === 'Rich';
+        densityBtn.textContent = compact ? 'Compact' : 'Rich';
+        main.classList.toggle('gap-gutter-sm', compact);
+        main.classList.toggle('gap-gutter-md', !compact);
+      });
+    })();
+  </script>
+
+
+</body></html>

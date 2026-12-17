@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Body · [AppName]</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#1D46C4',
+        'light-on-primary': '#FFFFFF',
+        'light-protein': '#1D46C4',
+        'light-on-protein': '#FFFFFF',
+        'light-carbs': '#1F8A8A',
+        'light-on-carbs': '#121212',
+        'light-water': '#0E7C7B',
+        'light-on-water': '#FFFFFF',
+        'light-fat': '#D08A1D',
+        'light-on-fat': '#0E1B45',
+        'light-success': '#137A4B',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B25E09',
+        'light-on-warning': '#FFFFFF',
+        'light-danger': '#C62828',
+        'light-on-danger': '#FFFFFF',
+        'light-surface': '#F5F7FE',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#DBE4FB',
+        'light-surface-raised': '#FFFFFF',
+        'light-on-surface': '#0E1B45',
+        'light-on-surface-variant': '#3D4C75',
+        'light-text-muted': '#47557D',
+        'light-outline': '#B8C4E0',
+        'light-outline-variant': '#DCE3F5',
+        'light-bar-dot': '#FFFFFF',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#080F2E',
+        'dark-protein': '#7C9BFF',
+        'dark-on-protein': '#080F2E',
+        'dark-carbs': '#3CC4C0',
+        'dark-on-carbs': '#080F2E',
+        'dark-water': '#3CC4C0',
+        'dark-on-water': '#080F2E',
+        'dark-fat': '#EBB04E',
+        'dark-on-fat': '#080F2E',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#080F2E',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#080F2E',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#080F2E',
+        'dark-surface': '#080F2E',
+        'dark-surface-container-low': '#0E1842',
+        'dark-surface-container': '#122566',
+        'dark-surface-raised': '#162B75',
+        'dark-on-surface': '#F4F5F7',
+        'dark-on-surface-variant': '#B8C2DC',
+        'dark-text-muted': '#A6B4D6',
+        'dark-outline': '#2C3E7A',
+        'dark-outline-variant': '#1D2C61',
+        'dark-bar-dot': '#080F2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '22px',
+        'lg': '28px',
+        'card': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-row': '12px',
+        'gutter-panel': '14px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'card-pad': '22px',
+        'gutter-lg': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['54px', { lineHeight: '54px', letterSpacing: '-1.62px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>/**
+ * Single source of truth for [AppName] mock data (UI-only, no schema/API changes).
+ * All screens read from window.APP_MOCK_DATA so numbers stay 100% consistent.
+ */
+window.APP_MOCK_DATA = {
+  appName: '[AppName]',
+  version: '2.0.0',
+  dateLabel: 'Wed, Dec 16, 2026',
+  user: {
+    name: 'Aarav Patel',
+    initials: 'AP',
+    sex: 'Male',
+    dob: '1994-05-14',
+    heightCm: 176,
+    activityLevel: 'Moderately active',
+    dietPreference: 'Vegetarian',
+    cuisineFocus: 'Gujarati / Indian',
+  },
+  goals: {
+    caloriesMin: 2294,
+    caloriesMax: 2502,
+    proteinG: 126,
+    carbsG: 305,
+    fatG: 75,
+    waterL: 3.65,
+    steps: 10400,
+    startWeightKg: 104.25,
+    currentWeightKg: 104.25,
+    targetWeightKg: 70.0,
+    weeklyPaceMinKg: 0.52,
+    weeklyPaceMaxKg: 1.04,
+    projectedGoalDate: 'Sep 24, 2027',
+  },
+  today: {
+    mealsCount: 2,
+    caloriesEaten: 940,
+    caloriesLeft: 1354,
+    caloriesBurned: 2711,
+    activeBurn: 417,
+    netBalance: -1771,
+    proteinG: 26,
+    carbsG: 140,
+    fatG: 32,
+    waterL: 3.0,
+    waterPct: 82,
+    steps: 7000,
+    stepsPct: 67,
+    distanceKm: 5.32,
+    activeMin: 70,
+    streakDays: 5,
+    bestStreakDays: 12,
+  },
+  meals: [
+    {
+      id: 'm1',
+      slot: 'Lunch',
+      time: '1:15 PM',
+      title: '4 bhakhri with 150g moong daal sabji',
+      p: 18,
+      c: 82,
+      f: 14,
+      kcal: 520,
+      confidence: 'High',
+      items: [
+        { name: 'Wheat bhakhri (4 pcs)', p: 10, c: 58, f: 11, kcal: 371 },
+        { name: 'Moong daal sabji (150g)', p: 8, c: 24, f: 3, kcal: 149 },
+      ],
+    },
+    {
+      id: 'm2',
+      slot: 'Breakfast',
+      time: '8:30 AM',
+      title: '1 cup gujarati tea with 3 bhakhri',
+      p: 8,
+      c: 58,
+      f: 18,
+      kcal: 420,
+      confidence: 'High',
+      items: [
+        { name: 'Gujarati masala chai (1 cup)', p: 2, c: 12, f: 4, kcal: 92 },
+        { name: 'Wheat bhakhri (3 pcs)', p: 6, c: 46, f: 14, kcal: 328 },
+      ],
+    },
+  ],
+  waterEntries: [
+    { id: 'w1', time: '2:10 PM', ml: 500, label: 'Steel bottle' },
+    { id: 'w2', time: '11:45 AM', ml: 1000, label: 'Morning hydration' },
+    { id: 'w3', time: '9:00 AM', ml: 750, label: 'After walk' },
+    { id: 'w4', time: '7:15 AM', ml: 750, label: 'Wake-up water' },
+  ],
+  weightEntries: [
+    { id: 'wt1', date: '16 Wed', kg: 104.25, delta: 0.0 },
+    { id: 'wt2', date: '15 Tue', kg: 104.25, delta: 0.0 },
+  ],
+  steps7d: [
+    { day: 'Thu', steps: 8100 },
+    { day: 'Fri', steps: 9600 },
+    { day: 'Sat', steps: 6400 },
+    { day: 'Sun', steps: 10600 },
+    { day: 'Mon', steps: 8900 },
+    { day: 'Tue', steps: 9400 },
+    { day: 'Today', steps: 7000 },
+  ],
+  foodLibrary: [
+    { name: 'Wheat bhakhri (1 pc, 45g)', p: 3, c: 15, f: 4, kcal: 108, category: 'Favorites' },
+    { name: 'Methi thepla (1 pc, 35g)', p: 3, c: 14, f: 4, kcal: 104, category: 'Favorites' },
+    { name: 'Phulka roti (1 pc, 30g)', p: 3, c: 15, f: 1, kcal: 81, category: 'Recents' },
+    { name: 'Dal tadka (1 katori, 150g)', p: 7, c: 18, f: 5, kcal: 145, category: 'Recents' },
+    { name: 'Paneer bhurji (150g)', p: 21, c: 6, f: 18, kcal: 270, category: 'My foods' },
+    { name: 'Buttermilk / Chaas (1 glass, 250ml)', p: 3, c: 5, f: 2, kcal: 50, category: 'My foods' },
+  ],
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --page-bg: linear-gradient(160deg, #DBE4FB, #F5F7FE);
+      --text: #0E1B45;
+      --text-muted: #47557D;
+      --surface: rgba(255,255,255,0.82);
+      --surface-border: rgba(255,255,255,0.95);
+      --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.70), 0 20px 40px rgba(20,30,50,0.10);
+      --control: rgba(255,255,255,0.84);
+      --control-shadow: inset 0 1px 0 rgba(255,255,255,0.40);
+      --panel: rgba(20,30,40,0.045);
+      --panel-border: rgba(20,30,40,0.08);
+      --track: rgba(20,30,40,0.12);
+      --primary: #1D46C4;
+      --primary-fg: #FFFFFF;
+      --water: #0E7C7B;
+    }
+    [data-theme="dark"] {
+      --page-bg: linear-gradient(160deg, #122566, #080F2E);
+      --text: #F4F5F7;
+      --text-muted: #A6B4D6;
+      --surface: rgba(255,255,255,0.08);
+      --surface-border: rgba(255,255,255,0.14);
+      --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 24px 48px rgba(0,0,0,0.40);
+      --control: rgba(255,255,255,0.08);
+      --control-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      --panel: rgba(255,255,255,0.06);
+      --panel-border: rgba(255,255,255,0.14);
+      --track: rgba(255,255,255,0.14);
+      --primary: #7C9BFF;
+      --primary-fg: #080F2E;
+      --water: #3CC4C0;
+    }
+    body { background: var(--page-bg); color: var(--text); }
+    .cobalt-card { background: var(--surface); border: 1px solid var(--surface-border); box-shadow: var(--surface-shadow); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%); }
+    @supports not (backdrop-filter: blur(1px)) { :root, [data-theme="light"] { --surface: rgba(255,255,255,0.96); } [data-theme="dark"] { --surface: rgba(14,24,66,0.96); } }
+    .cobalt-control { background: var(--control); border: 1px solid var(--surface-border); box-shadow: var(--control-shadow); }
+    .cobalt-panel { background: var(--panel); border: 1px solid var(--panel-border); }
+    .cobalt-tab-active { background: var(--control); box-shadow: var(--control-shadow); color: var(--primary); }
+    .cobalt-header-title { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; }
+    .cobalt-stat-num { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: -0.03em; }
+    *:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="min-h-[884px] font-body antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] w-full max-w-[430px] min-w-[360px] mx-auto px-page-margin pt-gutter-lg pb-44 flex flex-col gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="flex items-center justify-between gap-2">
+      <div>
+        <h1 class="cobalt-header-title">Body</h1>
+        <p class="font-body text-body-sm mt-0.5" style="color: var(--text-muted);">Weight, water &amp; daily movement</p>
+      </div>
+      <button type="button" aria-label="Filter by date" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
+      </button>
+    </header>
+
+    <!-- Body Segment Switcher: Weight | Water | Steps -->
+    <div role="tablist" aria-label="Body sections" class="cobalt-panel rounded-full p-1 grid grid-cols-3 gap-1">
+      <button type="button" role="tab" aria-selected="true" data-seg="weight" class="seg-btn cobalt-tab-active min-h-[44px] rounded-full font-label text-label-lg">Weight</button>
+      <button type="button" role="tab" aria-selected="false" data-seg="water" class="seg-btn min-h-[44px] rounded-full font-label text-label-lg" style="color: var(--text-muted);">Water</button>
+      <button type="button" role="tab" aria-selected="false" data-seg="steps" class="seg-btn min-h-[44px] rounded-full font-label text-label-lg" style="color: var(--text-muted);">Steps</button>
+    </div>
+
+    <!-- SEGMENT 1: WEIGHT -->
+    <section data-seg-panel="weight" class="seg-panel flex flex-col gap-gutter-md">
+      <article class="rounded-card p-card-pad flex flex-col gap-4" style="background-color: var(--primary); color: var(--primary-fg); box-shadow: var(--surface-shadow);">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-wider opacity-85">Current weight</span>
+            <div class="flex items-baseline gap-1.5 mt-1">
+              <span class="cobalt-stat-num tabular-nums">104.25</span>
+              <span class="font-title text-title-lg opacity-85">kg</span>
+            </div>
+            <p class="font-body text-body-sm mt-1 opacity-90">Projected goal date: <b>Sep 24, 2027</b></p>
+          </div>
+          <span class="px-3 py-1.5 rounded-full font-label text-label-sm tabular-nums" style="background: rgba(255,255,255,0.18);">2 entries</span>
+        </div>
+
+        <div class="rounded-md p-3 flex flex-col gap-2.5" style="background: rgba(255,255,255,0.12);">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm opacity-90">Weight &amp; 7-day average</span>
+            <div class="flex items-center gap-1 font-label text-label-sm">
+              <span class="px-2.5 py-0.5 rounded-full font-semibold" style="background: #FFFFFF; color: var(--primary);">7D</span>
+              <span class="px-2 py-0.5 rounded-full" style="color: #FFFFFF;">30D</span>
+              <span class="px-2 py-0.5 rounded-full" style="color: #FFFFFF;">90D</span>
+              <span class="px-2 py-0.5 rounded-full" style="color: #FFFFFF;">All</span>
+            </div>
+          </div>
+          <svg viewBox="0 0 300 98" class="w-full h-24 overflow-visible" role="img" aria-label="Weight chart with 7-day average and 70 kg goal line">
+            <!-- Y-Axis Labels -->
+            <text x="6" y="14" fill="rgba(255,255,255,0.75)" font-size="9" font-family="Inter, sans-serif">105 kg</text>
+            <text x="6" y="72" fill="rgba(255,255,255,0.85)" font-size="9" font-family="Inter, sans-serif">Goal 70 kg</text>
+            <!-- Goal Line -->
+            <line x1="56" y1="70" x2="292" y2="70" stroke="rgba(255,255,255,0.45)" stroke-width="1" stroke-dasharray="4 4"></line>
+            <!-- 7-day avg dashed -->
+            <line x1="238" y1="30" x2="286" y2="30" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" stroke-dasharray="3 3"></line>
+            <!-- Actual entries (Tue & Wed) -->
+            <line x1="238" y1="24" x2="286" y2="24" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></line>
+            <circle cx="238" cy="24" r="3.5" fill="#FFFFFF"></circle>
+            <circle cx="286" cy="24" r="4.5" fill="#FFFFFF"></circle>
+            <text x="238" y="14" text-anchor="middle" fill="#FFFFFF" font-size="9" font-family="Inter, sans-serif">104.25</text>
+            <text x="286" y="14" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700" font-family="Inter, sans-serif">104.25</text>
+            <!-- Full X-Axis Day Labels -->
+            <text x="64" y="90" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9" font-family="Inter, sans-serif">Thu</text>
+            <text x="102" y="90" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9" font-family="Inter, sans-serif">Fri</text>
+            <text x="140" y="90" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9" font-family="Inter, sans-serif">Sat</text>
+            <text x="178" y="90" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9" font-family="Inter, sans-serif">Sun</text>
+            <text x="210" y="90" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9" font-family="Inter, sans-serif">Mon</text>
+            <text x="242" y="90" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9" font-family="Inter, sans-serif">Tue</text>
+            <text x="284" y="90" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700" font-family="Inter, sans-serif">Wed</text>
+          </svg>
+          <p class="font-label text-label-sm opacity-90">2 of 3 entries logged — add 1 more day for a full trend.</p>
+        </div>
+      </article>
+
+      <article class="cobalt-card rounded-card p-card-pad flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md">Weight entries</h2>
+          <span class="font-label text-label-sm tabular-nums" style="color: var(--text-muted);">Weekly pace 0.52–1.04 kg</span>
+        </div>
+        <ul class="cobalt-panel rounded-md p-3 flex flex-col gap-2">
+          <li class="min-h-[44px] flex items-center justify-between"><span class="font-title text-title-md">16 Wed</span><span class="font-title text-title-md tabular-nums">104.25 kg</span></li>
+          <li class="min-h-[44px] flex items-center justify-between"><span class="font-title text-title-md">15 Tue</span><span class="font-title text-title-md tabular-nums">104.25 kg</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- SEGMENT 2: WATER -->
+    <section data-seg-panel="water" class="seg-panel hidden flex flex-col gap-gutter-md">
+      <article class="cobalt-card rounded-card p-card-pad flex flex-col gap-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-title text-title-md">Water today</p>
+            <p class="cobalt-stat-num tabular-nums mt-1">3.00 <span class="font-title text-title-lg" style="color: var(--text-muted);">/ 3.65 L</span></p>
+          </div>
+          <span class="cobalt-control px-3 py-1.5 rounded-full font-label text-label-sm font-semibold tabular-nums" style="color: var(--water);">82%</span>
+        </div>
+        <div class="h-3 rounded-full overflow-hidden" style="background: var(--track);">
+          <div class="h-full rounded-full" style="width: 82%; background: var(--water);"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="cobalt-control min-h-[44px] rounded-full font-label text-label-sm font-semibold">Add 250 ml</button>
+          <button type="button" class="cobalt-control min-h-[44px] rounded-full font-label text-label-sm font-semibold">Add 500 ml</button>
+        </div>
+      </article>
+
+      <article class="cobalt-card rounded-card p-card-pad flex flex-col gap-3">
+        <h2 class="font-title text-title-md">Water entries</h2>
+        <ul class="cobalt-panel rounded-md p-3 flex flex-col gap-2">
+          <li class="min-h-[48px] flex items-center justify-between gap-2">
+            <div><p class="font-title text-title-md tabular-nums">500 ml</p><p class="font-label text-label-sm" style="color: var(--text-muted);">2:10 PM · Steel bottle</p></div>
+            <button type="button" aria-label="Delete 500 ml water entry" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path></svg></button>
+          </li>
+          <li class="min-h-[48px] flex items-center justify-between gap-2">
+            <div><p class="font-title text-title-md tabular-nums">1,000 ml</p><p class="font-label text-label-sm" style="color: var(--text-muted);">11:45 AM · Morning hydration</p></div>
+            <button type="button" aria-label="Delete 1000 ml water entry" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path></svg></button>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- SEGMENT 3: STEPS -->
+    <section data-seg-panel="steps" class="seg-panel hidden flex flex-col gap-gutter-md">
+      <article class="cobalt-card rounded-card p-card-pad flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-title text-title-md">Steps today</p>
+            <p class="cobalt-stat-num tabular-nums mt-1">7,000 <span class="font-title text-title-md" style="color: var(--text-muted);">/ 10,400</span></p>
+          </div>
+          <div class="cobalt-panel rounded-full p-1 flex items-center gap-1">
+            <span class="cobalt-tab-active px-2.5 py-1 rounded-full font-label text-label-sm font-semibold">7D</span>
+            <span class="px-2.5 py-1 rounded-full font-label text-label-sm" style="color: var(--text-muted);">30D</span>
+          </div>
+        </div>
+        <div class="cobalt-panel rounded-md p-3">
+          <svg viewBox="0 0 300 100" class="w-full h-24 overflow-visible" role="img" aria-label="Daily steps chart with 10,400 goal line">
+            <line x1="8" y1="18" x2="292" y2="18" stroke="var(--primary)" stroke-width="1" stroke-dasharray="4 4"></line>
+            <text x="10" y="13" fill="var(--primary)" font-size="9" font-family="Inter, sans-serif">Goal 10,400</text>
+            <rect x="14" y="38" width="22" height="42" rx="5" fill="var(--track)"></rect>
+            <rect x="56" y="26" width="22" height="54" rx="5" fill="var(--track)"></rect>
+            <rect x="98" y="48" width="22" height="32" rx="5" fill="var(--track)"></rect>
+            <rect x="140" y="16" width="22" height="64" rx="5" fill="var(--track)"></rect>
+            <rect x="182" y="32" width="22" height="48" rx="5" fill="var(--track)"></rect>
+            <rect x="224" y="28" width="22" height="52" rx="5" fill="var(--track)"></rect>
+            <rect x="266" y="44" width="22" height="36" rx="5" fill="var(--primary)"></rect>
+            <text x="277" y="40" text-anchor="middle" fill="var(--primary)" font-size="9" font-weight="700" font-family="Inter, sans-serif">7.0k</text>
+            <text x="25" y="94" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="Inter, sans-serif">Thu</text>
+            <text x="67" y="94" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="Inter, sans-serif">Fri</text>
+            <text x="109" y="94" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="Inter, sans-serif">Sat</text>
+            <text x="151" y="94" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="Inter, sans-serif">Sun</text>
+            <text x="193" y="94" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="Inter, sans-serif">Mon</text>
+            <text x="235" y="94" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-family="Inter, sans-serif">Tue</text>
+            <text x="277" y="94" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="Inter, sans-serif">Today</text>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- Floating Log + Bottom Navigation -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-page-margin flex flex-col items-end gap-3 z-30 pointer-events-none">
+      <button type="button" aria-label="Log meal, water, steps, or weight" class="pointer-events-auto min-h-[52px] px-5 rounded-full font-label text-label-lg inline-flex items-center justify-center gap-2 active:scale-95 transition-transform" style="background-color: var(--primary); color: var(--primary-fg); box-shadow: var(--surface-shadow);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        <span>Log</span>
+      </button>
+
+      <nav aria-label="Primary navigation" class="pointer-events-auto w-full cobalt-card rounded-full p-1.5 flex items-center justify-between gap-1">
+        <a href="#today" class="min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full" style="color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg><span class="font-label text-label-sm">Today</span></a>
+        <a href="#meals" class="min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full" style="color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg><span class="font-label text-label-sm">Meals</span></a>
+        <a href="#body" aria-current="page" class="cobalt-tab-active min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path></svg><span class="font-label text-label-sm">Body</span></a>
+        <a href="#insights" class="min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full" style="color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg><span class="font-label text-label-sm">Insights</span></a>
+        <a href="#settings" class="min-h-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full" style="color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path></svg><span class="font-label text-label-sm">Settings</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (new URLSearchParams(location.search).get('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      document.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.seg;
+          document.querySelectorAll('.seg-btn').forEach((b) => {
+            const active = b.dataset.seg === target;
+            b.setAttribute('aria-selected', active);
+            b.classList.toggle('cobalt-tab-active', active);
+            b.style.color = active ? 'var(--primary)' : 'var(--text-muted)';
+          });
+          document.querySelectorAll('.seg-panel').forEach((p) => {
+            p.classList.toggle('hidden', p.dataset.segPanel !== target);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

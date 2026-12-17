@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4.4 · Body &gt; Water</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#1D46C4',
+        'light-on-primary': '#FFFFFF',
+        'light-protein': '#1D46C4',
+        'light-on-protein': '#FFFFFF',
+        'light-carbs': '#1F8A8A',
+        'light-on-carbs': '#121212',
+        'light-water': '#0E7C7B',
+        'light-on-water': '#FFFFFF',
+        'light-fat': '#D08A1D',
+        'light-on-fat': '#0E1B45',
+        'light-success': '#137A4B',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B25E09',
+        'light-on-warning': '#FFFFFF',
+        'light-danger': '#C62828',
+        'light-on-danger': '#FFFFFF',
+        'light-surface': '#F5F7FE',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#DBE4FB',
+        'light-surface-raised': '#FFFFFF',
+        'light-on-surface': '#0E1B45',
+        'light-on-surface-variant': '#3D4C75',
+        'light-text-muted': '#47557D',
+        'light-outline': '#B8C4E0',
+        'light-outline-variant': '#DCE3F5',
+        'light-bar-dot': '#FFFFFF',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#080F2E',
+        'dark-protein': '#7C9BFF',
+        'dark-on-protein': '#080F2E',
+        'dark-carbs': '#3CC4C0',
+        'dark-on-carbs': '#080F2E',
+        'dark-water': '#3CC4C0',
+        'dark-on-water': '#080F2E',
+        'dark-fat': '#EBB04E',
+        'dark-on-fat': '#080F2E',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#080F2E',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#080F2E',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#080F2E',
+        'dark-surface': '#080F2E',
+        'dark-surface-container-low': '#0E1842',
+        'dark-surface-container': '#122566',
+        'dark-surface-raised': '#162B75',
+        'dark-on-surface': '#F4F5F7',
+        'dark-on-surface-variant': '#B8C2DC',
+        'dark-text-muted': '#A6B4D6',
+        'dark-outline': '#2C3E7A',
+        'dark-outline-variant': '#1D2C61',
+        'dark-bar-dot': '#080F2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '22px',
+        'lg': '28px',
+        'card': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-row': '12px',
+        'gutter-panel': '14px',
+        'gutter-md': '16px',
+        'page-margin': '20px',
+        'card-pad': '22px',
+        'gutter-lg': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['54px', { lineHeight: '54px', letterSpacing: '-1.62px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>/**
+ * Single source of truth for [AppName] mock data (UI-only, no schema/API changes).
+ * All screens read from window.APP_MOCK_DATA so numbers stay 100% consistent.
+ */
+window.APP_MOCK_DATA = {
+  appName: '[AppName]',
+  version: '2.0.0',
+  dateLabel: 'Wed, Dec 16, 2026',
+  user: {
+    name: 'Aarav Patel',
+    initials: 'AP',
+    sex: 'Male',
+    dob: '1994-05-14',
+    heightCm: 176,
+    activityLevel: 'Moderately active',
+    dietPreference: 'Vegetarian',
+    cuisineFocus: 'Gujarati / Indian',
+  },
+  goals: {
+    caloriesMin: 2294,
+    caloriesMax: 2502,
+    proteinG: 126,
+    carbsG: 305,
+    fatG: 75,
+    waterL: 3.65,
+    steps: 10400,
+    startWeightKg: 104.25,
+    currentWeightKg: 104.25,
+    targetWeightKg: 70.0,
+    weeklyPaceMinKg: 0.52,
+    weeklyPaceMaxKg: 1.04,
+    projectedGoalDate: 'Sep 24, 2027',
+  },
+  today: {
+    mealsCount: 2,
+    caloriesEaten: 940,
+    caloriesLeft: 1354,
+    caloriesBurned: 2711,
+    activeBurn: 417,
+    netBalance: -1771,
+    proteinG: 26,
+    carbsG: 140,
+    fatG: 32,
+    waterL: 3.0,
+    waterPct: 82,
+    steps: 7000,
+    stepsPct: 67,
+    distanceKm: 5.32,
+    activeMin: 70,
+    streakDays: 5,
+    bestStreakDays: 12,
+  },
+  meals: [
+    {
+      id: 'm1',
+      slot: 'Lunch',
+      time: '1:15 PM',
+      title: '4 bhakhri with 150g moong daal sabji',
+      p: 18,
+      c: 82,
+      f: 14,
+      kcal: 520,
+      confidence: 'High',
+      items: [
+        { name: 'Wheat bhakhri (4 pcs)', p: 10, c: 58, f: 11, kcal: 371 },
+        { name: 'Moong daal sabji (150g)', p: 8, c: 24, f: 3, kcal: 149 },
+      ],
+    },
+    {
+      id: 'm2',
+      slot: 'Breakfast',
+      time: '8:30 AM',
+      title: '1 cup gujarati tea with 3 bhakhri',
+      p: 8,
+      c: 58,
+      f: 18,
+      kcal: 420,
+      confidence: 'High',
+      items: [
+        { name: 'Gujarati masala chai (1 cup)', p: 2, c: 12, f: 4, kcal: 92 },
+        { name: 'Wheat bhakhri (3 pcs)', p: 6, c: 46, f: 14, kcal: 328 },
+      ],
+    },
+  ],
+  waterEntries: [
+    { id: 'w1', time: '2:10 PM', ml: 500, label: 'Steel bottle' },
+    { id: 'w2', time: '11:45 AM', ml: 1000, label: 'Morning hydration' },
+    { id: 'w3', time: '9:00 AM', ml: 750, label: 'After walk' },
+    { id: 'w4', time: '7:15 AM', ml: 750, label: 'Wake-up water' },
+  ],
+  weightEntries: [
+    { id: 'wt1', date: '16 Wed', kg: 104.25, delta: 0.0 },
+    { id: 'wt2', date: '15 Tue', kg: 104.25, delta: 0.0 },
+  ],
+  steps7d: [
+    { day: 'Thu', steps: 8100 },
+    { day: 'Fri', steps: 9600 },
+    { day: 'Sat', steps: 6400 },
+    { day: 'Sun', steps: 10600 },
+    { day: 'Mon', steps: 8900 },
+    { day: 'Tue', steps: 9400 },
+    { day: 'Today', steps: 7000 },
+  ],
+  foodLibrary: [
+    { name: 'Wheat bhakhri (1 pc, 45g)', p: 3, c: 15, f: 4, kcal: 108, category: 'Favorites' },
+    { name: 'Methi thepla (1 pc, 35g)', p: 3, c: 14, f: 4, kcal: 104, category: 'Favorites' },
+    { name: 'Phulka roti (1 pc, 30g)', p: 3, c: 15, f: 1, kcal: 81, category: 'Recents' },
+    { name: 'Dal tadka (1 katori, 150g)', p: 7, c: 18, f: 5, kcal: 145, category: 'Recents' },
+    { name: 'Paneer bhurji (150g)', p: 21, c: 6, f: 18, kcal: 270, category: 'My foods' },
+    { name: 'Buttermilk / Chaas (1 glass, 250ml)', p: 3, c: 5, f: 2, kcal: 50, category: 'My foods' },
+  ],
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --page-bg: linear-gradient(160deg, #DBE4FB, #F5F7FE);
+      --text: #0E1B45;
+      --text-muted: #47557D;
+      --surface: rgba(255,255,255,0.82);
+      --surface-raised: #FFFFFF;
+      --surface-border: rgba(255,255,255,0.95);
+      --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.70), 0 20px 40px rgba(20,30,50,0.10);
+      --control: rgba(255,255,255,0.80);
+      --panel: rgba(20,30,40,0.045);
+      --panel-border: rgba(20,30,40,0.09);
+      --track: rgba(20,30,40,0.12);
+      --primary: #1D46C4;
+      --primary-fg: #FFFFFF;
+      --water: #0E7C7B;
+    }
+    [data-theme="dark"] {
+      --page-bg: linear-gradient(160deg, #122566, #080F2E);
+      --text: #F4F5F7;
+      --text-muted: #A6B4D6;
+      --surface: rgba(255,255,255,0.08);
+      --surface-raised: #162B75;
+      --surface-border: rgba(255,255,255,0.14);
+      --surface-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 24px 48px rgba(0,0,0,0.40);
+      --control: rgba(255,255,255,0.08);
+      --panel: rgba(255,255,255,0.06);
+      --panel-border: rgba(255,255,255,0.14);
+      --track: rgba(255,255,255,0.14);
+      --primary: #7C9BFF;
+      --primary-fg: #080F2E;
+      --water: #3CC4C0;
+    }
+    body { background: var(--page-bg); color: var(--text); }
+    .cobalt-card { background: var(--surface); border: 1px solid var(--surface-border); box-shadow: var(--surface-shadow); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%); }
+    .cobalt-control { background: var(--control); border: 1px solid var(--surface-border); }
+    .cobalt-panel { background: var(--panel); border: 1px solid var(--panel-border); }
+    .cobalt-header-title { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; }
+    .cobalt-stat-num { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: -0.03em; }
+  </style>
+</head>
+<body class="min-h-[884px] font-body antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] w-full max-w-[430px] min-w-[360px] mx-auto px-page-margin pt-6 pb-28 flex flex-col gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="flex items-center justify-between gap-2">
+      <div>
+        <h1 class="cobalt-header-title">Body</h1>
+        <p class="font-label text-label-sm" style="color: var(--text-muted);">Wed, Dec 16, 2026</p>
+      </div>
+      <div class="cobalt-panel rounded-full p-1 grid grid-cols-3 gap-1">
+        <button type="button" class="px-3 min-h-[36px] rounded-full font-label text-label-sm" style="color: var(--text-muted);">Weight</button>
+        <button type="button" class="px-3 min-h-[36px] rounded-full font-label text-label-sm font-semibold" style="background: var(--surface-raised); color: var(--text);">Water</button>
+        <button type="button" class="px-3 min-h-[36px] rounded-full font-label text-label-sm" style="color: var(--text-muted);">Steps</button>
+      </div>
+    </header>
+
+    <article class="cobalt-card rounded-card p-card-pad flex flex-col gap-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="font-title text-title-md">Water today</p>
+          <p class="cobalt-stat-num tabular-nums mt-1">3.00 <span class="font-title text-title-lg" style="color: var(--text-muted);">/ 3.65 L</span></p>
+        </div>
+        <span class="cobalt-control px-3 py-1.5 rounded-full font-label text-label-sm font-semibold tabular-nums" style="color: var(--water);">82%</span>
+      </div>
+      <div class="h-3 rounded-full overflow-hidden" style="background: var(--track);">
+        <div class="h-full rounded-full" style="width: 82%; background: var(--water);"></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" class="cobalt-control min-h-[44px] rounded-full font-label text-label-sm font-semibold">Add 250 ml</button>
+        <button type="button" class="cobalt-control min-h-[44px] rounded-full font-label text-label-sm font-semibold">Add 500 ml</button>
+      </div>
+    </article>
+
+    <article class="cobalt-card rounded-card p-card-pad flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-md">Water entries</h2>
+        <span class="font-label text-label-sm tabular-nums" style="color: var(--text-muted);">4 entries · 3,000 ml</span>
+      </div>
+      <ul class="cobalt-panel rounded-md p-3 flex flex-col gap-2">
+        <li class="min-h-[48px] flex items-center justify-between gap-2">
+          <div><p class="font-title text-title-md tabular-nums">500 ml</p><p class="font-label text-label-sm" style="color: var(--text-muted);">2:10 PM · Steel bottle</p></div>
+          <div class="flex gap-1.5">
+            <button type="button" aria-label="Edit 500 ml entry" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>
+            <button type="button" aria-label="Delete 500 ml entry" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path></svg></button>
+          </div>
+        </li>
+        <li class="min-h-[48px] flex items-center justify-between gap-2">
+          <div><p class="font-title text-title-md tabular-nums">1,000 ml</p><p class="font-label text-label-sm" style="color: var(--text-muted);">11:45 AM · Morning hydration</p></div>
+          <div class="flex gap-1.5">
+            <button type="button" aria-label="Edit 1000 ml entry" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>
+            <button type="button" aria-label="Delete 1000 ml entry" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path></svg></button>
+          </div>
+        </li>
+        <li class="min-h-[48px] flex items-center justify-between gap-2">
+          <div><p class="font-title text-title-md tabular-nums">750 ml</p><p class="font-label text-label-sm" style="color: var(--text-muted);">9:00 AM · After walk</p></div>
+          <div class="flex gap-1.5">
+            <button type="button" aria-label="Edit 750 ml entry" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>
+            <button type="button" aria-label="Delete 750 ml entry" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path></svg></button>
+          </div>
+        </li>
+        <li class="min-h-[48px] flex items-center justify-between gap-2">
+          <div><p class="font-title text-title-md tabular-nums">750 ml</p><p class="font-label text-label-sm" style="color: var(--text-muted);">7:15 AM · Wake-up water</p></div>
+          <div class="flex gap-1.5">
+            <button type="button" aria-label="Edit 750 ml wake-up entry" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>
+            <button type="button" aria-label="Delete 750 ml wake-up entry" class="cobalt-control w-11 h-11 rounded-full inline-flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path></svg></button>
+          </div>
+        </li>
+      </ul>
+    </article>
+
+    <!-- Bottom Pill Nav + Log FAB -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[390px] flex items-center gap-2">
+      <nav aria-label="Primary" class="cobalt-control flex-1 rounded-full px-2 py-1.5 grid grid-cols-5 text-center font-label text-label-sm">
+        <span class="py-2" style="color: var(--text-muted);">Today</span>
+        <span class="py-2" style="color: var(--text-muted);">Meals</span>
+        <span class="py-2 font-semibold" style="color: var(--primary);">Body</span>
+        <span class="py-2" style="color: var(--text-muted);">Insights</span>
+        <span class="py-2" style="color: var(--text-muted);">Settings</span>
+      </nav>
+      <button type="button" class="min-h-[48px] px-5 rounded-full font-label text-label-sm font-semibold shrink-0" style="background: var(--primary); color: var(--primary-fg);">+ Log</button>
+    </div>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  </script>
+
+
+</body></html>

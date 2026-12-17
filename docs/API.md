@@ -77,7 +77,12 @@ paths:
       summary: Pull changed rows since monotonic cursor
       parameters:
         - { name: cursor, in: query, required: true, schema: { type: integer, minimum: 0 } }
-        - { name: limit, in: query, required: false, schema: { type: integer, default: 200, maximum: 500 } }
+        - {
+            name: limit,
+            in: query,
+            required: false,
+            schema: { type: integer, default: 200, maximum: 500 },
+          }
       responses:
         '200': { description: Ordered changes, nextCursor, hasMore }
   /v1/account/export:

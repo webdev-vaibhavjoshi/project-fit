@@ -1,8 +1,0 @@
-I have connected an samsung device via usb debugging for testing
-
-Bug Fixing : 
-1. when I open the app a card appears for an half mili second, dissappearing it self
-2. add loading animations in dashboard
-3. make progress bar little thicker [protein, carbs, and fats]
-4. for steps instead of entering manual data, can we take from device? like samsung health or something else?
-5. 

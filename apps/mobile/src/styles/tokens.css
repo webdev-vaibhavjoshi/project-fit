@@ -1,0 +1,226 @@
+/**
+ * @file Cobalt Glass design tokens and Tailwind v4 theme configuration.
+ * Exact source of truth: screen-designs/4.1_today_light/code.html.
+ */
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
+  --color-control: var(--control);
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
+  --color-track: var(--track);
+  --color-ink: var(--text);
+  --color-ink-muted: var(--text-muted);
+  --color-protein: var(--protein);
+  --color-carbs: var(--carbs);
+  --color-water: var(--water);
+  --color-fat: var(--fat);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-bar-dot: var(--bar-dot);
+  --color-page-top: var(--page-top);
+  --color-page-bottom: var(--page-bottom);
+
+  --radius-sm: 8px;
+  --radius-DEFAULT: 16px;
+  --radius-md: 22px;
+  --radius-lg: 28px;
+  --radius-card: 36px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-row: 12px;
+  --spacing-gutter-panel: 14px;
+  --spacing-gutter-md: 16px;
+  --spacing-page-margin: 20px;
+  --spacing-card-pad: 22px;
+  --spacing-gutter-lg: 24px;
+  --spacing-tab-bar-clear: 124px;
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --page-top: #dbe4fb;
+  --page-bottom: #f5f7fe;
+  --page-bg: linear-gradient(160deg, #dbe4fb, #f5f7fe);
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --surface-border: rgba(255, 255, 255, 0.95);
+  --control: rgba(255, 255, 255, 0.82);
+  --panel: rgba(20, 30, 40, 0.045);
+  --panel-border: rgba(20, 30, 40, 0.08);
+  --track: rgba(20, 30, 40, 0.12);
+  --text: #0e1b45;
+  --text-muted: #47557d;
+  --primary: #1d46c4;
+  --primary-fg: #ffffff;
+  --primary-tint: rgba(29, 70, 196, 0.1);
+  --protein: #1d46c4;
+  --carbs: #1f8a8a;
+  --water: #0e7c7b;
+  --fat: #d08a1d;
+  --success: #137a4b;
+  --success-bg: rgba(19, 122, 75, 0.12);
+  --warning: #b25e09;
+  --warning-bg: rgba(178, 94, 9, 0.12);
+  --danger: #c62828;
+  --danger-bg: rgba(198, 40, 40, 0.12);
+  --bar-dot: #ffffff;
+  --shadow-card: 0 18px 40px -20px rgba(10, 26, 70, 0.18);
+  --shadow-control: 0 8px 20px -10px rgba(10, 26, 70, 0.16);
+  --shadow-fab: 0 18px 36px -12px rgba(29, 70, 196, 0.45);
+  --scrim: rgba(14, 27, 69, 0.42);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page-top: #122566;
+  --page-bottom: #080f2e;
+  --page-bg: linear-gradient(160deg, #122566, #080f2e);
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-strong: rgba(14, 27, 69, 0.92);
+  --surface-border: rgba(255, 255, 255, 0.14);
+  --control: rgba(255, 255, 255, 0.08);
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-border: rgba(255, 255, 255, 0.14);
+  --track: rgba(255, 255, 255, 0.14);
+  --text: #f4f5f7;
+  --text-muted: #a6b4d6;
+  --primary: #7c9bff;
+  --primary-fg: #080f2e;
+  --primary-tint: rgba(124, 155, 255, 0.16);
+  --protein: #7c9bff;
+  --carbs: #3cc4c0;
+  --water: #3cc4c0;
+  --fat: #ebb04e;
+  --success: #4ade80;
+  --success-bg: rgba(74, 222, 128, 0.16);
+  --warning: #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.16);
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.16);
+  --bar-dot: #080f2e;
+  --shadow-card: 0 22px 46px -22px rgba(2, 6, 23, 0.65);
+  --shadow-control: 0 10px 24px -12px rgba(2, 6, 23, 0.55);
+  --shadow-fab: 0 18px 36px -12px rgba(8, 15, 46, 0.72);
+  --scrim: rgba(4, 8, 26, 0.64);
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    background: var(--page-bg);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.cobalt-card {
+  background: var(--surface);
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}
+
+.cobalt-control {
+  background: var(--control);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-control);
+}
+
+.cobalt-panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+}
+
+.cobalt-track {
+  background: var(--track);
+}
+
+.cobalt-tab-active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+.cobalt-fab {
+  background: var(--primary);
+  color: var(--primary-fg);
+  box-shadow: var(--shadow-fab);
+}
+
+.cobalt-scrim {
+  background: var(--scrim);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.cobalt-sheet {
+  background: var(--surface-strong);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-top: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 14px);
+}
+
+@keyframes cobalt-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-cobalt-enter {
+  animation: cobalt-enter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

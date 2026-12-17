@@ -362,6 +362,7 @@ CREATE TABLE change_log (
 ```
 
 ## SQLite DDL Additions (Device — SQLCipher + WASM)
+
 SQLite mirrors all synced domain tables above (`TEXT` UUIDv7 PKs, `TEXT` UTC ISO timestamps, `INTEGER` booleans) plus three local-only tables:
 
 ```sql

@@ -1,6 +1,7 @@
 # Nutrition Math & Smart Food Validation
 
 ## 1. Energy & Target Calculation (Mifflin–St Jeor + Safety Rails)
+
 Replaces the old weight-only formulas using onboarding inputs (`sex`, `age >= 18`, `heightCm`, `weightKg`, `activityLevel`, `goalType`, `pacePreset`).
 
 1. **BMR (kcal/day):**
@@ -22,6 +23,7 @@ Replaces the old weight-only formulas using onboarding inputs (`sex`, `age >= 18
    - **Low-BMI Target Warning:** Compute `targetBmi = targetWeightKg / (heightM ^ 2)`. If `targetBmi < 18.5`, flag `lowBmiWarning: true` and surface the Safety Check banner (`3.4`, `3.5`).
 
 ## 2. Macros, Hydration & Steps
+
 - **Protein:** `1.6–2.0 g/kg` anchored to `min(currentWeightKg, targetWeightKg)` during fat loss (`1.8 g/kg` default; `1.6 g/kg` for maintenance; `1.8 g/kg` for gain).
 - **Fat:** `25%–30%` (default `28%`) of midpoint target kcal `÷ 9`.
 - **Carbs:** `(midpointKcal - proteinG * 4 - fatG * 9) ÷ 4` (clamped `>= 50 g`).
@@ -30,6 +32,8 @@ Replaces the old weight-only formulas using onboarding inputs (`sex`, `age >= 18
 - **Activity Burn Estimate (Steps screen):** `activeBurn = round(steps * 0.04 * (weightKg / 70))`, `distanceKm = round(steps * 0.00076, 2)`, `activeMin = round(steps / 100)`, `totalBurned = round(tdeeBase + activeBurn)`.
 
 ## 3. Smart Food Plausibility Check (F-01)
+
 For any AI-returned food item (`kcal`, `proteinG`, `carbsG`, `fatG`):
+
 - Expected Atwater energy: `atwater = 4 * proteinG + 4 * carbsG + 9 * fatG`.
 - Reject as implausible if `kcal < 0`, any macro `< 0`, `kcal > 2500` per single unit, or `|kcal - atwater| > max(60, 0.30 * max(kcal, atwater))`.
