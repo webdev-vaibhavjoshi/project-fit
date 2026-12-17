@@ -70,6 +70,8 @@ export const syncEntityEnum = z.enum([
   'milestones',
 ]);
 
+export type SyncEntityType = z.infer<typeof syncEntityEnum>;
+
 export const syncMutationSchema = z.object({
   clientMutationId: uuidSchema,
   entity: syncEntityEnum,
