@@ -2,14 +2,30 @@
  * @file Auth flow screens (1.1 Splash, 1.2 Welcome, 2.1-2.8 Auth & Validation, 7.12-7.13 Log out).
  */
 import { zodResolver } from '@hookform/resolvers/zod';
-import { forgotPasswordSchema, resetPasswordSchema, signUpSchema } from '@nutritrack/shared';
+import {
+  ErrorCode,
+  forgotPasswordSchema,
+  resetPasswordSchema,
+  signUpSchema,
+  toAppError,
+} from '@nutritrack/shared';
 import { Eye, EyeOff, KeyRound, Mail, ShieldCheck, Sparkles, WifiOff } from 'lucide-react';
 import { useEffect, useState, type ReactElement } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { HeaderBar, PageShell } from '../../../components/layout';
-import { Banner, Button, Card, Dialog, IconButton, Input, showToast } from '../../../components/ui';
+import {
+  ApiServerCard,
+  Banner,
+  Button,
+  Card,
+  Dialog,
+  IconButton,
+  Input,
+  showToast,
+} from '../../../components/ui';
+import { getApiBaseUrl } from '../../../lib/api-base-url';
 import { mapErrorToUi } from '../../../lib/error-mapper';
 import {
   bootstrapAppState,
@@ -32,6 +48,14 @@ const loginFormSchema = z.object({
 const otpFormSchema = z.object({
   code: z.string().regex(/^\d{6}$/, 'Enter the 6-digit verification code'),
 });
+
+function mapAuthError(err: unknown): string {
+  const appErr = toAppError(err);
+  if (appErr.code === ErrorCode.OFFLINE) {
+    return `Cannot reach API server (${getApiBaseUrl()}). Tap "Change API URL" below to enter your computer's LAN URL (e.g. http://172.16.22.60:4000), or go back and tap "Continue without account".`;
+  }
+  return mapErrorToUi(err).description;
+}
 
 /**
  * 1.1 Splash screen booting SQLite, IndexedDB migration, and routing cleanly.
@@ -152,7 +176,7 @@ export function SignUpScreen(): ReactElement {
       showToast('Verification code sent to your email', { tone: 'success' });
       navigate('/auth/verify-email');
     } catch (err) {
-      setServerErr(mapErrorToUi(err).description);
+      setServerErr(mapAuthError(err));
     }
   };
 
@@ -208,6 +232,9 @@ export function SignUpScreen(): ReactElement {
           </p>
         </form>
       </Card>
+      <div className="mt-3">
+        <ApiServerCard collapsible />
+      </div>
     </PageShell>
   );
 }
@@ -237,7 +264,7 @@ export function LogInScreen(): ReactElement {
       showToast('Signed in', { tone: 'success' });
       navigate(onboarded ? '/today' : '/onboarding/age-gate', { replace: true });
     } catch (err) {
-      setServerErr(mapErrorToUi(err).description);
+      setServerErr(mapAuthError(err));
     }
   };
 
@@ -288,6 +315,9 @@ export function LogInScreen(): ReactElement {
           </Button>
         </form>
       </Card>
+      <div className="mt-3">
+        <ApiServerCard collapsible />
+      </div>
     </PageShell>
   );
 }
@@ -316,7 +346,7 @@ export function ForgotPasswordScreen(): ReactElement {
       setPendingEmail(values.email);
       navigate('/auth/check-email');
     } catch (err) {
-      setServerErr(mapErrorToUi(err).description);
+      setServerErr(mapAuthError(err));
     }
   };
 
@@ -399,7 +429,7 @@ export function ResetPasswordScreen(): ReactElement {
       showToast('Password updated. Please log in.', { tone: 'success' });
       navigate('/auth/login', { replace: true });
     } catch (err) {
-      setServerErr(mapErrorToUi(err).description);
+      setServerErr(mapAuthError(err));
     }
   };
 
@@ -461,7 +491,7 @@ export function VerifyEmailScreen(): ReactElement {
       showToast('Email verified!', { tone: 'success' });
       navigate(onboarded ? '/today' : '/onboarding/age-gate', { replace: true });
     } catch (err) {
-      setServerErr(mapErrorToUi(err).description);
+      setServerErr(mapAuthError(err));
     }
   };
 
@@ -501,12 +531,16 @@ export function VerifyEmailScreen(): ReactElement {
 export function ContinueLocalScreen(): ReactElement {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
+  const [localErr, setLocalErr] = useState<string | null>(null);
 
   const handleStartLocal = async (): Promise<void> => {
     setBusy(true);
+    setLocalErr(null);
     try {
       const { onboarded } = await startLocalOnlySession();
       navigate(onboarded ? '/today' : '/onboarding/age-gate', { replace: true });
+    } catch (err) {
+      setLocalErr(mapErrorToUi(err).description);
     } finally {
       setBusy(false);
     }
@@ -520,6 +554,9 @@ export function ContinueLocalScreen(): ReactElement {
         onBack={() => navigate('/welcome')}
       />
       <Card className="flex flex-col gap-4">
+        {localErr ? (
+          <Banner tone="danger" title="Local storage error" description={localErr} />
+        ) : null}
         <p className="text-sm leading-relaxed text-ink">
           All meals, weights, steps, water, and goals stay inside encrypted SQLite on this device.
           You can create an account later anytime without losing history.

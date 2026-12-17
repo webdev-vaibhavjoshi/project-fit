@@ -23,8 +23,13 @@ export async function getDatabase(): Promise<SqliteExecutor> {
   if (activeExecutor && initPromise === null) {
     // Ensure custom test executors also have migrations applied if uninitialized.
     initPromise = (async () => {
-      await runMigrations(activeExecutor!);
-      return activeExecutor!;
+      try {
+        await runMigrations(activeExecutor!);
+        return activeExecutor!;
+      } catch (err) {
+        initPromise = null;
+        throw err;
+      }
     })();
     return initPromise;
   }
@@ -32,9 +37,14 @@ export async function getDatabase(): Promise<SqliteExecutor> {
 
   const exec = new CapacitorSqliteExecutor();
   initPromise = (async () => {
-    await runMigrations(exec);
-    activeExecutor = exec;
-    return exec;
+    try {
+      await runMigrations(exec);
+      activeExecutor = exec;
+      return exec;
+    } catch (err) {
+      initPromise = null;
+      throw err;
+    }
   })();
   return initPromise;
 }

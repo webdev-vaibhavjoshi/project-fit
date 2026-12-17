@@ -2,6 +2,7 @@
  * @file Authenticated API HTTP client with automatic access-token refresh rotation.
  */
 import { AppError, ErrorCode, type SyncMutation } from '@nutritrack/shared';
+import { getApiBaseUrl } from './api-base-url';
 import { clearAuthTokens, getOrCreateDeviceId, getSecret, setSecret } from './keystore';
 
 export interface AuthSessionResponse {
@@ -37,20 +38,21 @@ export interface ApiTransport {
   baseUrl?: string;
 }
 
-const DEFAULT_BASE_URL =
-  (import.meta.env['VITE_API_BASE_URL'] as string | undefined) ?? 'http://localhost:4000';
-
 /**
  * HTTP client communicating with `@nutritrack/api` `/v1/*` routes using Bearer JWTs from Keystore.
  */
 export class NutriTrackApiClient {
-  private readonly baseUrl: string;
+  private readonly explicitBaseUrl: string | null;
   private readonly fetchFn: typeof fetch;
   private refreshInFlight: Promise<string> | null = null;
 
   constructor(transport?: ApiTransport) {
-    this.baseUrl = (transport?.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, '');
+    this.explicitBaseUrl = transport?.baseUrl ? transport.baseUrl.replace(/\/+$/, '') : null;
     this.fetchFn = transport?.fetchFn ?? fetch.bind(globalThis);
+  }
+
+  private getBaseUrl(): string {
+    return (this.explicitBaseUrl ?? getApiBaseUrl()).replace(/\/+$/, '');
   }
 
   private async requestJson<T>(
@@ -76,12 +78,13 @@ export class NutriTrackApiClient {
     }
 
     let response: Response;
+    const baseUrl = this.getBaseUrl();
     try {
-      response = await this.fetchFn(`${this.baseUrl}${path}`, { ...fetchInit, headers });
+      response = await this.fetchFn(`${baseUrl}${path}`, { ...fetchInit, headers });
     } catch (cause) {
       throw new AppError({
         code: ErrorCode.OFFLINE,
-        message: 'Network request failed while offline or unreachable.',
+        message: `Cannot reach server at ${baseUrl}.`,
         httpStatus: 0,
         retryable: true,
         cause,

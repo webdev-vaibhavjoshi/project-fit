@@ -1,6 +1,7 @@
 /**
  * @file Public barrel export for Cobalt Glass UI kit primitives.
  */
+export { ApiServerCard, type ApiServerCardProps } from './api-server-card';
 export { Avatar, type AvatarProps } from './avatar';
 export { Badge, type BadgeProps, type BadgeTone } from './badge';
 export { Banner, type BannerProps, type BannerTone } from './banner';

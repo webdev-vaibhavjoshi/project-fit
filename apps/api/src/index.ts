@@ -12,7 +12,9 @@ import { createOtpDispatcher } from './services/mailer.js';
 const databaseUrl = resolveDatabaseUrl();
 const port = Number(process.env['PORT'] ?? 4000);
 const host = process.env['HOST'] ?? '127.0.0.1';
-const corsOrigin = process.env['CORS_ORIGIN'] ?? 'http://localhost:5173,capacitor://localhost';
+const corsOrigin =
+  process.env['CORS_ORIGIN'] ??
+  'https://localhost,http://localhost,capacitor://localhost,http://localhost:5173';
 const jwtSecret = process.env['JWT_SECRET'];
 const otpPepper = process.env['OTP_PEPPER'];
 

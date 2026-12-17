@@ -3,6 +3,8 @@
 **/*.tsbuildinfo
 **/*.apk
 **/*.aab
+**/*.jks
+**/*.keystore
 .DS_Store
 .env
 .env.*

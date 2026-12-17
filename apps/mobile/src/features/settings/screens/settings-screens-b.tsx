@@ -7,6 +7,7 @@ import { useState, type ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { HeaderBar, PageShell } from '../../../components/layout';
 import {
+  ApiServerCard,
   Banner,
   Button,
   Card,
@@ -250,6 +251,8 @@ export function AccountScreen(): ReactElement {
             </Button>
           ) : null}
         </Card>
+
+        <ApiServerCard />
 
         <Button variant="danger" fullWidth onClick={() => navigate('/settings/delete-account')}>
           Delete account &amp; purge data
