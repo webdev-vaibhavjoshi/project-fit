@@ -21,6 +21,8 @@ export default tseslint.config(
       '**/dist/**',
       '**/build/**',
       '**/android/**',
+      '**/e2e/**',
+      '**/playwright.config.ts',
       'screen-designs/**',
       'apps/mobile/public/**',
     ],

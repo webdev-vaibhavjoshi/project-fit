@@ -22,6 +22,12 @@ allprojects {
         google()
         mavenCentral()
     }
+    configurations.configureEach {
+        resolutionStrategy {
+            force "androidx.core:core:$androidxCoreVersion"
+            force "androidx.core:core-ktx:$androidxCoreVersion"
+        }
+    }
 }
 
 task clean(type: Delete) {

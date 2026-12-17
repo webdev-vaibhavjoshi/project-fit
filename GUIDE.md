@@ -28,11 +28,11 @@
 
 ## Build
 
-| Artifact                     | Command                                          |
-| :--------------------------- | :----------------------------------------------- |
-| Web & API production bundles | `pnpm build`                                     |
-| Android debug APK            | `cd apps/mobile/android && gradle assembleDebug` |
-| Android release APK/AAB      | `cd apps/mobile/android && gradle bundleRelease` |
+| Artifact                     | Command                                             |
+| :--------------------------- | :-------------------------------------------------- |
+| Web & API production bundles | `pnpm build`                                        |
+| Android debug APK            | `cd apps/mobile/android && ./gradlew assembleDebug` |
+| Android release APK/AAB      | `cd apps/mobile/android && ./gradlew bundleRelease` |
 
 ## Android
 
@@ -74,7 +74,7 @@
 | Run full quality gate       | `pnpm check && pnpm build`                                    |
 | Audit dependencies          | `pnpm audit --audit-level=high`                               |
 | Verify Android manifest     | `allowBackup=false`, `usesCleartextTraffic=false`, `portrait` |
-| Sign & build release bundle | `gradle bundleRelease` with release keystore env vars         |
+| Sign & build release bundle | `./gradlew bundleRelease` with release keystore env vars      |
 
 ## Troubleshooting
 

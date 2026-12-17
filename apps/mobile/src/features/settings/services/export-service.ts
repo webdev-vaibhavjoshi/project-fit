@@ -1,64 +1,125 @@
 /**
- * @file 3-tab Excel (.xlsx) exporter, JSON backup exporter/importer, and Gemini key verifier.
+ * @file 3-tab Excel (.xlsx) exporter (lazy-loaded write-excel-file), JSON backup exporter, and Gemini verifier.
  */
 import { Capacitor } from '@capacitor/core';
 import { Directory, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
-import * as XLSX from 'xlsx';
+import type { Cell, Row } from 'write-excel-file/universal-single-thread';
 import type { NutriTrackBackupPayload } from '../repositories/data-backup-repository';
 
+export interface ThreeTabWorkbookResult {
+  SheetNames: ['Daily Summary', 'Meal Log', 'Weight Log'];
+  buffer: ArrayBuffer;
+}
+
+function toHeaderRow(headers: string[]): Row {
+  return headers.map((header) => ({ value: header, type: String, fontWeight: 'bold' as const }));
+}
+
+function toCell(value: unknown): Cell {
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return { value, type: Number };
+  }
+  return { value: String(value ?? ''), type: String };
+}
+
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  for (let i = 0; i < bytes.byteLength; i += 1) {
+    binary += String.fromCharCode(bytes[i] ?? 0);
+  }
+  return btoa(binary);
+}
+
 /**
- * Build a 3-sheet Excel workbook (`Daily Summary`, `Meal Log`, `Weight Log`) across unlimited days.
+ * Dynamically load write-excel-file and build a 3-sheet Excel workbook across unlimited days.
  */
-export function buildThreeTabWorkbook(snapshot: NutriTrackBackupPayload): XLSX.WorkBook {
-  const summaryRows = snapshot.rollups.map((r) => ({
-    Date: r['local_date'],
-    Meals: r['meals_count'],
-    'Calories (kcal)': r['total_kcal'],
-    'Protein (g)': r['protein_g'],
-    'Carbs (g)': r['carbs_g'],
-    'Fat (g)': r['fat_g'],
-    'Water (L)': Number(((Number(r['water_ml']) || 0) / 1000).toFixed(2)),
-    'Weight (kg)': r['weight_kg'] ?? '',
-    Steps: r['steps'],
-  }));
+export async function buildThreeTabWorkbook(
+  snapshot: NutriTrackBackupPayload,
+): Promise<ThreeTabWorkbookResult> {
+  const { default: writeXlsxFile } = await import('write-excel-file/universal-single-thread');
 
-  const mealRows = snapshot.meals.map((m) => ({
-    Date: m['local_date'],
-    Category: m['slot'],
-    Meal: m['title'],
-    Calories: m['total_kcal'],
-    'Protein (g)': m['total_protein_g'],
-    'Carbs (g)': m['total_carbs_g'],
-    'Fat (g)': m['total_fat_g'],
-    Source: m['source'],
-  }));
+  const summaryRows: Row[] = [
+    toHeaderRow([
+      'Date',
+      'Meals',
+      'Calories (kcal)',
+      'Protein (g)',
+      'Carbs (g)',
+      'Fat (g)',
+      'Water (L)',
+      'Weight (kg)',
+      'Steps',
+    ]),
+    ...snapshot.rollups.map((r) => [
+      toCell(r['local_date']),
+      toCell(Number(r['meals_count'] ?? 0)),
+      toCell(Number(r['total_kcal'] ?? 0)),
+      toCell(Number(r['protein_g'] ?? 0)),
+      toCell(Number(r['carbs_g'] ?? 0)),
+      toCell(Number(r['fat_g'] ?? 0)),
+      toCell(Number(((Number(r['water_ml']) || 0) / 1000).toFixed(2))),
+      toCell(r['weight_kg'] === null || r['weight_kg'] === undefined ? '' : Number(r['weight_kg'])),
+      toCell(Number(r['steps'] ?? 0)),
+    ]),
+  ];
 
-  const weightRows = snapshot.weightLogs.map((w) => ({
-    Date: w['local_date'],
-    'Weight (kg)': w['weight_kg'],
-    Notes: w['notes'] ?? '',
-  }));
+  const mealRows: Row[] = [
+    toHeaderRow([
+      'Date',
+      'Category',
+      'Meal',
+      'Calories',
+      'Protein (g)',
+      'Carbs (g)',
+      'Fat (g)',
+      'Source',
+    ]),
+    ...snapshot.meals.map((m) => [
+      toCell(m['local_date']),
+      toCell(m['slot']),
+      toCell(m['title']),
+      toCell(Number(m['total_kcal'] ?? 0)),
+      toCell(Number(m['total_protein_g'] ?? 0)),
+      toCell(Number(m['total_carbs_g'] ?? 0)),
+      toCell(Number(m['total_fat_g'] ?? 0)),
+      toCell(m['source']),
+    ]),
+  ];
 
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), 'Daily Summary');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(mealRows), 'Meal Log');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(weightRows), 'Weight Log');
-  return wb;
+  const weightRows: Row[] = [
+    toHeaderRow(['Date', 'Weight (kg)', 'Notes']),
+    ...snapshot.weightLogs.map((w) => [
+      toCell(w['local_date']),
+      toCell(Number(w['weight_kg'] ?? 0)),
+      toCell(w['notes'] ?? ''),
+    ]),
+  ];
+
+  const buffer = await writeXlsxFile([
+    { sheet: 'Daily Summary', data: summaryRows },
+    { sheet: 'Meal Log', data: mealRows },
+    { sheet: 'Weight Log', data: weightRows },
+  ]).toArrayBuffer();
+
+  return {
+    SheetNames: ['Daily Summary', 'Meal Log', 'Weight Log'],
+    buffer,
+  };
 }
 
 /**
  * Export 3-tab `.xlsx` file cleanly on Android (Filesystem + Share) or Web download.
  */
 export async function exportThreeTabExcel(snapshot: NutriTrackBackupPayload): Promise<void> {
-  const wb = buildThreeTabWorkbook(snapshot);
+  const wb = await buildThreeTabWorkbook(snapshot);
   const fileName = `NutriTrack_Log_${new Date().toISOString().slice(0, 10)}.xlsx`;
 
   if (Capacitor.isNativePlatform()) {
-    const base64 = XLSX.write(wb, { type: 'base64', bookType: 'xlsx' }) as string;
     const saved = await Filesystem.writeFile({
       path: fileName,
-      data: base64,
+      data: arrayBufferToBase64(wb.buffer),
       directory: Directory.Cache,
     });
     await Share.share({
@@ -69,8 +130,7 @@ export async function exportThreeTabExcel(snapshot: NutriTrackBackupPayload): Pr
     return;
   }
 
-  const out = XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer;
-  const blob = new Blob([out], {
+  const blob = new Blob([wb.buffer], {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   });
   const url = URL.createObjectURL(blob);

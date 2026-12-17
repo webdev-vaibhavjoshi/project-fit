@@ -60,8 +60,9 @@ describe('Phase 8 Data Backup, Restore & 3-Tab Excel Export', () => {
     });
 
     const snapshot = await exportLocalBackupSnapshot(userId, db);
-    const wb = buildThreeTabWorkbook(snapshot);
+    const wb = await buildThreeTabWorkbook(snapshot);
     expect(wb.SheetNames).toEqual(['Daily Summary', 'Meal Log', 'Weight Log']);
+    expect(wb.buffer.byteLength).toBeGreaterThan(500);
 
     // Wipe and restore via Replace mode -> brings records & daily_rollups cleanly back!
     await wipeAllLocalUserData(userId, db);
