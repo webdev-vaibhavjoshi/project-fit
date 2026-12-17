@@ -1,16 +1,17 @@
-PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 16:59 IST
+PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 17:02 IST
 PHASE: 0 - Research, ADRs & Documentation
-CURRENT TASK: P0-T4 Write docs/API.md, docs/SYNC.md, docs/SECURITY.md, docs/NUTRITION_MATH.md
+CURRENT TASK: P0-T5 Write docs/SCREEN_MAP.md (all 73 IDs) & GUIDE.md
 LAST COMPLETED:
+- P0-T4 Wrote docs/API.md (OpenAPI 3.1), docs/SYNC.md, docs/SECURITY.md, docs/NUTRITION_MATH.md
 - P0-T3 Wrote docs/ARCHITECTURE.md & docs/DATABASE.md (MySQL 8.4 + SQLite DDLs + ERD)
 - P0-T2 Wrote CONVENTIONS.md and DESIGN_SYSTEM.md (Cobalt Glass tokens)
 - P0-T1 Researched exact npm versions & created ADRs 001-006
 NEXT (ordered):
-1. P0-T4 Write docs/API.md (OpenAPI), docs/SYNC.md, docs/SECURITY.md, docs/NUTRITION_MATH.md
-2. P0-T5 Write docs/SCREEN_MAP.md (73 screen IDs) & GUIDE.md
-3. P1-T1 Scaffold pnpm monorepo (apps/mobile, apps/api, packages/shared) + ESLint boundaries
-4. P1-T2 Build Cobalt Glass tokens, UI kit primitives, /__kitchen-sink & pnpm check:design
-5. P1-T3 Setup GitHub Actions CI & Dependabot
+1. P0-T5 Write docs/SCREEN_MAP.md (all 73 screen IDs) & GUIDE.md
+2. P1-T1 Scaffold pnpm monorepo (apps/mobile, apps/api, packages/shared) + ESLint boundaries
+3. P1-T2 Build Cobalt Glass tokens, UI kit primitives, /__kitchen-sink & pnpm check:design
+4. P1-T3 Setup GitHub Actions CI, Dependabot & Docker Compose
+5. P2-T1 Build SQLite client, SQLCipher Keystore bootstrap & SQLite migrations
 DECISIONS:
 - Screen designs in screen-designs/ (73 Stitch code.html exports, 0 PNGs); ADR-002
 - Monorepo pnpm 12.29.0 + Node 22.23.5; ADR-001
@@ -18,11 +19,11 @@ DECISIONS:
 - Fastify 5.12.10 + Kysely 0.29.10 + Zod 4.6.7 + MySQL 8.4; ADR-004, ADR-005
 - Argon2id + jose JWT + rotating refresh + MASVS L1 / ASVS L2; ADR-006
 BLOCKERS: docker not found locally (MariaDB 13.1.2 present; docker-compose.yml targets MySQL 8.4 for CI/production)
-FILES IN PROGRESS: docs/API.md, docs/SYNC.md, docs/SECURITY.md, docs/NUTRITION_MATH.md
+FILES IN PROGRESS: docs/SCREEN_MAP.md, GUIDE.md
 VERIFIED COMMANDS: npm view (all pinned versions), pnpm -v (12.29.0)
-RESUME INSTRUCTIONS: Write API, SYNC, SECURITY, and NUTRITION_MATH docs, update workflow.txt, commit.
+RESUME INSTRUCTIONS: Write docs/SCREEN_MAP.md (73 IDs) and GUIDE.md (<=120 lines), update workflow.txt, commit, then start Phase 1.
 PROGRESS:
-[ ] Phase 0: Research, ADRs, Docs & GUIDE.md (3/5 tasks)
+[ ] Phase 0: Research, ADRs, Docs & GUIDE.md (4/5 tasks)
 [ ] Phase 1: Monorepo, Tooling, CI, Tokens, UI Kit, Kitchen Sink, Design Guard
 [ ] Phase 2: Local SQLite (SQLCipher), Migrations, Repos, IndexedDB Migration
 [ ] Phase 3: Backend Fastify + MySQL 8.4 + Auth + Sync + Tests
