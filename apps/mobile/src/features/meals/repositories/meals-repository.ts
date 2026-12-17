@@ -144,9 +144,10 @@ export interface CreateMealInput {
  * and enqueue sync outbox mutations.
  */
 export async function createMealWithItems(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   input: CreateMealInput,
 ): Promise<Meal> {
+  const exec = db ?? (await getDatabase());
   const mealId = input.id ?? uuidv7();
   const now = new Date().toISOString();
   const loggedAt = input.loggedAt ?? now;
@@ -156,7 +157,7 @@ export async function createMealWithItems(
   const totalCarbsG = Math.round(input.items.reduce((acc, i) => acc + i.carbsG, 0) * 100) / 100;
   const totalFatG = Math.round(input.items.reduce((acc, i) => acc + i.fatG, 0) * 100) / 100;
 
-  return db.transaction(async (tx) => {
+  return exec.transaction(async (tx) => {
     await tx.run(
       `INSERT INTO meals (
         id, user_id, local_date, tz_offset_min, logged_at, slot, title, source,
@@ -302,6 +303,83 @@ export async function softDeleteMeal(
       now,
     );
     await recomputeDailyRollup(tx, meal.user_id, meal.local_date, now);
+  });
+}
+
+/**
+ * Fetch a single meal and its items by ID for 5.5 Meal Detail & 5.9 Edit Entry.
+ */
+export async function getMealById(
+  db: SqliteExecutor | undefined,
+  mealId: string,
+): Promise<Meal | null> {
+  const exec = db ?? (await getDatabase());
+  const [row] = await exec.query<MealRow>(
+    'SELECT * FROM meals WHERE id = ? AND deleted_at IS NULL',
+    [mealId],
+  );
+  if (!row) return null;
+  const items = await exec.query<MealItemRow>(
+    'SELECT * FROM meal_items WHERE meal_id = ? AND deleted_at IS NULL ORDER BY created_at ASC',
+    [mealId],
+  );
+  return mapMealRowToDomain(row, items.map(mapMealItemRowToDomain));
+}
+
+/**
+ * Update an existing meal's slot/title/macros (5.9 EditEntrySheet), recompute rollup & enqueue outbox.
+ */
+export async function updateMealEntry(
+  db: SqliteExecutor | undefined,
+  input: {
+    mealId: string;
+    title: string;
+    slot: MealSlot;
+    totalKcal: number;
+    totalProteinG: number;
+    totalCarbsG: number;
+    totalFatG: number;
+    notes?: string;
+    deviceId: string;
+  },
+): Promise<Meal | null> {
+  const exec = db ?? (await getDatabase());
+  const now = new Date().toISOString();
+  return exec.transaction(async (tx) => {
+    const [existing] = await tx.query<MealRow>(
+      'SELECT * FROM meals WHERE id = ? AND deleted_at IS NULL',
+      [input.mealId],
+    );
+    if (!existing) return null;
+
+    await tx.run(
+      `UPDATE meals
+       SET title = ?, slot = ?, total_kcal = ?, total_protein_g = ?, total_carbs_g = ?,
+           total_fat_g = ?, notes = ?, version = version + 1, device_id = ?, updated_at = ?
+       WHERE id = ?`,
+      [
+        input.title.trim(),
+        input.slot,
+        Math.round(input.totalKcal),
+        input.totalProteinG,
+        input.totalCarbsG,
+        input.totalFatG,
+        input.notes ?? '',
+        input.deviceId,
+        now,
+        input.mealId,
+      ],
+    );
+
+    const [updated] = await tx.query<MealRow>('SELECT * FROM meals WHERE id = ?', [input.mealId]);
+    const domain = mapMealRowToDomain(updated!);
+    await enqueueOutboxMutation(
+      tx,
+      { entity: 'meals', entityId: input.mealId, op: 'upsert', payload: { ...domain } },
+      now,
+    );
+    await recomputeDailyRollup(tx, existing.user_id, existing.local_date, now);
+    return domain;
   });
 }
 

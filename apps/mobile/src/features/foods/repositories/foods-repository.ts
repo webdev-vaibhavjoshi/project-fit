@@ -9,7 +9,7 @@ import {
   type FoodSource,
   type ResolutionSource,
 } from '@nutritrack/shared';
-import { enqueueOutboxMutation, type SqliteExecutor } from '../../../db';
+import { enqueueOutboxMutation, getDatabase, type SqliteExecutor } from '../../../db';
 
 interface FoodRow extends Record<string, unknown> {
   id: string;
@@ -80,14 +80,15 @@ const SOURCE_PRIORITY_SQL = "CASE source WHEN 'user' THEN 0 WHEN 'seed' THEN 1 E
  * Search foods visible to the user (custom/AI owned + global seed foods).
  */
 export async function listFoods(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   userId: string,
   searchTerm = '',
   onlyFavorites = false,
 ): Promise<Food[]> {
+  const exec = db ?? (await getDatabase());
   const norm = normalizeFoodKey(searchTerm);
   const like = `%${norm}%`;
-  const rows = await db.query<FoodRow>(
+  const rows = await exec.query<FoodRow>(
     `SELECT * FROM foods
      WHERE deleted_at IS NULL
        AND (owner_user_id IS NULL OR owner_user_id = ?)
@@ -101,18 +102,34 @@ export async function listFoods(
 }
 
 /**
+ * Fetch a single food by ID or null if deleted/missing.
+ */
+export async function getFoodById(
+  db: SqliteExecutor | undefined,
+  foodId: string,
+): Promise<Food | null> {
+  const exec = db ?? (await getDatabase());
+  const [row] = await exec.query<FoodRow>(
+    'SELECT * FROM foods WHERE id = ? AND deleted_at IS NULL',
+    [foodId],
+  );
+  return row ? mapFoodRowToDomain(row) : null;
+}
+
+/**
  * Resolve a food name offline: user/global exact norm_key -> food_aliases -> fuzzy match.
  * Fuzzy scores below 0.9 require explicit user confirmation per F-01.
  */
 export async function resolveLocalFoodMatch(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   userId: string,
   queryText: string,
 ): Promise<FoodResolutionMatch | null> {
+  const exec = db ?? (await getDatabase());
   const norm = normalizeFoodKey(queryText);
   if (!norm) return null;
 
-  const exactRows = await db.query<FoodRow>(
+  const exactRows = await exec.query<FoodRow>(
     `SELECT * FROM foods
      WHERE deleted_at IS NULL
        AND (owner_user_id IS NULL OR owner_user_id = ?)
@@ -130,7 +147,7 @@ export async function resolveLocalFoodMatch(
     };
   }
 
-  const aliasRows = await db.query<FoodRow>(
+  const aliasRows = await exec.query<FoodRow>(
     `SELECT f.* FROM food_aliases a
      JOIN foods f ON f.id = a.food_id
      WHERE a.deleted_at IS NULL
@@ -150,7 +167,7 @@ export async function resolveLocalFoodMatch(
     };
   }
 
-  const candidates = await db.query<FoodRow>(
+  const candidates = await exec.query<FoodRow>(
     `SELECT * FROM foods
      WHERE deleted_at IS NULL AND (owner_user_id IS NULL OR owner_user_id = ?)
      ORDER BY ${SOURCE_PRIORITY_SQL}, use_count DESC
@@ -184,7 +201,7 @@ export async function resolveLocalFoodMatch(
  * Create or update a user-custom or AI-resolved food item and enqueue an outbox mutation.
  */
 export async function saveFood(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   input: {
     id?: string;
     ownerUserId: string;
@@ -201,11 +218,12 @@ export async function saveFood(
     deviceId: string;
   },
 ): Promise<Food> {
+  const exec = db ?? (await getDatabase());
   const id = input.id ?? uuidv7();
   const now = new Date().toISOString();
   const normKey = normalizeFoodKey(input.name);
 
-  return db.transaction(async (tx) => {
+  return exec.transaction(async (tx) => {
     const existing = await tx.query<FoodRow>('SELECT * FROM foods WHERE id = ?', [id]);
     const nextVersion = existing[0] ? Number(existing[0].version) + 1 : 1;
     const createdAt = existing[0]?.created_at ?? now;
@@ -272,12 +290,13 @@ export async function saveFood(
  * Toggle favorite status on a user food and queue sync update.
  */
 export async function toggleFoodFavorite(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   foodId: string,
   deviceId: string,
 ): Promise<boolean> {
+  const exec = db ?? (await getDatabase());
   const now = new Date().toISOString();
-  return db.transaction(async (tx) => {
+  return exec.transaction(async (tx) => {
     const [row] = await tx.query<FoodRow>(
       'SELECT * FROM foods WHERE id = ? AND deleted_at IS NULL',
       [foodId],

@@ -1,7 +1,12 @@
 /**
  * @file Public barrel export for the `body` feature (weight, water, steps).
  */
-export { useBodyMetrics, useQuickWaterMutation } from './hooks/use-body';
+export {
+  useBodyMetrics,
+  useLogWeightMutation,
+  useQuickWaterMutation,
+  useUpsertStepsMutation,
+} from './hooks/use-body';
 export {
   listStepLogs,
   listWaterLogsByDate,

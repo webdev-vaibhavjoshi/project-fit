@@ -10,6 +10,8 @@ interface LogSheetState {
   initialTab: LogSheetTab;
   targetDate: string;
   openSheet: (tab?: LogSheetTab, targetDate?: string) => void;
+  setTab: (tab: LogSheetTab) => void;
+  setTargetDate: (date: string) => void;
   closeSheet: () => void;
 }
 
@@ -21,5 +23,7 @@ export const useLogSheetStore = create<LogSheetState>((set) => ({
   targetDate: todayIso(),
   openSheet: (tab = 'meal', date) =>
     set({ open: true, initialTab: tab, targetDate: date ?? todayIso() }),
+  setTab: (initialTab) => set({ initialTab }),
+  setTargetDate: (targetDate) => set({ targetDate }),
   closeSheet: () => set({ open: false }),
 }));

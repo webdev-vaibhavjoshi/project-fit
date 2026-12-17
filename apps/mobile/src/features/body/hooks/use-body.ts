@@ -1,5 +1,5 @@
 /**
- * @file Body tracking TanStack Query hooks for weight, water, and steps logs.
+ * @file Body tracking TanStack Query hooks and mutations for weight, water, and steps logs.
  */
 import { LOCAL_ANON_USER_ID } from '@nutritrack/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -39,7 +39,7 @@ export function useBodyMetrics(localDate: string) {
 }
 
 /**
- * Quick water logging mutation invalidating body and dashboard queries.
+ * Water logging mutation invalidating body and dashboard queries.
  */
 export function useQuickWaterMutation(localDate: string) {
   const queryClient = useQueryClient();
@@ -53,7 +53,7 @@ export function useQuickWaterMutation(localDate: string) {
         localDate,
         tzOffsetMin: -new Date().getTimezoneOffset(),
         amountMl,
-        label: `+${amountMl} ml quick add`,
+        label: `+${amountMl} ml`,
         deviceId,
       });
     },
@@ -61,6 +61,61 @@ export function useQuickWaterMutation(localDate: string) {
       await queryClient.invalidateQueries({ queryKey: ['body'] });
       await queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       showToast('Water logged', { tone: 'success' });
+    },
+  });
+}
+
+/**
+ * Body weight logging mutation updating rollups atomically.
+ */
+export function useLogWeightMutation(localDate: string) {
+  const queryClient = useQueryClient();
+  const userId = useAuthStore((s) => s.session?.userId ?? LOCAL_ANON_USER_ID);
+
+  return useMutation({
+    mutationFn: async (input: { weightKg: number; notes?: string }) => {
+      const deviceId = await getOrCreateDeviceId();
+      return logWeight(undefined, {
+        userId,
+        localDate,
+        tzOffsetMin: -new Date().getTimezoneOffset(),
+        weightKg: input.weightKg,
+        notes: input.notes,
+        deviceId,
+      });
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['body'] });
+      await queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      showToast('Weight logged', { tone: 'success' });
+    },
+  });
+}
+
+/**
+ * Steps logging mutation supporting `add` delta vs `set` daily total.
+ */
+export function useUpsertStepsMutation(localDate: string) {
+  const queryClient = useQueryClient();
+  const userId = useAuthStore((s) => s.session?.userId ?? LOCAL_ANON_USER_ID);
+
+  return useMutation({
+    mutationFn: async (input: { steps: number; mode: 'add' | 'set'; notes?: string }) => {
+      const deviceId = await getOrCreateDeviceId();
+      return upsertSteps(undefined, {
+        userId,
+        localDate,
+        tzOffsetMin: -new Date().getTimezoneOffset(),
+        steps: input.steps,
+        mode: input.mode,
+        notes: input.notes,
+        deviceId,
+      });
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['body'] });
+      await queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      showToast('Steps saved', { tone: 'success' });
     },
   });
 }

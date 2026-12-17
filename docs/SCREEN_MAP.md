@@ -36,21 +36,21 @@ Source directory: `screen-designs/`. Every ID maps 1:1 to a route or modal/sheet
 | 4.7  | `4.7_calendar_history_light`               | `/history` -> `CalendarHistoryScreen`               | `today`         | done    |
 | 4.8  | `4.8_day_detail_light`                     | `/history/:date` -> `DayDetailScreen`               | `today`         | done    |
 | 4.9  | `4.9_streak_milestones_light`              | `/streak` -> `StreakMilestonesScreen`               | `today`         | done    |
-| 5.1  | `5.1_log_meal_text_light`                  | `LogSheet` (Meal -> Text tab)                       | `meals`         | pending |
-| 5.2  | `5.2_log_meal_text_photo_light`            | `LogSheet` (Meal -> Text + Photo)                   | `meals`         | pending |
-| 5.3  | `5.3_log_meal_recents_favorites_light`     | `LogSheet` (Meal -> Recents & Favorites)            | `meals`         | pending |
-| 5.4  | `5.4_ai_analyzing_light`                   | `AiAnalyzingState` inside `LogSheet`                | `meals`         | pending |
-| 5.5  | `5.5_meal_detail_light`                    | `/meals/:id` -> `MealDetailSheet`                   | `meals`         | pending |
-| 5.6  | `5.6_log_water_light`                      | `LogSheet` (Water tab)                              | `body`          | pending |
-| 5.7  | `5.7_log_steps_light`                      | `LogSheet` (Steps tab)                              | `body`          | pending |
-| 5.8  | `5.8_log_weight_light`                     | `LogSheet` (Weight tab)                             | `body`          | pending |
-| 5.9  | `5.9_edit_entry_light`                     | `EditEntrySheet` (Meal/Water/Steps/Weight)          | `meals`/`body`  | pending |
-| 5.10 | `5.10_delete_undo_light`                   | `Toast` with Undo action                            | `system`        | pending |
-| 5.11 | `5.11_date_picker_light`                   | `DatePickerSheet`                                   | `components/ui` | pending |
+| 5.1  | `5.1_log_meal_text_light`                  | `LogSheet` (Meal -> Text tab)                       | `meals`         | done    |
+| 5.2  | `5.2_log_meal_text_photo_light`            | `LogSheet` (Meal -> Text + Photo)                   | `meals`         | done    |
+| 5.3  | `5.3_log_meal_recents_favorites_light`     | `LogSheet` (Meal -> Recents & Favorites)            | `meals`         | done    |
+| 5.4  | `5.4_ai_analyzing_light`                   | `AiAnalyzingState` inside `LogSheet`                | `meals`         | done    |
+| 5.5  | `5.5_meal_detail_light`                    | `/meals/:id` -> `MealDetailSheet`                   | `meals`         | done    |
+| 5.6  | `5.6_log_water_light`                      | `LogSheet` (Water tab)                              | `body`          | done    |
+| 5.7  | `5.7_log_steps_light`                      | `LogSheet` (Steps tab)                              | `body`          | done    |
+| 5.8  | `5.8_log_weight_light`                     | `LogSheet` (Weight tab)                             | `body`          | done    |
+| 5.9  | `5.9_edit_entry_light`                     | `EditEntrySheet` (Meal/Water/Steps/Weight)          | `meals`/`body`  | done    |
+| 5.10 | `5.10_delete_undo_light`                   | `Toast` with Undo action                            | `system`        | done    |
+| 5.11 | `5.11_date_picker_light`                   | `DatePickerSheet`                                   | `components/ui` | done    |
 | 5.12 | `5.12_target_range_info_light`             | `TargetRangePopover` inside `TodayScreen`           | `today`         | done    |
-| 6.1  | `6.1_food_library_light`                   | `/foods` -> `FoodLibraryScreen`                     | `foods`         | pending |
-| 6.2  | `6.2_create_custom_food_light`             | `/foods/new` -> `CreateCustomFoodScreen`            | `foods`         | pending |
-| 6.3  | `6.3_food_detail_light`                    | `/foods/:id` -> `FoodDetailScreen`                  | `foods`         | pending |
+| 6.1  | `6.1_food_library_light`                   | `/foods` -> `FoodLibraryScreen`                     | `foods`         | done    |
+| 6.2  | `6.2_create_custom_food_light`             | `/foods/new` -> `CreateCustomFoodScreen`            | `foods`         | done    |
+| 6.3  | `6.3_food_detail_light`                    | `/foods/:id` -> `FoodDetailScreen`                  | `foods`         | done    |
 | 7.1  | `7.1_settings_home_light`                  | `/settings` -> `SettingsHomeScreen`                 | `settings`      | pending |
 | 7.2  | `7.2_edit_profile_light`                   | `/settings/profile` -> `EditProfileScreen`          | `settings`      | pending |
 | 7.3  | `7.3_goals_light`                          | `/settings/goals` -> `GoalsSettingsScreen`          | `settings`      | pending |

@@ -16,7 +16,7 @@ export function CalendarHistoryScreen(): ReactElement {
   const navigate = useNavigate();
   const todayIso = new Date().toISOString().slice(0, 10);
   const { data } = useDashboardData(shiftIsoDate(todayIso, -365), todayIso);
-  const rollups = data?.allRollups ?? [];
+  const rollups = useMemo(() => data?.allRollups ?? [], [data?.allRollups]);
 
   const loggedSet = useMemo(() => new Set(rollups.map((r) => r.localDate)), [rollups]);
   const last28 = useMemo(() => {

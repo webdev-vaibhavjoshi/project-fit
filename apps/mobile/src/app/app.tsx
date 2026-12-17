@@ -20,8 +20,10 @@ import {
   WelcomeScreen,
 } from '../features/auth';
 import { BodyStepsScreen, BodyWaterScreen, BodyWeightScreen } from '../features/body';
+import { CreateCustomFoodScreen, FoodDetailScreen, FoodLibraryScreen } from '../features/foods';
 import { InsightsScreen } from '../features/insights';
-import { MealsScreen } from '../features/meals';
+import { UnifiedLogSheet } from '../features/logging';
+import { MealDetailScreen, MealsScreen } from '../features/meals';
 import {
   AboutYouStep,
   ActivityStep,
@@ -97,6 +99,7 @@ export function App(): ReactElement {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <ToastViewport />
+        <UnifiedLogSheet />
         <Routes>
           <Route path="/" element={<SplashScreen />} />
           <Route path="/splash" element={<SplashScreen />} />
@@ -125,6 +128,10 @@ export function App(): ReactElement {
 
           <Route path="/today" element={<TodayRoute />} />
           <Route path="/meals" element={<MealsScreen />} />
+          <Route path="/meals/:id" element={<MealDetailScreen />} />
+          <Route path="/foods" element={<FoodLibraryScreen />} />
+          <Route path="/foods/new" element={<CreateCustomFoodScreen />} />
+          <Route path="/foods/:id" element={<FoodDetailScreen />} />
           <Route path="/body" element={<BodyWeightScreen />} />
           <Route path="/body/water" element={<BodyWaterScreen />} />
           <Route path="/body/steps" element={<BodyStepsScreen />} />
