@@ -8,7 +8,12 @@ import {
   type WaterLog,
   type WeightLog,
 } from '@nutritrack/shared';
-import { enqueueOutboxMutation, recomputeDailyRollup, type SqliteExecutor } from '../../../db';
+import {
+  enqueueOutboxMutation,
+  getDatabase,
+  recomputeDailyRollup,
+  type SqliteExecutor,
+} from '../../../db';
 
 interface WaterRow extends Record<string, unknown> {
   id: string;
@@ -121,7 +126,7 @@ export function mapStepRowToDomain(r: StepRow): StepLog {
  * Add a water intake entry, recompute `daily_rollups`, and enqueue outbox mutation.
  */
 export async function logWater(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   input: {
     id?: string;
     userId: string;
@@ -133,11 +138,12 @@ export async function logWater(
     loggedAt?: string;
   },
 ): Promise<WaterLog> {
+  const exec = db ?? (await getDatabase());
   const id = input.id ?? uuidv7();
   const now = new Date().toISOString();
   const loggedAt = input.loggedAt ?? now;
 
-  return db.transaction(async (tx) => {
+  return exec.transaction(async (tx) => {
     await tx.run(
       `INSERT INTO water_logs (
         id, user_id, local_date, tz_offset_min, logged_at, amount_ml, label,
@@ -172,7 +178,7 @@ export async function logWater(
  * Log body weight entry, recompute `daily_rollups`, and enqueue outbox mutation.
  */
 export async function logWeight(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   input: {
     id?: string;
     userId: string;
@@ -184,11 +190,12 @@ export async function logWeight(
     loggedAt?: string;
   },
 ): Promise<WeightLog> {
+  const exec = db ?? (await getDatabase());
   const id = input.id ?? uuidv7();
   const now = new Date().toISOString();
   const loggedAt = input.loggedAt ?? now;
 
-  return db.transaction(async (tx) => {
+  return exec.transaction(async (tx) => {
     await tx.run(
       `INSERT INTO weight_logs (
         id, user_id, local_date, tz_offset_min, logged_at, weight_kg, notes,
@@ -223,7 +230,7 @@ export async function logWeight(
  * Upsert steps for `(userId, localDate, source)`, either setting total or adding delta.
  */
 export async function upsertSteps(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   input: {
     id?: string;
     userId: string;
@@ -237,11 +244,12 @@ export async function upsertSteps(
     loggedAt?: string;
   },
 ): Promise<StepLog> {
+  const exec = db ?? (await getDatabase());
   const now = new Date().toISOString();
   const source = input.source ?? 'manual';
   const loggedAt = input.loggedAt ?? now;
 
-  return db.transaction(async (tx) => {
+  return exec.transaction(async (tx) => {
     const [existing] = await tx.query<StepRow>(
       'SELECT * FROM step_logs WHERE user_id = ? AND local_date = ? AND source = ?',
       [input.userId, input.localDate, source],
@@ -297,11 +305,12 @@ export async function upsertSteps(
  * Fetch recent weight logs ordered newest first.
  */
 export async function listWeightLogs(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   userId: string,
   limit = 60,
 ): Promise<WeightLog[]> {
-  const rows = await db.query<WeightRow>(
+  const exec = db ?? (await getDatabase());
+  const rows = await exec.query<WeightRow>(
     `SELECT * FROM weight_logs
      WHERE user_id = ? AND deleted_at IS NULL
      ORDER BY local_date DESC, logged_at DESC
@@ -315,11 +324,12 @@ export async function listWeightLogs(
  * Fetch water logs for a given localDate.
  */
 export async function listWaterLogsByDate(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   userId: string,
   localDate: string,
 ): Promise<WaterLog[]> {
-  const rows = await db.query<WaterRow>(
+  const exec = db ?? (await getDatabase());
+  const rows = await exec.query<WaterRow>(
     `SELECT * FROM water_logs
      WHERE user_id = ? AND local_date = ? AND deleted_at IS NULL
      ORDER BY logged_at DESC`,
@@ -332,11 +342,12 @@ export async function listWaterLogsByDate(
  * Fetch step logs ordered newest first.
  */
 export async function listStepLogs(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   userId: string,
   limit = 60,
 ): Promise<StepLog[]> {
-  const rows = await db.query<StepRow>(
+  const exec = db ?? (await getDatabase());
+  const rows = await exec.query<StepRow>(
     `SELECT * FROM step_logs
      WHERE user_id = ? AND deleted_at IS NULL
      ORDER BY local_date DESC, logged_at DESC

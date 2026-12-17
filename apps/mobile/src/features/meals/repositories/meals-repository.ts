@@ -9,7 +9,12 @@ import {
   type MealSource,
   type ResolutionSource,
 } from '@nutritrack/shared';
-import { enqueueOutboxMutation, recomputeDailyRollup, type SqliteExecutor } from '../../../db';
+import {
+  enqueueOutboxMutation,
+  getDatabase,
+  recomputeDailyRollup,
+  type SqliteExecutor,
+} from '../../../db';
 
 interface MealRow extends Record<string, unknown> {
   id: string;
@@ -242,11 +247,12 @@ export async function createMealWithItems(
  * List active meals for a single local_date along with their child meal items.
  */
 export async function listMealsByDate(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   userId: string,
   localDate: string,
 ): Promise<Meal[]> {
-  const rows = await db.query<MealRow>(
+  const exec = db ?? (await getDatabase());
+  const rows = await exec.query<MealRow>(
     `SELECT * FROM meals
      WHERE user_id = ? AND local_date = ? AND deleted_at IS NULL
      ORDER BY logged_at DESC, created_at DESC`,
@@ -256,7 +262,7 @@ export async function listMealsByDate(
 
   const result: Meal[] = [];
   for (const row of rows) {
-    const itemRows = await db.query<MealItemRow>(
+    const itemRows = await exec.query<MealItemRow>(
       'SELECT * FROM meal_items WHERE meal_id = ? AND deleted_at IS NULL ORDER BY created_at ASC',
       [row.id],
     );
@@ -269,12 +275,13 @@ export async function listMealsByDate(
  * Soft-delete a meal + its items, update `daily_rollups`, and queue deletion tombstone.
  */
 export async function softDeleteMeal(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   mealId: string,
   deviceId: string,
 ): Promise<void> {
+  const exec = db ?? (await getDatabase());
   const now = new Date().toISOString();
-  await db.transaction(async (tx) => {
+  await exec.transaction(async (tx) => {
     const [meal] = await tx.query<MealRow>(
       'SELECT * FROM meals WHERE id = ? AND deleted_at IS NULL',
       [mealId],
@@ -302,12 +309,13 @@ export async function softDeleteMeal(
  * Restore a soft-deleted meal (Undo support) and recompute rollups.
  */
 export async function restoreMeal(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   mealId: string,
   deviceId: string,
 ): Promise<void> {
+  const exec = db ?? (await getDatabase());
   const now = new Date().toISOString();
-  await db.transaction(async (tx) => {
+  await exec.transaction(async (tx) => {
     const [meal] = await tx.query<MealRow>('SELECT * FROM meals WHERE id = ?', [mealId]);
     if (!meal) return;
 

@@ -18,7 +18,7 @@ import {
   type WaterUnit,
   type WeightUnit,
 } from '@nutritrack/shared';
-import { enqueueOutboxMutation, type SqliteExecutor } from '../../../db';
+import { enqueueOutboxMutation, getDatabase, type SqliteExecutor } from '../../../db';
 
 interface ProfileRow extends Record<string, unknown> {
   user_id: string;
@@ -190,10 +190,11 @@ export function mapReminderRowToDomain(r: ReminderRow): Reminder {
  * Read user profile for `userId` or null if onboarding has not completed.
  */
 export async function getUserProfile(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   userId: string,
 ): Promise<UserProfile | null> {
-  const [row] = await db.query<ProfileRow>(
+  const exec = db ?? (await getDatabase());
+  const [row] = await exec.query<ProfileRow>(
     'SELECT * FROM user_profiles WHERE user_id = ? AND deleted_at IS NULL',
     [userId],
   );
@@ -204,11 +205,12 @@ export async function getUserProfile(
  * Upsert user profile and queue outbox mutation.
  */
 export async function saveUserProfile(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   input: Omit<UserProfile, 'version' | 'createdAt' | 'updatedAt' | 'deletedAt'>,
 ): Promise<UserProfile> {
+  const exec = db ?? (await getDatabase());
   const now = new Date().toISOString();
-  return db.transaction(async (tx) => {
+  return exec.transaction(async (tx) => {
     await tx.run(
       `INSERT INTO user_profiles (
         user_id, display_name, sex, birth_date, height_cm, activity_level,
@@ -257,10 +259,11 @@ export async function saveUserProfile(
  * Read user settings (returns null if never persisted).
  */
 export async function getUserSettings(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   userId: string,
 ): Promise<UserSettings | null> {
-  const [row] = await db.query<SettingsRow>(
+  const exec = db ?? (await getDatabase());
+  const [row] = await exec.query<SettingsRow>(
     'SELECT * FROM user_settings WHERE user_id = ? AND deleted_at IS NULL',
     [userId],
   );
@@ -271,11 +274,12 @@ export async function getUserSettings(
  * Upsert user settings and queue outbox mutation.
  */
 export async function saveUserSettings(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   input: Omit<UserSettings, 'version' | 'createdAt' | 'updatedAt' | 'deletedAt'>,
 ): Promise<UserSettings> {
+  const exec = db ?? (await getDatabase());
   const now = new Date().toISOString();
-  return db.transaction(async (tx) => {
+  return exec.transaction(async (tx) => {
     await tx.run(
       `INSERT INTO user_settings (
         user_id, theme, density, weight_unit, water_unit, height_unit,
@@ -326,8 +330,12 @@ export async function saveUserSettings(
 /**
  * Fetch the active nutrition goal for `userId`.
  */
-export async function getActiveGoal(db: SqliteExecutor, userId: string): Promise<UserGoal | null> {
-  const [row] = await db.query<GoalRow>(
+export async function getActiveGoal(
+  db: SqliteExecutor | undefined,
+  userId: string,
+): Promise<UserGoal | null> {
+  const exec = db ?? (await getDatabase());
+  const [row] = await exec.query<GoalRow>(
     `SELECT * FROM user_goals
      WHERE user_id = ? AND is_active = 1 AND deleted_at IS NULL
      ORDER BY effective_from DESC, updated_at DESC
@@ -341,14 +349,15 @@ export async function getActiveGoal(db: SqliteExecutor, userId: string): Promise
  * Deactivate previous goals and insert a new active goal version atomically.
  */
 export async function saveActiveGoal(
-  db: SqliteExecutor,
+  db: SqliteExecutor | undefined,
   input: Omit<UserGoal, 'id' | 'isActive' | 'version' | 'createdAt' | 'updatedAt' | 'deletedAt'> & {
     id?: string;
   },
 ): Promise<UserGoal> {
+  const exec = db ?? (await getDatabase());
   const id = input.id ?? uuidv7();
   const now = new Date().toISOString();
-  return db.transaction(async (tx) => {
+  return exec.transaction(async (tx) => {
     await tx.run(
       'UPDATE user_goals SET is_active = 0, updated_at = ? WHERE user_id = ? AND is_active = 1',
       [now, input.userId],

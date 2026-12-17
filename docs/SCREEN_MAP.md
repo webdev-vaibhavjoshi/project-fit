@@ -27,15 +27,15 @@ Source directory: `screen-designs/`. Every ID maps 1:1 to a route or modal/sheet
 | 3.11 | `3.11_your_plan_light`                     | `/onboarding/plan` -> `YourPlanStep`                | `onboarding`    | done    |
 | 3.12 | `3.12_all_set_light`                       | `/onboarding/all-set` -> `AllSetStep`               | `onboarding`    | done    |
 | 3.13 | `3.13_coach_mark_tour_light`               | `/today?tour=1` -> `CoachMarkTourOverlay`           | `onboarding`    | done    |
-| 4.1  | `4.1_today_light`                          | `/today` -> `TodayScreen`                           | `today`         | pending |
-| 4.2  | `4.2_meals_light`                          | `/meals` -> `MealsScreen`                           | `meals`         | pending |
-| 4.3  | `4.3_body_weight_light`                    | `/body` (weight tab) -> `BodyWeightScreen`          | `body`          | pending |
-| 4.4  | `4.4_body_water_light`                     | `/body/water` -> `BodyWaterScreen`                  | `body`          | pending |
-| 4.5  | `4.5_body_steps_light`                     | `/body/steps` -> `BodyStepsScreen`                  | `body`          | pending |
-| 4.6  | `4.6_insights_light`                       | `/insights` -> `InsightsScreen`                     | `insights`      | pending |
-| 4.7  | `4.7_calendar_history_light`               | `/history` -> `CalendarHistoryScreen`               | `today`         | pending |
-| 4.8  | `4.8_day_detail_light`                     | `/history/:date` -> `DayDetailScreen`               | `today`         | pending |
-| 4.9  | `4.9_streak_milestones_light`              | `/streak` -> `StreakMilestonesScreen`               | `today`         | pending |
+| 4.1  | `4.1_today_light`                          | `/today` -> `TodayScreen`                           | `today`         | done    |
+| 4.2  | `4.2_meals_light`                          | `/meals` -> `MealsScreen`                           | `meals`         | done    |
+| 4.3  | `4.3_body_weight_light`                    | `/body` (weight tab) -> `BodyWeightScreen`          | `body`          | done    |
+| 4.4  | `4.4_body_water_light`                     | `/body/water` -> `BodyWaterScreen`                  | `body`          | done    |
+| 4.5  | `4.5_body_steps_light`                     | `/body/steps` -> `BodyStepsScreen`                  | `body`          | done    |
+| 4.6  | `4.6_insights_light`                       | `/insights` -> `InsightsScreen`                     | `insights`      | done    |
+| 4.7  | `4.7_calendar_history_light`               | `/history` -> `CalendarHistoryScreen`               | `today`         | done    |
+| 4.8  | `4.8_day_detail_light`                     | `/history/:date` -> `DayDetailScreen`               | `today`         | done    |
+| 4.9  | `4.9_streak_milestones_light`              | `/streak` -> `StreakMilestonesScreen`               | `today`         | done    |
 | 5.1  | `5.1_log_meal_text_light`                  | `LogSheet` (Meal -> Text tab)                       | `meals`         | pending |
 | 5.2  | `5.2_log_meal_text_photo_light`            | `LogSheet` (Meal -> Text + Photo)                   | `meals`         | pending |
 | 5.3  | `5.3_log_meal_recents_favorites_light`     | `LogSheet` (Meal -> Recents & Favorites)            | `meals`         | pending |
@@ -47,7 +47,7 @@ Source directory: `screen-designs/`. Every ID maps 1:1 to a route or modal/sheet
 | 5.9  | `5.9_edit_entry_light`                     | `EditEntrySheet` (Meal/Water/Steps/Weight)          | `meals`/`body`  | pending |
 | 5.10 | `5.10_delete_undo_light`                   | `Toast` with Undo action                            | `system`        | pending |
 | 5.11 | `5.11_date_picker_light`                   | `DatePickerSheet`                                   | `components/ui` | pending |
-| 5.12 | `5.12_target_range_info_light`             | `TargetRangePopover` inside `TodayScreen`           | `today`         | pending |
+| 5.12 | `5.12_target_range_info_light`             | `TargetRangePopover` inside `TodayScreen`           | `today`         | done    |
 | 6.1  | `6.1_food_library_light`                   | `/foods` -> `FoodLibraryScreen`                     | `foods`         | pending |
 | 6.2  | `6.2_create_custom_food_light`             | `/foods/new` -> `CreateCustomFoodScreen`            | `foods`         | pending |
 | 6.3  | `6.3_food_detail_light`                    | `/foods/:id` -> `FoodDetailScreen`                  | `foods`         | pending |

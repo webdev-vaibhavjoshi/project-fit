@@ -1,10 +1,10 @@
 /**
- * @file Root React application shell mounting React Query, React Router, ToastViewport, and Auth/Onboarding routes.
+ * @file Root React application shell mounting React Query, React Router, ToastViewport, and all app routes.
  */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState, type ReactElement } from 'react';
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
-import { HeaderBar, PageShell } from '../components/layout';
+import { BrowserRouter, Navigate, Route, Routes, useSearchParams } from 'react-router-dom';
+import { MainTabDock, PageShell, HeaderBar } from '../components/layout';
 import { Card, ToastViewport } from '../components/ui';
 import { KitchenSinkScreen } from '../dev/kitchen-sink-screen';
 import {
@@ -19,6 +19,9 @@ import {
   VerifyEmailScreen,
   WelcomeScreen,
 } from '../features/auth';
+import { BodyStepsScreen, BodyWaterScreen, BodyWeightScreen } from '../features/body';
+import { InsightsScreen } from '../features/insights';
+import { MealsScreen } from '../features/meals';
 import {
   AboutYouStep,
   ActivityStep,
@@ -34,29 +37,42 @@ import {
   SmartLogSetupStep,
   YourPlanStep,
 } from '../features/onboarding';
+import {
+  CalendarHistoryScreen,
+  DayDetailScreen,
+  StreakMilestonesScreen,
+  TodayScreen,
+} from '../features/summary';
 
-function TodayStubScreen(): ReactElement {
-  const [showTour, setShowTour] = useState(
-    typeof window !== 'undefined' && window.location.search.includes('tour=1'),
-  );
+function TodayRoute(): ReactElement {
+  const [params, setParams] = useSearchParams();
+  const showTour = params.get('tour') === '1';
+
   return (
-    <PageShell>
-      <HeaderBar title="Today" subtitle="Dashboard ready for Phase 6" />
-      <Card className="flex flex-col gap-2">
-        <p className="text-sm font-medium text-ink">
-          Auth &amp; Onboarding active. Phase 6 will mount full Today, Meals, Body &amp; Insights
-          tabs.
+    <>
+      <TodayScreen />
+      {showTour ? (
+        <CoachMarkTourOverlay
+          onFinish={() => {
+            params.delete('tour');
+            setParams(params, { replace: true });
+          }}
+        />
+      ) : null}
+    </>
+  );
+}
+
+function SettingsPlaceholder(): ReactElement {
+  return (
+    <PageShell bottomDock={<MainTabDock activeTab="settings" />}>
+      <HeaderBar title="Settings" subtitle="Coming in Phase 8" />
+      <Card>
+        <p className="text-xs text-ink-muted">
+          Preferences, Gemini Keystore settings, Excel/JSON backups, and privacy controls mount in
+          Phase 8.
         </p>
-        {import.meta.env.DEV ? (
-          <Link
-            to="/__kitchen-sink"
-            className="inline-flex min-h-[44px] items-center text-xs font-semibold text-primary underline underline-offset-2"
-          >
-            Open /__kitchen-sink UI gallery
-          </Link>
-        ) : null}
       </Card>
-      {showTour ? <CoachMarkTourOverlay onFinish={() => setShowTour(false)} /> : null}
     </PageShell>
   );
 }
@@ -107,7 +123,17 @@ export function App(): ReactElement {
           <Route path="/onboarding/plan" element={<YourPlanStep />} />
           <Route path="/onboarding/all-set" element={<AllSetStep />} />
 
-          <Route path="/today" element={<TodayStubScreen />} />
+          <Route path="/today" element={<TodayRoute />} />
+          <Route path="/meals" element={<MealsScreen />} />
+          <Route path="/body" element={<BodyWeightScreen />} />
+          <Route path="/body/water" element={<BodyWaterScreen />} />
+          <Route path="/body/steps" element={<BodyStepsScreen />} />
+          <Route path="/insights" element={<InsightsScreen />} />
+          <Route path="/history" element={<CalendarHistoryScreen />} />
+          <Route path="/history/:date" element={<DayDetailScreen />} />
+          <Route path="/streak" element={<StreakMilestonesScreen />} />
+          <Route path="/settings" element={<SettingsPlaceholder />} />
+
           {import.meta.env.DEV ? (
             <Route path="/__kitchen-sink" element={<KitchenSinkScreen />} />
           ) : null}
