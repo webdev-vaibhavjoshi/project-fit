@@ -1,36 +1,35 @@
-PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 17:13 IST
-PHASE: 5 - Auth + Onboarding Screens (1.1-3.13)
-CURRENT TASK: P5-T1 Implement Auth screens (1.1-2.5) and Onboarding screens (3.1-3.13) matching screen-designs
+PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 17:17 IST
+PHASE: 6 - Core Tabs, Calendar, Day Detail, Insights, Streak (4.1-4.9)
+CURRENT TASK: P6-T1 Build Today (4.1), Meals (4.2), Body Weight/Water/Steps (4.3-4.5), Insights (4.6), Calendar (4.7), Day Detail (4.8), Streak (4.9)
 LAST COMPLETED:
+- P5-T1 Built Auth screens (1.1-2.8, 7.12-7.13) & Onboarding screens (3.1-3.13) with React Hook Form, Zod, Mifflin-St Jeor & local SQLite persistence (25/73 screens)
 - P4-T1 Built offline-first SyncEngine (backoff+jitter, foreground/reconnect/15m triggers, LWW cursor pull), API client with refresh rotation, SyncStatusBadge & tests (Phase 4 complete)
 - P3-T2 Built Fastify auth (Argon2id, jose JWT, rotating refresh with reuse detection, OTP, audit_log), sync push/pull, export/purge, feedback & tests (Phase 3 complete)
 - P3-T1 Built MySQL 8.4 Kysely client, typed 19-table Database schema, migration 001_initial, CLI migrate/seed/reset runners & tests
 - P2-T2 Built 40 seed foods + aliases, domain repositories/mappers (foods/meals/body/profile/summary), daily_rollups recompute & one-time IndexedDB migrator (Phase 2 complete)
-- P2-T1 Implemented Keystore wrapper, SQLite/SQLCipher driver, v1 schema migration (PRAGMA user_version), atomic outbox helper & tests
 NEXT (ordered):
-1. P5-T1 Build Auth feature screens (1.1-2.5: Splash, Value/Tour, Welcome, Sign up, Log in, Verify OTP, Forgot/Reset, Validation) + tests + update SCREEN_MAP.md
-2. P5-T2 Build Onboarding feature screens (3.1-3.13: Intro, Basics, Goal, Pace, Activity, Food Prefs, Rhythm, Reminders, Privacy, Calculating, Your Plan, AI Quick Tour) + tests
-3. P6-T1 Build Core tabs & detail screens (4.1-4.9: Today, Meals, Body Weight/Water/Steps, Insights, Calendar, Day detail, Streak)
-4. P7-T1 Build Log sheets, Smart Food Resolver (Gemini + DB), Food Library (5.1-6.3)
-5. P8-T1 Build Settings, Data/Backup, Privacy, System States, Dark Theme (7.1-8.9)
+1. P6-T1 Build Core tabs + dashboard/analytics hooks & screens (4.1-4.9) + TargetRangeInfo (5.12) + update SCREEN_MAP.md (35/73)
+2. P7-T1 Build Smart Food Resolver (NutritionEngine: local index -> Gemini key/schema/Atwater check -> DB), Log sheets (5.1-5.11), and Food Library (6.1-6.3)
+3. P8-T1 Build Settings screens (7.1-7.17 incl Excel/JSON export/restore), System states (8.1-8.9) & Dark theme polish
+4. P9-T1 Hardening: security audit against SECURITY.md, a11y audit, performance check, Playwright e2e & Android release APK build
 DECISIONS:
+- Auth/Onboarding persistence strictly encapsulated inside feature repositories (no db imports in hooks/screens)
 - Capacitor 8.7.1 + @capacitor-community/sqlite 8.1.1 + secure-storage 7.1.6 for Node 22 LTS compatibility; ADR-003
 - Node 22 built-in node:sqlite (:memory:) verifies real SQLite constraints, repos, migrator & sync in Vitest
-- Fastify /v1/* auth, LWW push/pull & GDPR/DPDP purge verified via inject() tests
 - Argon2id + jose JWT + rotating refresh + MASVS L1 / ASVS L2; ADR-006
 BLOCKERS: docker not found locally (MariaDB 13.1.2 present; docker-compose.yml targets MySQL 8.4; integration tests run on CI/Docker)
-FILES IN PROGRESS: apps/mobile/src/features/auth/, apps/mobile/src/features/onboarding/
-VERIFIED COMMANDS: pnpm check (27 tests passed across shared/api/mobile), pnpm build
-RESUME INSTRUCTIONS: Implement Phase 5 Task 1 (Auth screens 1.1-2.5) and Task 2 (Onboarding 3.1-3.13) updating docs/SCREEN_MAP.md.
+FILES IN PROGRESS: apps/mobile/src/features/today/, apps/mobile/src/features/meals/, apps/mobile/src/features/body/, apps/mobile/src/features/insights/
+VERIFIED COMMANDS: pnpm check (30 tests passed across shared/api/mobile), pnpm build
+RESUME INSTRUCTIONS: Implement Phase 6 screens (4.1-4.9 + 5.12) wired to TanStack Query hooks + SQLite repositories.
 PROGRESS:
 [x] Phase 0: Research, ADRs, Docs & GUIDE.md
 [x] Phase 1: Monorepo, Tooling, CI, Tokens, UI Kit, Kitchen Sink, Design Guard
 [x] Phase 2: Local SQLite (SQLCipher), Migrations, Repos, IndexedDB Migration
 [x] Phase 3: Backend Fastify + MySQL 8.4 + Auth + Sync + Tests
 [x] Phase 4: On-Device Sync Engine + Status UI + Conflict Tests
-[~] Phase 5: Auth + Onboarding Screens (1.1-3.13)
-[ ] Phase 6: Core Tabs, Calendar, Day Detail, Insights, Streak (4.1-4.9)
+[x] Phase 5: Auth + Onboarding Screens (1.1-3.13, 7.12-7.13)
+[~] Phase 6: Core Tabs, Calendar, Day Detail, Insights, Streak (4.1-4.9)
 [ ] Phase 7: Log Sheets, Smart Food Resolver, Food Library (5.1-6.3)
 [ ] Phase 8: Settings, Data/Backup, Privacy, System States, Dark Theme (7.1-8.9)
 [ ] Phase 9: Hardening, Security/A11y/Perf Audit, E2E, Android Release Build
-SCREENS DONE: 0/73
+SCREENS DONE: 25/73

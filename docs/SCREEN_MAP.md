@@ -4,29 +4,29 @@ Source directory: `screen-designs/`. Every ID maps 1:1 to a route or modal/sheet
 
 | ID   | Design Folder                              | Route / Component                                   | Feature         | Status  |
 | :--- | :----------------------------------------- | :-------------------------------------------------- | :-------------- | :------ |
-| 1.1  | `1.1_splash_light`                         | `/splash` -> `SplashScreen`                         | `auth`          | pending |
-| 1.2  | `1.2_welcome_light`                        | `/welcome` -> `WelcomeScreen`                       | `auth`          | pending |
-| 2.1  | `2.1_sign_up_light`                        | `/auth/signup` -> `SignUpScreen`                    | `auth`          | pending |
-| 2.2  | `2.2_log_in_light`                         | `/auth/login` -> `LogInScreen`                      | `auth`          | pending |
-| 2.3  | `2.3_forgot_password_light`                | `/auth/forgot-password` -> `ForgotPasswordScreen`   | `auth`          | pending |
-| 2.4  | `2.4_check_your_email_light`               | `/auth/check-email` -> `CheckEmailScreen`           | `auth`          | pending |
-| 2.5  | `2.5_reset_password_light`                 | `/auth/reset-password` -> `ResetPasswordScreen`     | `auth`          | pending |
-| 2.6  | `2.6_verify_email_light`                   | `/auth/verify-email` -> `VerifyEmailScreen`         | `auth`          | pending |
-| 2.7  | `2.7_continue_without_account_light`       | `/auth/local-only` -> `ContinueLocalScreen`         | `auth`          | pending |
-| 2.8  | `2.8_auth_validation_errors_light`         | Auth form inline validation state                   | `auth`          | pending |
-| 3.1  | `3.1_age_gate_light`                       | `/onboarding/age-gate` -> `AgeGateStep`             | `onboarding`    | pending |
-| 3.2  | `3.2_about_you_light`                      | `/onboarding/about-you` -> `AboutYouStep`           | `onboarding`    | pending |
-| 3.3  | `3.3_body_measurements_light`              | `/onboarding/measurements` -> `MeasurementsStep`    | `onboarding`    | pending |
-| 3.4  | `3.4_goal_light`                           | `/onboarding/goal` -> `GoalStep`                    | `onboarding`    | pending |
-| 3.5  | `3.5_pace_light`                           | `/onboarding/pace` -> `PaceStep`                    | `onboarding`    | pending |
-| 3.6  | `3.6_activity_level_light`                 | `/onboarding/activity` -> `ActivityStep`            | `onboarding`    | pending |
-| 3.7  | `3.7_food_preferences_light`               | `/onboarding/food-prefs` -> `FoodPrefsStep`         | `onboarding`    | pending |
-| 3.8  | `3.8_daily_rhythm_light`                   | `/onboarding/rhythm` -> `DailyRhythmStep`           | `onboarding`    | pending |
-| 3.9  | `3.9_reminders_light`                      | `/onboarding/reminders` -> `RemindersStep`          | `onboarding`    | pending |
-| 3.10 | `3.10_smart_log_setup_light`               | `/onboarding/smart-log` -> `SmartLogSetupStep`      | `onboarding`    | pending |
-| 3.11 | `3.11_your_plan_light`                     | `/onboarding/plan` -> `YourPlanStep`                | `onboarding`    | pending |
-| 3.12 | `3.12_all_set_light`                       | `/onboarding/all-set` -> `AllSetStep`               | `onboarding`    | pending |
-| 3.13 | `3.13_coach_mark_tour_light`               | `/today?tour=1` -> `CoachMarkTourOverlay`           | `onboarding`    | pending |
+| 1.1  | `1.1_splash_light`                         | `/splash` -> `SplashScreen`                         | `auth`          | done    |
+| 1.2  | `1.2_welcome_light`                        | `/welcome` -> `WelcomeScreen`                       | `auth`          | done    |
+| 2.1  | `2.1_sign_up_light`                        | `/auth/signup` -> `SignUpScreen`                    | `auth`          | done    |
+| 2.2  | `2.2_log_in_light`                         | `/auth/login` -> `LogInScreen`                      | `auth`          | done    |
+| 2.3  | `2.3_forgot_password_light`                | `/auth/forgot-password` -> `ForgotPasswordScreen`   | `auth`          | done    |
+| 2.4  | `2.4_check_your_email_light`               | `/auth/check-email` -> `CheckEmailScreen`           | `auth`          | done    |
+| 2.5  | `2.5_reset_password_light`                 | `/auth/reset-password` -> `ResetPasswordScreen`     | `auth`          | done    |
+| 2.6  | `2.6_verify_email_light`                   | `/auth/verify-email` -> `VerifyEmailScreen`         | `auth`          | done    |
+| 2.7  | `2.7_continue_without_account_light`       | `/auth/local-only` -> `ContinueLocalScreen`         | `auth`          | done    |
+| 2.8  | `2.8_auth_validation_errors_light`         | Auth form inline validation state                   | `auth`          | done    |
+| 3.1  | `3.1_age_gate_light`                       | `/onboarding/age-gate` -> `AgeGateStep`             | `onboarding`    | done    |
+| 3.2  | `3.2_about_you_light`                      | `/onboarding/about-you` -> `AboutYouStep`           | `onboarding`    | done    |
+| 3.3  | `3.3_body_measurements_light`              | `/onboarding/measurements` -> `MeasurementsStep`    | `onboarding`    | done    |
+| 3.4  | `3.4_goal_light`                           | `/onboarding/goal` -> `GoalStep`                    | `onboarding`    | done    |
+| 3.5  | `3.5_pace_light`                           | `/onboarding/pace` -> `PaceStep`                    | `onboarding`    | done    |
+| 3.6  | `3.6_activity_level_light`                 | `/onboarding/activity` -> `ActivityStep`            | `onboarding`    | done    |
+| 3.7  | `3.7_food_preferences_light`               | `/onboarding/food-prefs` -> `FoodPrefsStep`         | `onboarding`    | done    |
+| 3.8  | `3.8_daily_rhythm_light`                   | `/onboarding/rhythm` -> `DailyRhythmStep`           | `onboarding`    | done    |
+| 3.9  | `3.9_reminders_light`                      | `/onboarding/reminders` -> `RemindersStep`          | `onboarding`    | done    |
+| 3.10 | `3.10_smart_log_setup_light`               | `/onboarding/smart-log` -> `SmartLogSetupStep`      | `onboarding`    | done    |
+| 3.11 | `3.11_your_plan_light`                     | `/onboarding/plan` -> `YourPlanStep`                | `onboarding`    | done    |
+| 3.12 | `3.12_all_set_light`                       | `/onboarding/all-set` -> `AllSetStep`               | `onboarding`    | done    |
+| 3.13 | `3.13_coach_mark_tour_light`               | `/today?tour=1` -> `CoachMarkTourOverlay`           | `onboarding`    | done    |
 | 4.1  | `4.1_today_light`                          | `/today` -> `TodayScreen`                           | `today`         | pending |
 | 4.2  | `4.2_meals_light`                          | `/meals` -> `MealsScreen`                           | `meals`         | pending |
 | 4.3  | `4.3_body_weight_light`                    | `/body` (weight tab) -> `BodyWeightScreen`          | `body`          | pending |
@@ -62,8 +62,8 @@ Source directory: `screen-designs/`. Every ID maps 1:1 to a route or modal/sheet
 | 7.9  | `7.9_restore_confirm_light`                | `RestoreConfirmDialog`                              | `settings`      | pending |
 | 7.10 | `7.10_privacy_security_light`              | `/settings/privacy` -> `PrivacySecurityScreen`      | `settings`      | pending |
 | 7.11 | `7.11_account_light`                       | `/settings/account` -> `AccountScreen`              | `settings`      | pending |
-| 7.12 | `7.12_log_out_confirm_light`               | `LogOutConfirmDialog`                               | `auth`          | pending |
-| 7.13 | `7.13_signed_out_light`                    | `/signed-out` -> `SignedOutScreen`                  | `auth`          | pending |
+| 7.12 | `7.12_log_out_confirm_light`               | `LogOutConfirmDialog`                               | `auth`          | done    |
+| 7.13 | `7.13_signed_out_light`                    | `/signed-out` -> `SignedOutScreen`                  | `auth`          | done    |
 | 7.14 | `7.14_delete_data_account_light`           | `/settings/delete-account` -> `DeleteAccountScreen` | `settings`      | pending |
 | 7.15 | `7.15_help_support_light`                  | `/settings/help` -> `HelpSupportScreen`             | `settings`      | pending |
 | 7.16 | `7.16_about_light`                         | `/settings/about` -> `AboutScreen`                  | `settings`      | pending |
