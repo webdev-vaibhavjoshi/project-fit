@@ -1,32 +1,32 @@
-PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 17:08 IST
+PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 17:10 IST
 PHASE: 3 - Backend Fastify + MySQL 8.4 + Auth + Sync + Tests
-CURRENT TASK: P3-T1 MySQL 8.4 Kysely client, typed schema, and versioned Kysely migrations
+CURRENT TASK: P3-T2 Fastify auth (Argon2id, JWT, rotating refresh, OTP, delete/export) & sync push/pull + tests
 LAST COMPLETED:
+- P3-T1 Built MySQL 8.4 Kysely client, typed 19-table Database schema, migration 001_initial, CLI migrate/seed/reset runners & tests
 - P2-T2 Built 40 seed foods + aliases, domain repositories/mappers (foods/meals/body/profile/summary), daily_rollups recompute & one-time IndexedDB migrator (Phase 2 complete)
 - P2-T1 Implemented Keystore wrapper, SQLite/SQLCipher driver, v1 schema migration (PRAGMA user_version), atomic outbox helper & tests
 - P1-T2 Built full Cobalt Glass UI kit primitives, layout wrappers, /__kitchen-sink dev route, and UI tests (Phase 1 complete)
 - P1-T1 Scaffolded pnpm monorepo (packages/shared, apps/mobile, apps/api), ESLint boundaries, Prettier, Husky, CI, Docker Compose, Android manifest security
-- P0-T5 Wrote docs/SCREEN_MAP.md (73 screen IDs) & GUIDE.md (<=120 lines)
 NEXT (ordered):
-1. P3-T1 Implement MySQL 8.4 Kysely client, typed DB tables, and versioned Kysely migrations
-2. P3-T2 Implement Fastify auth (Argon2id, JWT, rotating refresh with reuse detection, email OTP, audit_log, delete/export) & sync push/pull + tests
-3. P4-T1 Implement on-device outbox sync engine + status UI + conflict/offline/retry tests
-4. P5-T1 Implement Auth screens (1.1-2.5) + Onboarding screens (3.1-3.13)
-5. P6-T1 Implement Core tabs (4.1-4.9: Today, Meals, Body Weight/Water/Steps, Insights, Calendar, Day detail, Streak)
+1. P3-T2 Implement Fastify auth (Argon2id, JWT, rotating refresh with reuse detection, email OTP, audit_log, delete/export) & sync push/pull + tests
+2. P4-T1 Implement on-device outbox sync engine + status UI + conflict/offline/retry tests
+3. P5-T1 Implement Auth screens (1.1-2.5) + Onboarding screens (3.1-3.13)
+4. P6-T1 Implement Core tabs (4.1-4.9: Today, Meals, Body Weight/Water/Steps, Insights, Calendar, Day detail, Streak)
+5. P7-T1 Implement Log sheets, Smart Food Resolver (Gemini + DB), Food Library (5.1-6.3)
 DECISIONS:
 - Capacitor 8.7.1 + @capacitor-community/sqlite 8.1.1 + secure-storage 7.1.6 for Node 22 LTS compatibility; ADR-003
 - Node 22 built-in node:sqlite (:memory:) verifies real SQLite constraints, repos & migrator in Vitest
-- SVG-backed ProgressBar, Ring & Charts satisfy strict zero-inline-style design guard
+- Kysely 0.29.10 imports Migrator/Migration from kysely/migration
 - Argon2id + jose JWT + rotating refresh + MASVS L1 / ASVS L2; ADR-006
 BLOCKERS: docker not found locally (MariaDB 13.1.2 present; docker-compose.yml targets MySQL 8.4; integration tests run on CI/Docker)
-FILES IN PROGRESS: apps/api/src/db/, apps/api/src/services/, apps/api/src/routes/
-VERIFIED COMMANDS: pnpm check (21 tests passed across shared/api/mobile), pnpm build
-RESUME INSTRUCTIONS: Implement Phase 3 Task 1 in apps/api/src/db/ (Kysely MySQL 8.4 client, Database types, migrations 001_initial, CLI runner).
+FILES IN PROGRESS: apps/api/src/repositories/, apps/api/src/services/, apps/api/src/routes/
+VERIFIED COMMANDS: pnpm check (23 tests passed across shared/api/mobile), pnpm build
+RESUME INSTRUCTIONS: Implement Phase 3 Task 2: auth repositories/services/routes, sync push/pull, account export/delete, feedback & unit/integration tests.
 PROGRESS:
 [x] Phase 0: Research, ADRs, Docs & GUIDE.md
 [x] Phase 1: Monorepo, Tooling, CI, Tokens, UI Kit, Kitchen Sink, Design Guard
 [x] Phase 2: Local SQLite (SQLCipher), Migrations, Repos, IndexedDB Migration
-[~] Phase 3: Backend Fastify + MySQL 8.4 + Auth + Sync + Tests
+[~] Phase 3: Backend Fastify + MySQL 8.4 + Auth + Sync + Tests (P3-T1 done)
 [ ] Phase 4: On-Device Sync Engine + Status UI + Conflict Tests
 [ ] Phase 5: Auth + Onboarding Screens (1.1-3.13)
 [ ] Phase 6: Core Tabs, Calendar, Day Detail, Insights, Streak (4.1-4.9)
