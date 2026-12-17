@@ -1,22 +1,22 @@
-PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 18:06 IST
-PHASE: 9 - Plain MySQL Env Migration Complete
-CURRENT TASK: None (All Phases 0-9 complete; plain MySQL env config & isolated test database verified)
+PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 18:36 IST
+PHASE: 9 - Release Candidate Ready
+CURRENT TASK: None (All Phases 0-9, Plain MySQL env migration, Brevo SMTP OTP, and Gemini 2.5 Flash fixes committed)
 LAST COMPLETED:
-- DB-ENV Removed Compose manifest and ephemeral DB runner dependency; added apps/api/src/db/config.ts (DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME or DATABASE_URL + isolated TEST_DATABASE_URL guard & table truncation), updated CI, GUIDE.md, README.md, docs/*, and added ADR-007
-- VP-7 Resolved both moderate minimatch advisories via pnpm-workspace.yaml override minimatch=11.0.13 (0 known vulnerabilities)
-- VP-6 Added docs/SIGNING.md & env-var release signingConfig in app/build.gradle
-- VP-5 Added explicit ProGuard/R8 keep rules for all 12 plugins & R8 smoke checklist
-- VP-4 Verified all 6 Playwright E2E flows in Chromium (3/3 pass)
+- AI-FIX Defaulted Smart Log AI to gemini-2.5-flash with 404 model fallback & fixed model persistence in SmartLogSettingsScreen (3edc35c)
+- MAIL-OTP Added nodemailer SMTP OTP dispatcher (apps/api/src/services/mailer.ts) + dev OTP console fallback & Brevo SMTP verification (4a3db49, 0061747)
+- DB-ENV Removed Docker/Testcontainers; plain MySQL via env vars + isolated TEST_DATABASE_URL (ADR-007) & verified db:migrate/db:seed/test:int (1ba70fa, c1cc0d7, 3d3a0d9)
+- VP-1..7 Hardened CI, MySQL integration suite, SCREEN_MAP guard (73/73), Playwright E2E, R8 ProGuard rules, docs/SIGNING.md & zero audit advisories
 NEXT (ordered):
-1. Configure production apps/api/.env & Play Store upload keystore env vars when ready to deploy/release.
+1. Push `main` to GitHub after authenticating/confirming `webdev-vaibhavjoshi/project-fit` access, and sign `app-release-unsigned.apk` / `app-release.aab` using `ANDROID_KEYSTORE_*` env vars per docs/SIGNING.md.
 DECISIONS:
-- ADR-007: Plain MySQL 8.4 via environment variables only (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, or `DATABASE_URL`). Integration tests strictly require `TEST_DATABASE_URL` and fail loudly if pointing at main DB.
-BLOCKERS: None
+- ADR-007: Plain MySQL 8.4 via environment variables only; isolated `TEST_DB_NAME` / `TEST_DATABASE_URL`.
+- Gemini model defaults to `gemini-2.5-flash` with automatic `404` fallback across `gemini-2.0-flash` and `gemini-2.5-flash-lite`.
+BLOCKERS: GitHub push returned `remote: Repository not found` for `https://github.com/webdev-vaibhavjoshi/project-fit.git` (requires valid GitHub repo access/credentials); unsigned release APK/AAB awaits upload keystore env vars (`ANDROID_KEYSTORE_PATH`).
 FILES IN PROGRESS: None
-VERIFIED COMMANDS: pnpm install, pnpm check, pnpm build, db:migrate/db:seed/db:reset, test:int (2 files / 4 tests pass)
-RESUME INSTRUCTIONS: Clean repository state ready for local MySQL / CI / Play release.
+VERIFIED COMMANDS: pnpm check (13 mobile files / 32 tests + api + shared), pnpm build, pnpm --filter @nutritrack/api test:int (4/4 pass), ./gradlew assembleDebug assembleRelease bundleRelease
+RESUME INSTRUCTIONS: Push `main` once remote auth/repo access is verified; export `ANDROID_KEYSTORE_*` and run `./gradlew assembleRelease bundleRelease` for signed distribution.
 PROGRESS:
 [x] Phase 0..9 Build Complete
 [x] Verification Pass (VP-1..VP-7) Complete
-[x] Plain MySQL Environment Configuration (ADR-007) Complete
+[x] Plain MySQL Env, Brevo SMTP OTP & Gemini 2.5 Flash Fixes Complete
 SCREENS DONE: 73/73
