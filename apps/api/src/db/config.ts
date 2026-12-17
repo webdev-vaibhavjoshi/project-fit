@@ -12,17 +12,21 @@ import type { Database } from './schema.js';
 
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 const API_ENV_PATH = path.resolve(MODULE_DIR, '../../.env');
+const ROOT_ENV_PATH = path.resolve(MODULE_DIR, '../../../../.env');
 
 let envLoaded = false;
 
 /**
- * Load `apps/api/.env` once if present (existing `process.env` keys take precedence).
+ * Load `apps/api/.env` and repo-root `.env` once if present (existing `process.env` keys take precedence).
  */
 export function loadApiEnv(): void {
   if (envLoaded) return;
   envLoaded = true;
   if (fs.existsSync(API_ENV_PATH)) {
     process.loadEnvFile(API_ENV_PATH);
+  }
+  if (fs.existsSync(ROOT_ENV_PATH)) {
+    process.loadEnvFile(ROOT_ENV_PATH);
   }
 }
 
@@ -151,14 +155,16 @@ const DOMAIN_TABLES_IN_CLEAR_ORDER = [
  * Truncate all application tables safely between integration tests (preserving migration metadata).
  */
 export async function cleanTestTables(db: Kysely<Database>): Promise<void> {
-  await sql.raw('SET FOREIGN_KEY_CHECKS = 0').execute(db);
-  try {
-    for (const table of DOMAIN_TABLES_IN_CLEAR_ORDER) {
-      await sql.raw(`TRUNCATE TABLE \`${table}\``).execute(db);
+  await db.connection().execute(async (conn) => {
+    await sql.raw('SET FOREIGN_KEY_CHECKS = 0').execute(conn);
+    try {
+      for (const table of DOMAIN_TABLES_IN_CLEAR_ORDER) {
+        await sql.raw(`DELETE FROM \`${table}\``).execute(conn);
+      }
+    } finally {
+      await sql.raw('SET FOREIGN_KEY_CHECKS = 1').execute(conn);
     }
-  } finally {
-    await sql.raw('SET FOREIGN_KEY_CHECKS = 1').execute(db);
-  }
+  });
 }
 
 /**

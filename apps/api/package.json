@@ -8,7 +8,7 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run src --exclude '**/*.int.test.ts'",
-    "test:int": "vitest run .int.test.ts",
+    "test:int": "vitest run --no-file-parallelism .int.test.ts",
     "db:migrate": "tsx src/db/migrate.ts",
     "db:seed": "tsx src/db/seed.ts",
     "db:reset": "tsx src/db/reset.ts"

@@ -15,7 +15,10 @@
     "format": "prettier --write .",
     "check:design": "node scripts/check-design.mjs",
     "test": "pnpm -r test",
-    "check": "pnpm typecheck && pnpm lint && pnpm check:design && pnpm test"
+    "check": "pnpm typecheck && pnpm lint && pnpm check:design && pnpm test",
+    "db:migrate": "pnpm --filter @nutritrack/api db:migrate",
+    "db:seed": "pnpm --filter @nutritrack/api db:seed",
+    "db:reset": "pnpm --filter @nutritrack/api db:reset"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
