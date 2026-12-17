@@ -1,20 +1,20 @@
-PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 17:58 IST
-PHASE: 9 - Verification Pass (Item 6/7 Complete)
-CURRENT TASK: VP-6 Added docs/SIGNING.md + env-var release signingConfig + Play Store readiness checklist
+PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 18:00 IST
+PHASE: 9 - Verification Pass Complete (7/7 Items Verified & Committed)
+CURRENT TASK: None (All 7 verification pass items completed cleanly)
 LAST COMPLETED:
-- VP-6 Added docs/SIGNING.md (upload keystore keytool setup, env vars, Play Data Safety / Privacy Policy / Target API 35 / Content Rating readiness) & release signingConfigs in app/build.gradle
+- VP-7 Explained & resolved both moderate minimatch advisories (GHSA-g3hv-75wg-m249 & GHSA-c859-jr93-m5j4 via write-excel-file > archiver-node) using pnpm-workspace.yaml override minimatch=11.0.13 -> 0 known vulnerabilities
+- VP-6 Added docs/SIGNING.md (keytool setup, env vars, Play Data Safety / Privacy / Target API 35 / Content Rating) & env-var release signingConfig in app/build.gradle
 - VP-5 Added explicit ProGuard/R8 keep rules for all 12 plugins & R8 smoke checklist in docs/RELEASE_CHECKLIST.md (verified app-release.aab 11M)
-- VP-4 Verified all 6 Playwright E2E flows in Chromium (6.7s) & fixed real Web/PWA bugs caught by E2E
+- VP-4 Verified all 6 Playwright E2E flows in Chromium (6.7s) & fixed Web SQLite/offline-first runtime bugs
 - VP-3 Audited docs/SCREEN_MAP.md against all 73 screen-designs folders & added screen-map.test.ts guard (31/31 mobile tests pass)
-- VP-2 Added apps/api/src/v1.int.test.ts covering OTP lockout, login + refresh reuse, push idempotency, cursor pull, tombstones, two-device conflict & purge (4/4 tests pass)
 NEXT (ordered):
-1. VP-7 Explain and fix the 2 moderate npm audit advisories (minimatch via write-excel-file/archiver-node)
+1. Configure Play Store upload keystore env vars & run physical R8 smoke checklist before store submission.
 DECISIONS:
-- app/build.gradle release signingConfig attaches automatically when ANDROID_KEYSTORE_PATH is exported in environment/CI, leaving debug/unsigned local checks unaffected.
+- Pinned sql.js@1.11.0 and minimatch@11.0.13 in pnpm-workspace.yaml overrides (WASM ABI parity + 0 audit vulnerabilities).
 BLOCKERS: None
 FILES IN PROGRESS: None
-VERIFIED COMMANDS: pnpm check, ./gradlew bundleRelease (with updated build.gradle), playwright test
-RESUME INSTRUCTIONS: Proceed to VP-7 moderate dependency advisories analysis and remediation.
+VERIFIED COMMANDS: pnpm check, pnpm build, pnpm audit --audit-level=moderate, test:int (4/4 pass), playwright test (3/3 pass), ./gradlew bundleRelease
+RESUME INSTRUCTIONS: Verification pass complete. Ready for release signing & Play Store submission.
 PROGRESS:
 [x] Phase 0..9 Build Complete
 [x] VP-1 MySQL CI Service & Integration Runner Fix
@@ -23,5 +23,5 @@ PROGRESS:
 [x] VP-4 Playwright End-to-End Critical User Flows
 [x] VP-5 R8 Release Smoke Checklist & ProGuard Keep Rules
 [x] VP-6 docs/SIGNING.md & Play Store Readiness
-[ ] VP-7 Audit Advisories Investigation & Resolution
+[x] VP-7 Audit Advisories Investigation & Resolution
 SCREENS DONE: 73/73

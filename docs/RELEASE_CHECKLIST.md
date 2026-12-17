@@ -6,7 +6,7 @@
 - [x] **Mobile Storage:** SQLite encrypted with SQLCipher on native Android (`@capacitor-community/sqlite`); Web/PWA fallback uses WASM `jeep-sqlite`. One-time IndexedDB migration implemented in `apps/mobile/src/db/`.
 - [x] **Android Manifest & ProGuard Hardening:** `android:allowBackup="false"`, `android:usesCleartextTraffic="false"`, `android:screenOrientation="portrait"` verified in `apps/mobile/android/app/src/main/AndroidManifest.xml`; `minifyEnabled true` + `shrinkResources true` enabled in release build.
 - [x] **Backend Hardening (`apps/api`):** Argon2id password hashing, 15m JWT access tokens + 30d rotating refresh tokens with reuse detection, SHA-256 OTP hashing with attempt limits, Helmet, CORS allowlist, per-IP/account rate limits, parameterized Kysely SQL queries, Pino log redaction, and `audit_log`.
-- [x] **Supply-Chain & Static Scan:** Replaced `xlsx` with `write-excel-file` (`4.1.17`); `pnpm audit --audit-level=high` exited `0` (0 high/critical vulnerabilities). Static scan across `apps/mobile/src` and `apps/api/src` found zero `dangerouslySetInnerHTML`, `eval`, or `innerHTML` sinks.
+- [x] **Supply-Chain & Static Scan:** Replaced `xlsx` with `write-excel-file` (`4.1.17`) and pinned transitive `minimatch` to `11.0.13` via `pnpm-workspace.yaml` overrides (`GHSA-g3hv-75wg-m249`, `GHSA-c859-jr93-m5j4`); `pnpm audit --audit-level=moderate` exited `0` (0 known vulnerabilities). Static scan across `apps/mobile/src` and `apps/api/src` found zero `dangerouslySetInnerHTML`, `eval`, or `innerHTML` sinks.
 
 ## 2. Accessibility & Design System (`DESIGN_SYSTEM.md`)
 
@@ -23,7 +23,7 @@
 - [x] `pnpm check` (`typecheck`, `lint`, `check:design`, `packages/shared` 5 tests, `apps/api` unit tests, `apps/mobile` 12 files / 30 tests) — **PASS**.
 - [x] `pnpm build` (shared, api, Vite mobile production bundle) — **PASS**.
 - [x] `pnpm --filter @nutritrack/mobile exec playwright test` (2/2 Chromium E2E tests at `390px`) — **PASS**.
-- [x] `pnpm audit --audit-level=high` — **PASS (0 high/critical findings)**.
+- [x] `pnpm audit --audit-level=moderate` — **PASS (`No known vulnerabilities found`)**.
 - [x] Android Capacitor sync + Gradle `./gradlew assembleDebug bundleRelease` — **PASS** (`app-debug.apk` 23M, `app-release.aab` 11M built with `compileSdkVersion 35`, `minSdkVersion 24`).
 - [ ] Play Store Release Signing & Docker MySQL Integration Suite: Set release keystore env vars for production Play signing and run `pnpm --filter @nutritrack/api test:int` in Docker/CI (local workstation lacks `docker`).
 
