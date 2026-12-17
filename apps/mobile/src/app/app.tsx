@@ -1,11 +1,10 @@
 /**
- * @file Root React application shell mounting React Query, React Router, ToastViewport, and all app routes.
+ * @file Root React application shell mounting React Query, React Router, ToastViewport, and all 73 mapped routes/states.
  */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState, type ReactElement } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useSearchParams } from 'react-router-dom';
-import { MainTabDock, PageShell, HeaderBar } from '../components/layout';
-import { Card, ToastViewport } from '../components/ui';
+import { ToastViewport } from '../components/ui';
 import { KitchenSinkScreen } from '../dev/kitchen-sink-screen';
 import {
   CheckEmailScreen,
@@ -40,11 +39,28 @@ import {
   YourPlanStep,
 } from '../features/onboarding';
 import {
+  AboutScreen,
+  AccountScreen,
+  AppearanceScreen,
+  DataBackupsScreen,
+  DeleteAccountScreen,
+  EditProfileScreen,
+  GoalsSettingsScreen,
+  HelpSupportScreen,
+  PrivacySecurityScreen,
+  RemindersSettingsScreen,
+  SendFeedbackScreen,
+  SettingsHomeScreen,
+  SmartLogSettingsScreen,
+  UnitsPreferencesScreen,
+} from '../features/settings';
+import {
   CalendarHistoryScreen,
   DayDetailScreen,
   StreakMilestonesScreen,
   TodayScreen,
 } from '../features/summary';
+import { MaintenanceUpdateScreen, OfflineBanner, SessionExpiredScreen } from '../features/system';
 
 function TodayRoute(): ReactElement {
   const [params, setParams] = useSearchParams();
@@ -62,20 +78,6 @@ function TodayRoute(): ReactElement {
         />
       ) : null}
     </>
-  );
-}
-
-function SettingsPlaceholder(): ReactElement {
-  return (
-    <PageShell bottomDock={<MainTabDock activeTab="settings" />}>
-      <HeaderBar title="Settings" subtitle="Coming in Phase 8" />
-      <Card>
-        <p className="text-xs text-ink-muted">
-          Preferences, Gemini Keystore settings, Excel/JSON backups, and privacy controls mount in
-          Phase 8.
-        </p>
-      </Card>
-    </PageShell>
   );
 }
 
@@ -99,6 +101,7 @@ export function App(): ReactElement {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <ToastViewport />
+        <OfflineBanner />
         <UnifiedLogSheet />
         <Routes>
           <Route path="/" element={<SplashScreen />} />
@@ -112,6 +115,8 @@ export function App(): ReactElement {
           <Route path="/auth/verify-email" element={<VerifyEmailScreen />} />
           <Route path="/auth/local-only" element={<ContinueLocalScreen />} />
           <Route path="/signed-out" element={<SignedOutScreen />} />
+          <Route path="/session-expired" element={<SessionExpiredScreen />} />
+          <Route path="/maintenance" element={<MaintenanceUpdateScreen />} />
 
           <Route path="/onboarding/age-gate" element={<AgeGateStep />} />
           <Route path="/onboarding/about-you" element={<AboutYouStep />} />
@@ -139,7 +144,21 @@ export function App(): ReactElement {
           <Route path="/history" element={<CalendarHistoryScreen />} />
           <Route path="/history/:date" element={<DayDetailScreen />} />
           <Route path="/streak" element={<StreakMilestonesScreen />} />
-          <Route path="/settings" element={<SettingsPlaceholder />} />
+
+          <Route path="/settings" element={<SettingsHomeScreen />} />
+          <Route path="/settings/profile" element={<EditProfileScreen />} />
+          <Route path="/settings/goals" element={<GoalsSettingsScreen />} />
+          <Route path="/settings/units" element={<UnitsPreferencesScreen />} />
+          <Route path="/settings/reminders" element={<RemindersSettingsScreen />} />
+          <Route path="/settings/appearance" element={<AppearanceScreen />} />
+          <Route path="/settings/smart-log" element={<SmartLogSettingsScreen />} />
+          <Route path="/settings/data" element={<DataBackupsScreen />} />
+          <Route path="/settings/privacy" element={<PrivacySecurityScreen />} />
+          <Route path="/settings/account" element={<AccountScreen />} />
+          <Route path="/settings/delete-account" element={<DeleteAccountScreen />} />
+          <Route path="/settings/help" element={<HelpSupportScreen />} />
+          <Route path="/settings/about" element={<AboutScreen />} />
+          <Route path="/settings/feedback" element={<SendFeedbackScreen />} />
 
           {import.meta.env.DEV ? (
             <Route path="/__kitchen-sink" element={<KitchenSinkScreen />} />
