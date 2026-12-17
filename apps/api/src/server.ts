@@ -1,5 +1,5 @@
 /**
- * @file Fastify application factory with Helmet, CORS allowlist, Zod type provider, and /health.
+ * @file Fastify application factory with Helmet, CORS allowlist, Zod type provider, /health, and /v1/*.
  */
 import Fastify, { type FastifyInstance } from 'fastify';
 import cors from '@fastify/cors';
@@ -11,9 +11,26 @@ import {
   type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
 import { AppError, ErrorCode } from '@nutritrack/shared';
+import type {
+  AccountRepository,
+  AuthRepository,
+  SyncRepository,
+} from './repositories/contracts.js';
+import { registerV1Routes } from './routes/v1-routes.js';
+import { AccountService } from './services/account-service.js';
+import { AuthService, type AuthServiceConfig } from './services/auth-service.js';
+import { SyncService } from './services/sync-service.js';
 
 export interface ServerConfig {
   corsOrigin: string;
+  jwtSecret?: string;
+  otpPepper?: string;
+  onDispatchOtp?: AuthServiceConfig['onDispatchOtp'];
+  repositories?: {
+    auth: AuthRepository;
+    sync: SyncRepository;
+    account: AccountRepository;
+  };
 }
 
 /**
@@ -62,6 +79,22 @@ export async function buildServer(config: ServerConfig): Promise<FastifyInstance
   });
 
   app.get('/health', async () => ({ status: 'ok', service: 'nutritrack-api' }));
+
+  if (config.repositories) {
+    const jwtSecret = config.jwtSecret ?? 'dev-only-secret-change-in-production-32chars';
+    const otpPepper = config.otpPepper ?? 'dev-only-pepper';
+    registerV1Routes(app, {
+      jwtSecret,
+      otpPepper,
+      auth: new AuthService(config.repositories.auth, {
+        jwtSecret,
+        otpPepper,
+        onDispatchOtp: config.onDispatchOtp,
+      }),
+      sync: new SyncService(config.repositories.sync),
+      account: new AccountService(config.repositories.account),
+    });
+  }
 
   return app;
 }
