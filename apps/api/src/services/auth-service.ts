@@ -50,6 +50,12 @@ export class AuthService {
   ): Promise<{ userId: string; otpRequired: boolean }> {
     const existing = await this.repo.findUserByEmail(input.email);
     if (existing) {
+      if (existing.emailVerifiedAt === null && existing.status === 'active') {
+        const refreshedHash = await hashPassword(input.password);
+        await this.repo.updatePasswordHash(existing.id, refreshedHash);
+        await this.issueOtp(existing.id, existing.email, 'verify_email');
+        return { userId: existing.id, otpRequired: true };
+      }
       throw new AppError({
         code: ErrorCode.CONFLICT,
         message: 'An account with this email already exists.',

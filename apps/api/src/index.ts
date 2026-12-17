@@ -7,6 +7,7 @@ import { MysqlAccountRepository } from './repositories/mysql-account-repository.
 import { MysqlAuthRepository } from './repositories/mysql-auth-repository.js';
 import { MysqlSyncRepository } from './repositories/mysql-sync-repository.js';
 import { buildServer } from './server.js';
+import { createOtpDispatcher } from './services/mailer.js';
 
 const databaseUrl = resolveDatabaseUrl();
 const port = Number(process.env['PORT'] ?? 4000);
@@ -21,6 +22,7 @@ const app = await buildServer({
   corsOrigin,
   jwtSecret,
   otpPepper,
+  onDispatchOtp: createOtpDispatcher(),
   repositories: mysql
     ? {
         auth: new MysqlAuthRepository(mysql.db),
