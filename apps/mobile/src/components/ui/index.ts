@@ -31,5 +31,6 @@ export { Ring, type RingProps, type RingTone } from './ring';
 export { Segmented, type SegmentedOption, type SegmentedProps } from './segmented';
 export { Skeleton, type SkeletonProps } from './skeleton';
 export { Switch, type SwitchProps } from './switch';
+export { SyncStatusBadge, type SyncStatusBadgeProps } from './sync-status-badge';
 export { TabBar, type MainTabId, type TabBarProps } from './tab-bar';
 export { showToast, ToastViewport, useToastStore, type ToastItem, type ToastTone } from './toast';
