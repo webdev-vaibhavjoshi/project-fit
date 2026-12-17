@@ -46,7 +46,7 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
-    "@capacitor/android": "8.7.1",
+    "@capacitor/android": "9.2.0",
     "@capacitor/cli": "8.7.1",
     "@playwright/test": "1.66.0",
     "@tailwindcss/vite": "4.3.5",
