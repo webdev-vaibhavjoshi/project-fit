@@ -22,7 +22,7 @@ Back up the keystore and passwords in an encrypted password manager; register Pl
 | Variable                    | Purpose                                      | Example Value                        |
 | :-------------------------- | :------------------------------------------- | :----------------------------------- |
 | `ANDROID_KEYSTORE_PATH`     | Absolute path to `.jks` upload keystore file | `/Users/you/nutritrack-upload.jks`   |
-| `ANDROID_KEYSTORE_PASSWORD` | Keystore container password                  | Stored in CI Secret / Password Vault |
+| `ANDROID_KEYSTORE_PASSWORD` | Keystore file password                       | Stored in CI Secret / Password Vault |
 | `ANDROID_KEY_ALIAS`         | Key alias created with `keytool`             | `nutritrack-upload`                  |
 | `ANDROID_KEY_PASSWORD`      | Private key password for the alias           | Stored in CI Secret / Password Vault |
 

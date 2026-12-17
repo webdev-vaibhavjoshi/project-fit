@@ -30,7 +30,7 @@ flowchart LR
 
 - `plugins/` — Helmet, CORS allowlist, Rate-limit, Zod type provider, Auth JWT verifier, Error mapper.
 - `modules/<domain>/` — `routes.ts -> service.ts -> repository.ts`.
-- `db/` — Kysely MySQL 8.4 pool, versioned migrations, `change_log` writer inside transactions.
+- `db/` — Kysely MySQL 8.4 pool configured via environment variables (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` or `DATABASE_URL`; isolated `TEST_DATABASE_URL` for integration suites), versioned migrations, and `change_log` writer inside transactions.
 
 ## 4. Shared Package (`packages/shared/src/`)
 

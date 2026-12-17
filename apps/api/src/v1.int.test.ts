@@ -2,41 +2,27 @@
  * @file Full MySQL integration suite verifying Auth, Refresh Rotation/Reuse, OTP Limits, LWW Sync, Cursor Pull, Tombstones, Two-Device Conflicts & Account Purge.
  */
 import { bytesToUuid, ErrorCode, uuidToBytes, uuidv7 } from '@nutritrack/shared';
-import { GenericContainer, type StartedTestContainer } from 'testcontainers';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createMysqlClient, type MysqlClientHandle } from './db/client.js';
-import { migrateToLatest } from './db/migrator.js';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import type { MysqlClientHandle } from './db/client.js';
+import { cleanTestTables, initTestMysqlDatabase } from './db/config.js';
 import { MysqlAccountRepository } from './repositories/mysql-account-repository.js';
 import { MysqlAuthRepository } from './repositories/mysql-auth-repository.js';
 import { MysqlSyncRepository } from './repositories/mysql-sync-repository.js';
 import { buildServer } from './server.js';
 
 describe('API + MySQL 8.4 Integration Suite', () => {
-  let container: StartedTestContainer | null = null;
-  let client: MysqlClientHandle | null = null;
+  let client: MysqlClientHandle;
 
   beforeAll(async () => {
-    const externalUrl = process.env.DATABASE_URL;
-    if (!externalUrl) {
-      container = await new GenericContainer('mysql:8.4')
-        .withEnvironment({
-          MYSQL_ROOT_PASSWORD: 'root',
-          MYSQL_DATABASE: 'nutritrack',
-        })
-        .withExposedPorts(3306)
-        .start();
-    }
+    client = await initTestMysqlDatabase();
+  }, 60_000);
 
-    const url =
-      externalUrl ??
-      `mysql://root:root@${container!.getHost()}:${container!.getMappedPort(3306)}/nutritrack`;
-    client = createMysqlClient(url);
-    await migrateToLatest(client.db);
-  }, 120_000);
+  beforeEach(async () => {
+    await cleanTestTables(client.db);
+  });
 
   afterAll(async () => {
     await client?.destroy();
-    await container?.stop();
   });
 
   function createApp(onOtp?: (payload: { email: string; purpose: string; code: string }) => void) {

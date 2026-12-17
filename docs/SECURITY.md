@@ -12,7 +12,7 @@
 - **Authentication:** `argon2id` password hashing; 15-minute access JWT (`jose` HS256/EdDSA); 30-day rotating opaque refresh tokens stored as `SHA-256` hashes with `family_id` reuse detection (replay revokes entire token family).
 - **Email OTP:** 6-digit CSPRNG OTP stored hashed (`SHA-256`), 10-minute expiry, max 5 attempts before lock/invalidation.
 - **Transport & Headers:** `@fastify/helmet`, strict `@fastify/cors` allowlist, `@fastify/rate-limit` per IP (100 req/min general; 5 req/min auth/OTP) and per account key.
-- **Input & SQL Safety:** Strict Zod validation on every request body/query/param; 100% parameterized Kysely SQL queries.
+- **Input, Config & SQL Safety:** Strict Zod validation on every request body/query/param; 100% parameterized Kysely SQL queries; plain MySQL 8.4 connection settings sourced exclusively from environment variables or gitignored `apps/api/.env` (`ADR-007`), with isolated `TEST_DATABASE_URL` guards preventing accidental test writes to primary DBs.
 - **Logging & Audit:** Redact `authorization`, `password`, `otp`, `refreshToken`, `apiKey` in Fastify logger. Write auth events (`signup`, `login`, `login_failed`, `refresh_reuse`, `password_reset`, `account_deleted`) to `audit_log`.
 
 ## 3. Privacy, Gemini Disclosure & DPDP Erasure
@@ -21,4 +21,4 @@
 - **Consent & Erasure:**
   - `GET /v1/account/export` exports all user data in JSON.
   - `DELETE /v1/account` deletes the user row (cascading all domain rows, foods owned by user, refresh tokens, devices) and clears local SQLite + Keystore on confirmation (`7.14`).
-- **CI Auditing:** `pnpm audit --audit-level=high` runs in GitHub Actions.
+- **CI Auditing:** `pnpm audit --audit-level=moderate` runs in GitHub Actions.

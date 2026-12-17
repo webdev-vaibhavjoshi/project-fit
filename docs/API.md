@@ -1,6 +1,6 @@
 # Backend REST API (OpenAPI 3.1)
 
-Base path: `/v1` (except `/health`). All errors return `{ "error": { "code": string, "message": string, "details"?: object, "requestId": string } }`.
+Base path: `/v1` (except `/health`). Connects to a plain MySQL 8.4 instance configured exclusively via environment variables (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, or `DATABASE_URL`). All errors return `{ "error": { "code": string, "message": string, "details"?: object, "requestId": string } }`.
 
 ```yaml
 openapi: 3.1.0

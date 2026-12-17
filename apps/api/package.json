@@ -28,7 +28,6 @@
   },
   "devDependencies": {
     "@types/node": "22.19.1",
-    "testcontainers": "12.2.3",
     "tsx": "4.20.6"
   }
 }

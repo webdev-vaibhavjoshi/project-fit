@@ -1,27 +1,22 @@
-PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 18:00 IST
-PHASE: 9 - Verification Pass Complete (7/7 Items Verified & Committed)
-CURRENT TASK: None (All 7 verification pass items completed cleanly)
+PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 18:04 IST
+PHASE: 9 - Plain MySQL Env Migration Complete
+CURRENT TASK: None (All Docker/Testcontainers files & dependencies removed; plain MySQL env config verified)
 LAST COMPLETED:
-- VP-7 Explained & resolved both moderate minimatch advisories (GHSA-g3hv-75wg-m249 & GHSA-c859-jr93-m5j4 via write-excel-file > archiver-node) using pnpm-workspace.yaml override minimatch=11.0.13 -> 0 known vulnerabilities
-- VP-6 Added docs/SIGNING.md (keytool setup, env vars, Play Data Safety / Privacy / Target API 35 / Content Rating) & env-var release signingConfig in app/build.gradle
-- VP-5 Added explicit ProGuard/R8 keep rules for all 12 plugins & R8 smoke checklist in docs/RELEASE_CHECKLIST.md (verified app-release.aab 11M)
-- VP-4 Verified all 6 Playwright E2E flows in Chromium (6.7s) & fixed Web SQLite/offline-first runtime bugs
-- VP-3 Audited docs/SCREEN_MAP.md against all 73 screen-designs folders & added screen-map.test.ts guard (31/31 mobile tests pass)
+- DB-ENV Removed docker-compose.yml and testcontainers; added apps/api/src/db/config.ts (DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME or DATABASE_URL + isolated TEST_DATABASE_URL guard & table truncation), updated CI, GUIDE.md, README.md, docs/*, and added ADR-007
+- VP-7 Resolved both moderate minimatch advisories via pnpm-workspace.yaml override minimatch=11.0.13 (0 known vulnerabilities)
+- VP-6 Added docs/SIGNING.md & env-var release signingConfig in app/build.gradle
+- VP-5 Added explicit ProGuard/R8 keep rules for all 12 plugins & R8 smoke checklist
+- VP-4 Verified all 6 Playwright E2E flows in Chromium (3/3 pass)
 NEXT (ordered):
-1. Configure Play Store upload keystore env vars & run physical R8 smoke checklist before store submission.
+1. Configure local/production MySQL 8.4 in apps/api/.env & upload keystore env vars when ready for Play Store release.
 DECISIONS:
-- Pinned sql.js@1.11.0 and minimatch@11.0.13 in pnpm-workspace.yaml overrides (WASM ABI parity + 0 audit vulnerabilities).
+- ADR-007: No Docker; plain MySQL 8.4 via environment variables (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, or `DATABASE_URL`). Integration tests strictly require `TEST_DATABASE_URL` and fail loudly if pointing at main DB.
 BLOCKERS: None
 FILES IN PROGRESS: None
-VERIFIED COMMANDS: pnpm check, pnpm build, pnpm audit --audit-level=moderate, test:int (4/4 pass), playwright test (3/3 pass), ./gradlew bundleRelease
-RESUME INSTRUCTIONS: Verification pass complete. Ready for release signing & Play Store submission.
+VERIFIED COMMANDS: pnpm install, pnpm check, pnpm build, TEST_DATABASE_URL=... pnpm --filter @nutritrack/api test:int (2 files / 4 tests pass)
+RESUME INSTRUCTIONS: Clean repository state ready for local MySQL / CI / Play release.
 PROGRESS:
 [x] Phase 0..9 Build Complete
-[x] VP-1 MySQL CI Service & Integration Runner Fix
-[x] VP-2 API Integration Tests (Auth, Sync, Conflicts, Purge)
-[x] VP-3 SCREEN_MAP Completeness Audit & Guard Test
-[x] VP-4 Playwright End-to-End Critical User Flows
-[x] VP-5 R8 Release Smoke Checklist & ProGuard Keep Rules
-[x] VP-6 docs/SIGNING.md & Play Store Readiness
-[x] VP-7 Audit Advisories Investigation & Resolution
+[x] Verification Pass (VP-1..VP-7) Complete
+[x] Plain MySQL Environment Configuration (ADR-007) Complete
 SCREENS DONE: 73/73

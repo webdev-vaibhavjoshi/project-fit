@@ -25,7 +25,7 @@
 - [x] `pnpm --filter @nutritrack/mobile exec playwright test` (2/2 Chromium E2E tests at `390px`) — **PASS**.
 - [x] `pnpm audit --audit-level=moderate` — **PASS (`No known vulnerabilities found`)**.
 - [x] Android Capacitor sync + Gradle `./gradlew assembleDebug bundleRelease` — **PASS** (`app-debug.apk` 23M, `app-release.aab` 11M built with `compileSdkVersion 35`, `minSdkVersion 24`).
-- [ ] Play Store Release Signing & Docker MySQL Integration Suite: Set release keystore env vars for production Play signing and run `pnpm --filter @nutritrack/api test:int` in Docker/CI (local workstation lacks `docker`).
+- [ ] Play Store Release Signing & Plain MySQL Integration Suite: Set release keystore env vars for production Play signing and run `TEST_DATABASE_URL=... pnpm --filter @nutritrack/api test:int` against a dedicated MySQL 8.4 test database.
 
 ## 5. R8 / ProGuard Release Smoke-Test Checklist (Physical Device / Emulator)
 

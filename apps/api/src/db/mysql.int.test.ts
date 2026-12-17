@@ -1,35 +1,27 @@
 /**
- * @file MySQL 8.4 migration integration test (uses DATABASE_URL service container or Testcontainers fallback).
+ * @file Plain MySQL 8.4 migration integration test using isolated TEST_DATABASE_URL.
  */
-import { GenericContainer } from 'testcontainers';
-import { describe, expect, it } from 'vitest';
-import { createMysqlClient } from './client.js';
-import { migrateToLatest } from './migrator.js';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import type { MysqlClientHandle } from './client.js';
+import { cleanTestTables, initTestMysqlDatabase } from './config.js';
 
 describe('MySQL 8.4 integration', () => {
-  it('applies full schema migrations cleanly', async () => {
-    const externalUrl = process.env.DATABASE_URL;
-    const container = externalUrl
-      ? null
-      : await new GenericContainer('mysql:8.4')
-          .withEnvironment({
-            MYSQL_ROOT_PASSWORD: 'root',
-            MYSQL_DATABASE: 'nutritrack',
-          })
-          .withExposedPorts(3306)
-          .start();
+  let client: MysqlClientHandle;
 
-    try {
-      const url =
-        externalUrl ??
-        `mysql://root:root@${container!.getHost()}:${container!.getMappedPort(3306)}/nutritrack`;
-      const client = createMysqlClient(url);
-      await migrateToLatest(client.db);
-      const users = await client.db.selectFrom('users').selectAll().execute();
-      expect(Array.isArray(users)).toBe(true);
-      await client.destroy();
-    } finally {
-      await container?.stop();
-    }
-  }, 120_000);
+  beforeAll(async () => {
+    client = await initTestMysqlDatabase();
+  }, 60_000);
+
+  beforeEach(async () => {
+    await cleanTestTables(client.db);
+  });
+
+  afterAll(async () => {
+    await client?.destroy();
+  });
+
+  it('creates isolated test database and applies full schema migrations cleanly', async () => {
+    const users = await client.db.selectFrom('users').selectAll().execute();
+    expect(users).toEqual([]);
+  });
 });

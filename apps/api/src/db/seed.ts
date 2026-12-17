@@ -3,10 +3,9 @@
  */
 import { normalizeFoodKey, uuidToBytes, uuidv7 } from '@nutritrack/shared';
 import { createMysqlClient } from './client.js';
+import { requireDatabaseUrl } from './config.js';
 
-const url =
-  process.env['DATABASE_URL'] ??
-  'mysql://nutritrack:nutritrack_dev_password@127.0.0.1:3306/nutritrack';
+const url = requireDatabaseUrl();
 
 const SYSTEM_SEED_FOODS = [
   {

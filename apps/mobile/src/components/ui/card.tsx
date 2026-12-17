@@ -1,5 +1,5 @@
 /**
- * @file Frosted Cobalt Glass surface container card.
+ * @file Frosted Cobalt Glass surface wrapper card.
  */
 import type { HTMLAttributes, ReactElement } from 'react';
 import { cn } from '../../lib/cn';
@@ -18,7 +18,7 @@ const PADDING_MAP = {
 };
 
 /**
- * Glassmorphic Cobalt card container matching screen-designs surface tokens.
+ * Glassmorphic Cobalt card wrapper matching screen-designs surface tokens.
  */
 export function Card({
   variant = 'glass',

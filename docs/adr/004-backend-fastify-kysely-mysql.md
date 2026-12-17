@@ -1,6 +1,6 @@
 # ADR-004: Backend API Stack — Fastify 5, Kysely, Zod 4 & MySQL 8.4
 
-- **Status:** Accepted
+- **Status:** Accepted (updated by ADR-007)
 - **Date:** 2026-12-17
 
 ## Context
@@ -11,7 +11,7 @@ Sync, authentication, email OTP verification, and multi-device backups require a
 
 - **Runtime & Server:** `Node 22 LTS` + `fastify@5.12.10` with `fastify-type-provider-zod@7.0.0` and `zod@4.6.7`.
 - **Query Builder & Migrations:** `kysely@0.29.10` + `mysql2@3.27.0` targeting **MySQL 8.4** (`utf8mb4`, `InnoDB`, `BINARY(16)` UUIDv7 PKs, `DATETIME(3)` UTC timestamps).
-- **Testing:** `vitest@5.1.2` + `testcontainers@12.2.3` (`@testcontainers/mysql`) in CI and Docker environments. Local `docker-compose.yml` provides `mysql:8.4`.
+- **Configuration & Testing:** Plain MySQL 8.4 configured strictly via environment variables (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, or `DATABASE_URL`), with `vitest@5.1.2` integration suites targeting an isolated `TEST_DATABASE_URL` (see `docs/adr/007-plain-mysql-no-docker.md`).
 
 ## Alternatives Considered
 
@@ -21,4 +21,4 @@ Sync, authentication, email OTP verification, and multi-device backups require a
 ## Consequences
 
 - End-to-end type safety from Zod request/response schemas to parameterized Kysely SQL queries.
-- Integration tests require Docker (`testcontainers`) or a configured MySQL 8.4 test DSN (`TEST_MYSQL_URL`) when Docker is unavailable locally.
+- Plain MySQL 8.4 connection settings come strictly from environment variables across development and CI (`ADR-007`).
