@@ -76,16 +76,27 @@ export function createOtpDispatcher(
       : 'Verify your NutriTrack AI Email';
     const actionText = isReset ? 'reset your password' : 'verify your email address';
 
-    await transporter.sendMail({
-      from: smtp.from,
-      to: email,
-      subject,
-      text: `Your NutriTrack AI verification code is ${code}. Use it to ${actionText}. It expires in 10 minutes.`,
-      html: `<div style="font-family:system-ui,sans-serif;max-width:460px;margin:0 auto;padding:20px">
-        <h2 style="margin:0 0 8px">NutriTrack AI</h2>
-        <p style="color:#475569;margin:0 0 16px">Use this 6-digit code to ${actionText} (expires in 10 minutes):</p>
-        <div style="font-size:28px;font-weight:700;letter-spacing:6px;padding:14px 18px;border-radius:12px;background:#eef3ff;color:#11131a;text-align:center">${code}</div>
-      </div>`,
-    });
+    try {
+      await transporter.sendMail({
+        from: smtp.from,
+        to: email,
+        subject,
+        text: `Your NutriTrack AI verification code is ${code}. Use it to ${actionText}. It expires in 10 minutes.`,
+        html: `<div style="font-family:system-ui,sans-serif;max-width:460px;margin:0 auto;padding:20px">
+          <h2 style="margin:0 0 8px">NutriTrack AI</h2>
+          <p style="color:#475569;margin:0 0 16px">Use this 6-digit code to ${actionText} (expires in 10 minutes):</p>
+          <div style="font-size:28px;font-weight:700;letter-spacing:6px;padding:14px 18px;border-radius:12px;background:#eef3ff;color:#11131a;text-align:center">${code}</div>
+        </div>`,
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error(`[SMTP OTP ERROR] Failed sending ${purpose} email to ${email}: ${msg}`);
+      throw new AppError({
+        code: ErrorCode.INTERNAL_ERROR,
+        message: 'Could not send verification email. Check SMTP settings and authorized IP.',
+        httpStatus: 500,
+        cause: err,
+      });
+    }
   };
 }
