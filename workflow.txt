@@ -1,32 +1,29 @@
-PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 17:36 IST
-PHASE: 9 - Hardening Complete (All Phases 0-9 Complete)
-CURRENT TASK: None (All phases finished cleanly; ready for release signing & MySQL Docker CI)
+PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 17:38 IST
+PHASE: 9 - Verification Pass (Item 1/7 Complete)
+CURRENT TASK: VP-1 MySQL CI service container + *.int.test.ts verified and passing
 LAST COMPLETED:
-- P9-T1 Hardened bundle splitting (write-excel-file + vendor/route chunks <500kB), security audit (0 high vulns), Playwright e2e, GUIDE.md & Android APK/AAB builds + docs/RELEASE_CHECKLIST.md
-- P8-T1 Built Settings (7.1-7.17 incl 3-tab Excel export, JSON backup/restore merge/replace, privacy Keystore/Biometric, GDPR purge), System States (8.1-8.9) & Dark theme (73/73)
-- P7-T1 Built Smart Food Resolver (NutritionEngine: local DB > Gemini -> Atwater check), Unified LogSheet (5.1-5.11), MealDetail & Food Library (6.1-6.3) (50/73 screens)
-- P6-T1 Built Today (4.1), TargetRangePopover (5.12), Meals (4.2), Body Weight/Water/Steps (4.3-4.5), Insights (4.6), Calendar (4.7), DayDetail (4.8), Streak (4.9) (35/73 screens)
-- P5-T1 Built Auth screens (1.1-2.8, 7.12-7.13) & Onboarding screens (3.1-3.13) with React Hook Form, Zod, Mifflin-St Jeor & local SQLite persistence (25/73 screens)
+- VP-1 Added mysql:8.4 service container in .github/workflows/ci.yml, fixed vitest test:int CLI filter, ran mysql.int.test.ts cleanly (1/1 pass)
+- P9-T1 Hardened bundle splitting, security audit, Playwright e2e, GUIDE.md & Android APK/AAB builds + docs/RELEASE_CHECKLIST.md
+- P8-T1 Built Settings, System States & Dark theme (73/73)
 NEXT (ordered):
-1. Configure Play Store upload keystore env vars for signed release APK/AAB & run `pnpm --filter @nutritrack/api test:int` in Docker/CI.
+1. VP-2 Add MySQL integration tests for auth/OTP/refresh rotation/reuse/sync idempotency/cursor/tombstones/conflict/delete purge
+2. VP-3 Audit docs/SCREEN_MAP.md vs screens-designs (73 IDs) and add unmapped-ID guard test
+3. VP-4 Expand Playwright E2E flows (onboarding, DB-first meal logging, offline->sync, backup/restore, logout, delete account)
+4. VP-5 Add R8 release smoke-test checklist + ProGuard keep rules review
+5. VP-6 Add docs/SIGNING.md + Play Store readiness checklist
 DECISIONS:
-- Replaced xlsx@0.18.5 with write-excel-file@4.1.17 (0 high audit findings + 73.75 kB lazy chunk).
-- Split Vite vendor & lazy route chunks via rolldownOptions.manualChunks + React.lazy (entry index bundle 92.63 kB / 22.38 kB gzip).
-- Capacitor 8.7.1 + @capacitor-community/sqlite 8.1.1 + secure-storage 7.1.6 for Node 22 LTS compatibility; ADR-003.
-- Android Gradle configured with flatDir for background-runner android-js-engine AAR, androidx.core pinned to 1.15.0 for SDK 35, and JSR-305 R8 keep rules.
-BLOCKERS: docker not found locally (MariaDB 13.1.2 present; docker-compose.yml targets MySQL 8.4; integration tests run on CI/Docker)
+- Local MariaDB (/tmp/mysql.sock, database `test`) runs real MySQL SQL integration suite via DATABASE_URL; GitHub Actions uses mysql:8.4 service container.
+BLOCKERS: None
 FILES IN PROGRESS: None
-VERIFIED COMMANDS: pnpm check, pnpm build, pnpm --filter @nutritrack/mobile exec playwright test (2 passed), pnpm audit --audit-level=high, ./gradlew assembleDebug bundleRelease
-RESUME INSTRUCTIONS: Project complete (Phases 0-9). Deploy API with MySQL 8.4 and sign Android release bundle for distribution.
+VERIFIED COMMANDS: DATABASE_URL=... pnpm --filter @nutritrack/api test:int (1/1 pass), pnpm check
+RESUME INSTRUCTIONS: Proceed to VP-2 MySQL API integration tests.
 PROGRESS:
-[x] Phase 0: Research, ADRs, Docs & GUIDE.md
-[x] Phase 1: Monorepo, Tooling, CI, Tokens, UI Kit, Kitchen Sink, Design Guard
-[x] Phase 2: Local SQLite (SQLCipher), Migrations, Repos, IndexedDB Migration
-[x] Phase 3: Backend Fastify + MySQL 8.4 + Auth + Sync + Tests
-[x] Phase 4: On-Device Sync Engine + Status UI + Conflict Tests
-[x] Phase 5: Auth + Onboarding Screens (1.1-3.13, 7.12-7.13)
-[x] Phase 6: Core Tabs, Calendar, Day Detail, Insights, Streak (4.1-4.9, 5.12)
-[x] Phase 7: Log Sheets, Smart Food Resolver, Food Library (5.1-6.3)
-[x] Phase 8: Settings, Data/Backup, Privacy, System States, Dark Theme (7.1-8.9)
-[x] Phase 9: Hardening, Security/A11y/Perf Audit, E2E, Android Release Build
+[x] Phase 0..9 Build Complete
+[x] VP-1 MySQL CI Service & Integration Runner Fix
+[ ] VP-2 API Integration Tests (Auth, Sync, Conflicts, Purge)
+[ ] VP-3 SCREEN_MAP Completeness Audit & Guard Test
+[ ] VP-4 Playwright End-to-End Critical User Flows
+[ ] VP-5 R8 Release Smoke Checklist & ProGuard Keep Rules
+[ ] VP-6 docs/SIGNING.md & Play Store Readiness
+[ ] VP-7 Audit Advisories Investigation & Resolution
 SCREENS DONE: 73/73
