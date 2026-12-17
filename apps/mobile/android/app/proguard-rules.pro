@@ -23,3 +23,30 @@
 # JSR-305 compile-time annotations referenced by Tink / crypto dependencies
 -dontwarn javax.annotation.Nullable
 -dontwarn javax.annotation.concurrent.GuardedBy
+
+# Capacitor Core & Plugin annotations (reflective bridge invocation)
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keep @com.getcapacitor.annotation.CapacitorPlugin class * { *; }
+-keepclassmembers class * {
+    @com.getcapacitor.PluginMethod <methods>;
+}
+
+# SQLCipher + @capacitor-community/sqlite JNI classes
+-keep class com.getcapacitor.community.database.sqlite.** { *; }
+-keep class net.zetetic.** { *; }
+-keepclassmembers class * {
+    native <methods>;
+}
+
+# Secure Storage + Biometric + Android Keystore helpers
+-keep class com.aparajita.capacitor.securestorage.** { *; }
+-keep class ee.forgr.biometric.** { *; }
+-keep class androidx.security.crypto.** { *; }
+-keep class com.google.crypto.tink.integration.android.** { *; }
+-dontwarn com.google.api.client.http.**
+-dontwarn org.joda.time.**
+
+# Local Notifications & Background Runner JS engine JNI
+-keep class com.capacitorjs.plugins.localnotifications.** { *; }
+-keep class io.ionic.backgroundrunner.** { *; }
+-keep class io.ionic.libs.ionandroidjsengine.** { *; }

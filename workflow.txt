@@ -1,29 +1,28 @@
-PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 17:48 IST
-PHASE: 9 - Verification Pass (Item 4/7 Complete)
-CURRENT TASK: VP-4 Expanded Playwright E2E flows (onboarding, DB-first food lookup, offline->sync, backup/restore, logout, delete account) passing cleanly
+PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 17:55 IST
+PHASE: 9 - Verification Pass (Item 5/7 Complete)
+CURRENT TASK: VP-5 R8 ProGuard keep rules & release smoke-test checklist verified
 LAST COMPLETED:
-- VP-4 Verified all 6 Playwright E2E flows in Chromium (6.7s) & fixed real Web/PWA bugs caught by E2E (jeep-sqlite sql.js@1.11.0 WASM, isDBOpen, QueryClient networkMode=always, SyncEngine offline/foreground hooks, offline logout)
+- VP-5 Added explicit ProGuard/R8 keep rules for SQLCipher, SecureStorage, Biometric, Tink, LocalNotifications, and BackgroundRunner; verified bundleRelease build & added R8 smoke checklist in docs/RELEASE_CHECKLIST.md
+- VP-4 Verified all 6 Playwright E2E flows in Chromium (6.7s) & fixed real Web/PWA bugs caught by E2E
 - VP-3 Audited docs/SCREEN_MAP.md against all 73 screen-designs folders & added screen-map.test.ts guard (31/31 mobile tests pass)
 - VP-2 Added apps/api/src/v1.int.test.ts covering OTP lockout, login + refresh reuse, push idempotency, cursor pull, tombstones, two-device conflict & purge (4/4 tests pass)
 - VP-1 Added mysql:8.4 service container in .github/workflows/ci.yml & fixed vitest test:int runner (1/1 pass)
 NEXT (ordered):
-1. VP-5 Add R8 release smoke-test checklist + ProGuard keep rules review
-2. VP-6 Add docs/SIGNING.md + Play Store readiness checklist
-3. VP-7 Explain and fix the 2 moderate npm audit advisories
+1. VP-6 Add docs/SIGNING.md + Play Store readiness checklist
+2. VP-7 Explain and fix the 2 moderate npm audit advisories
 DECISIONS:
-- Pinned sql.js@1.11.0 via pnpm-workspace.yaml overrides + copied sql-wasm.wasm to apps/mobile/public/assets/ for jeep-sqlite@2.8.0 ABI parity.
-- Set QueryClient networkMode: 'always' for queries & mutations so local SQLite operations never pause offline.
+- ProGuard keep rules in proguard-rules.pro explicitly preserve @CapacitorPlugin/@PluginMethod annotations, SQLCipher (net.zetetic.**), SecureStorage + Tink, LocalNotifications, and BackgroundRunner JS engine JNI methods.
 BLOCKERS: None
 FILES IN PROGRESS: None
-VERIFIED COMMANDS: pnpm check, pnpm build, pnpm --filter @nutritrack/mobile exec playwright test (3/3 pass in 6.7s)
-RESUME INSTRUCTIONS: Proceed to VP-5 R8 smoke-test checklist and ProGuard keep rules review.
+VERIFIED COMMANDS: ./gradlew bundleRelease (11M app-release.aab), pnpm check, playwright test (3/3 pass)
+RESUME INSTRUCTIONS: Proceed to VP-6 docs/SIGNING.md and Play Store readiness.
 PROGRESS:
 [x] Phase 0..9 Build Complete
 [x] VP-1 MySQL CI Service & Integration Runner Fix
 [x] VP-2 API Integration Tests (Auth, Sync, Conflicts, Purge)
 [x] VP-3 SCREEN_MAP Completeness Audit & Guard Test
 [x] VP-4 Playwright End-to-End Critical User Flows
-[ ] VP-5 R8 Release Smoke Checklist & ProGuard Keep Rules
+[x] VP-5 R8 Release Smoke Checklist & ProGuard Keep Rules
 [ ] VP-6 docs/SIGNING.md & Play Store Readiness
 [ ] VP-7 Audit Advisories Investigation & Resolution
 SCREENS DONE: 73/73

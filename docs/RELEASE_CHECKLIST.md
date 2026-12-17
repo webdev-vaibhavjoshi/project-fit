@@ -26,3 +26,12 @@
 - [x] `pnpm audit --audit-level=high` — **PASS (0 high/critical findings)**.
 - [x] Android Capacitor sync + Gradle `./gradlew assembleDebug bundleRelease` — **PASS** (`app-debug.apk` 23M, `app-release.aab` 11M built with `compileSdkVersion 35`, `minSdkVersion 24`).
 - [ ] Play Store Release Signing & Docker MySQL Integration Suite: Set release keystore env vars for production Play signing and run `pnpm --filter @nutritrack/api test:int` in Docker/CI (local workstation lacks `docker`).
+
+## 5. R8 / ProGuard Release Smoke-Test Checklist (Physical Device / Emulator)
+
+Install a signed R8 release APK (`bundletool build-apks --bundle=app-release.aab ... --mode=universal`) and verify every native JNI/reflection path survives minification (`apps/mobile/android/app/proguard-rules.pro`):
+
+- [ ] **SQLCipher Open / Read / Write:** Launch cold release build -> complete `Start locally` / onboarding -> log a meal + water + weight entry -> force-stop & reopen app -> verify `Today` rollup + history persist and inspect `adb logcat` for zero `UnsatisfiedLinkError` / `net.zetetic` / SQLCipher passphrase errors.
+- [ ] **Secure Storage Read / Write:** In `Settings -> Smart Log`, save a Gemini API key -> tap `Test connection` -> enable & disable Biometric App Lock in `Settings -> Privacy & security` -> force-stop & reopen -> verify Keystore reads key cleanly without stripping `com.aparajita.capacitor.securestorage.*` or Google Tink classes.
+- [ ] **Local Notifications:** In `Settings -> Reminders`, grant Android 13+ notification permission and schedule a daily meal reminder -> verify notification fires at scheduled time and opening it launches `MainActivity` without `ClassNotFoundException` on `com.capacitorjs.plugins.localnotifications.*`.
+- [ ] **Background Sync Runner:** Sign in -> enable Airplane mode -> log water/weight (`outbox` queued) -> disable Airplane mode and background app for WorkManager interval (or foreground trigger) -> verify `@capacitor/background-runner` (`io.ionic.backgroundrunner.*`, `libandroid_js_engine.so`) flushes `/v1/sync/push` cleanly.
