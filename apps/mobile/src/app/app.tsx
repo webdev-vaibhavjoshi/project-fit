@@ -23,6 +23,7 @@ import {
   SplashScreen,
   VerifyEmailScreen,
   WelcomeScreen,
+  bootstrapAppState,
 } from '../features/auth';
 import { BodyStepsScreen, BodyWaterScreen, BodyWeightScreen } from '../features/body';
 import { CreateCustomFoodScreen, FoodDetailScreen, FoodLibraryScreen } from '../features/foods';
@@ -149,8 +150,12 @@ export function App(): ReactElement {
       new QueryClient({
         defaultOptions: {
           queries: {
+            networkMode: 'always',
             retry: 1,
             staleTime: 30_000,
+          },
+          mutations: {
+            networkMode: 'always',
           },
         },
       }),
@@ -162,7 +167,7 @@ export function App(): ReactElement {
     let engine: SyncEngine | null = null;
     let cancelled = false;
 
-    void getDatabase().then((db) => {
+    void Promise.all([bootstrapAppState(), getDatabase()]).then(([, db]) => {
       if (cancelled) return;
       engine = new SyncEngine(db, new NutriTrackApiClient());
       engine.start();

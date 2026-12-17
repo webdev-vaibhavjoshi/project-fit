@@ -103,9 +103,24 @@ export class SyncEngine {
       const onOnline = (): void => {
         void this.syncNow();
       };
+      const onOffline = (): void => {
+        useSyncStore.getState().setStatus({ status: 'offline' });
+      };
+      const onVisibilityChange = (): void => {
+        if (document.visibilityState === 'visible') void this.syncNow();
+      };
       window.addEventListener('online', onOnline);
-      this.cleanupListeners.push(() => window.removeEventListener('online', onOnline));
+      window.addEventListener('offline', onOffline);
+      document.addEventListener('visibilitychange', onVisibilityChange);
+      this.cleanupListeners.push(() => {
+        window.removeEventListener('online', onOnline);
+        window.removeEventListener('offline', onOffline);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+      });
     }
+
+    // Trigger immediate foreground sync pass when opening the app.
+    void this.syncNow();
 
     if (Capacitor.isNativePlatform()) {
       void App.addListener('appStateChange', ({ isActive }) => {

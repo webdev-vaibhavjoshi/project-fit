@@ -3,7 +3,7 @@
  */
 import { LOCAL_ANON_USER_ID } from '@nutritrack/shared';
 import { NutriTrackApiClient, type AuthSessionResponse } from '../../../lib/api-client';
-import { clearAuthTokens, getOrCreateDeviceId, getSecret, setSecret } from '../../../lib/keystore';
+import { clearAuthTokens, getOrCreateDeviceId, getSecret } from '../../../lib/keystore';
 import { useSyncStore } from '../../../sync';
 
 export interface ActiveSessionState {
@@ -127,8 +127,10 @@ export async function confirmPasswordReset(payload: {
 export async function logoutAccount(): Promise<void> {
   try {
     await apiClient.logout();
+  } catch {
+    // Allow signing out cleanly even if the network or API is unreachable.
   } finally {
+    await clearAuthTokens();
     writeStoredMeta(null);
-    await setSecret('db_passphrase', (await getSecret('db_passphrase')) ?? '');
   }
 }

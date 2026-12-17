@@ -25,6 +25,14 @@ export class CapacitorSqliteExecutor implements SqliteExecutor {
     if (this.initialized) return;
     try {
       if (!this.isNative) {
+        const { defineCustomElements } = await import('jeep-sqlite/loader');
+        defineCustomElements(window);
+        if (!document.querySelector('jeep-sqlite')) {
+          const jeepEl = document.createElement('jeep-sqlite');
+          jeepEl.setAttribute('wasmPath', '/assets');
+          document.body.appendChild(jeepEl);
+        }
+        await customElements.whenDefined('jeep-sqlite');
         await CapacitorSQLite.initWebStore();
       } else {
         const stored = await CapacitorSQLite.isSecretStored();
@@ -34,22 +42,40 @@ export class CapacitorSqliteExecutor implements SqliteExecutor {
         }
       }
 
-      const { result: isOpen } = await CapacitorSQLite.isDBOpen({ database: this.database });
-      if (!isOpen) {
-        await CapacitorSQLite.createConnection({
+      let isOpen = false;
+      try {
+        const res = await CapacitorSQLite.isDBOpen({
           database: this.database,
-          version: 1,
-          encrypted: this.isNative,
-          mode: this.isNative ? 'secret' : 'no-encryption',
           readonly: false,
         });
+        isOpen = Boolean(res.result);
+      } catch {
+        // `isDBOpen` rejects on Web/native before `createConnection` has been called.
+        isOpen = false;
+      }
+
+      if (!isOpen) {
+        try {
+          await CapacitorSQLite.createConnection({
+            database: this.database,
+            version: 1,
+            encrypted: this.isNative,
+            mode: this.isNative ? 'secret' : 'no-encryption',
+            readonly: false,
+          });
+        } catch (connErr) {
+          const msg = connErr instanceof Error ? connErr.message : String(connErr);
+          if (!/already exists/i.test(msg)) {
+            throw connErr;
+          }
+        }
         await CapacitorSQLite.open({ database: this.database });
       }
       this.initialized = true;
     } catch (cause) {
       throw new AppError({
         code: ErrorCode.STORAGE_ERROR,
-        message: 'Failed to open encrypted SQLite database.',
+        message: `Failed to open encrypted SQLite database: ${cause instanceof Error ? cause.message : String(cause)}`,
         cause,
       });
     }
