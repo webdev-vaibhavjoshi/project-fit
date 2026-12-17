@@ -25,7 +25,9 @@ describe('API MySQL environment config', () => {
   });
 
   it('fails loudly if TEST_DATABASE_URL is missing or points at main database', () => {
-    expect(() => resolveSafeTestDatabaseUrl({})).toThrow(/TEST_DATABASE_URL must be set/);
+    expect(() => resolveSafeTestDatabaseUrl({})).toThrow(
+      /TEST_DATABASE_URL or TEST_DB_NAME must be set/,
+    );
 
     expect(() =>
       resolveSafeTestDatabaseUrl({
@@ -48,6 +50,17 @@ describe('API MySQL environment config', () => {
         TEST_DATABASE_URL: 'mysql://nutritrack:pass@127.0.0.1:3306/nutritrack',
       }),
     ).toThrow(/Refusing to run integration tests against default production database/);
+
+    expect(
+      resolveSafeTestDatabaseUrl({
+        DB_HOST: '127.0.0.1',
+        DB_PORT: '3306',
+        DB_USER: 'nutritrack',
+        DB_PASSWORD: 'pass',
+        DB_NAME: 'nutritrack',
+        TEST_DB_NAME: 'nutritrack_test',
+      }),
+    ).toMatchObject({ dbName: 'nutritrack_test' });
 
     expect(
       resolveSafeTestDatabaseUrl({

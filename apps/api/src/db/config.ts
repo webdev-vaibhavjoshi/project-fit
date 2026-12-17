@@ -30,6 +30,37 @@ export function loadApiEnv(): void {
   }
 }
 
+function buildMysqlUrl(parts: {
+  host?: string;
+  port?: string;
+  user?: string;
+  password?: string;
+  dbName?: string;
+  socketPath?: string;
+}): string | null {
+  const host = parts.host?.trim();
+  const port = parts.port?.trim() || '3306';
+  const user = parts.user?.trim();
+  const password = parts.password ?? '';
+  const dbName = parts.dbName?.trim();
+  const socketPath = parts.socketPath?.trim();
+
+  if (!user || !dbName || (!host && !socketPath)) {
+    return null;
+  }
+
+  const auth = password
+    ? `${encodeURIComponent(user)}:${encodeURIComponent(password)}`
+    : encodeURIComponent(user);
+  const url = new URL(
+    `mysql://${auth}@${host || 'localhost'}:${port}/${encodeURIComponent(dbName)}`,
+  );
+  if (socketPath) {
+    url.searchParams.set('socketPath', socketPath);
+  }
+  return url.toString();
+}
+
 /**
  * Build a `mysql://` DSN strictly from `DATABASE_URL` or `DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME`.
  */
@@ -39,20 +70,14 @@ export function resolveDatabaseUrl(env: NodeJS.ProcessEnv = process.env): string
   const direct = env['DATABASE_URL']?.trim();
   if (direct) return direct;
 
-  const host = env['DB_HOST']?.trim();
-  const port = env['DB_PORT']?.trim() || '3306';
-  const user = env['DB_USER']?.trim();
-  const password = env['DB_PASSWORD'] ?? '';
-  const dbName = env['DB_NAME']?.trim();
-
-  if (!host || !user || !dbName) {
-    return null;
-  }
-
-  const auth = password
-    ? `${encodeURIComponent(user)}:${encodeURIComponent(password)}`
-    : encodeURIComponent(user);
-  return `mysql://${auth}@${host}:${port}/${encodeURIComponent(dbName)}`;
+  return buildMysqlUrl({
+    host: env['DB_HOST'],
+    port: env['DB_PORT'],
+    user: env['DB_USER'],
+    password: env['DB_PASSWORD'],
+    dbName: env['DB_NAME'],
+    socketPath: env['DB_SOCKET'],
+  });
 }
 
 /**
@@ -69,7 +94,7 @@ export function requireDatabaseUrl(env: NodeJS.ProcessEnv = process.env): string
 }
 
 /**
- * Validate `TEST_DATABASE_URL`, failing loudly if unset or pointing at the main database.
+ * Validate `TEST_DATABASE_URL` (or `TEST_DB_NAME` + `DB_*`), failing loudly if unset or pointing at the main database.
  */
 export function resolveSafeTestDatabaseUrl(env: NodeJS.ProcessEnv = process.env): {
   testUrl: string;
@@ -78,10 +103,20 @@ export function resolveSafeTestDatabaseUrl(env: NodeJS.ProcessEnv = process.env)
 } {
   loadApiEnv();
 
-  const testUrl = env['TEST_DATABASE_URL']?.trim();
+  const testUrl =
+    env['TEST_DATABASE_URL']?.trim() ||
+    buildMysqlUrl({
+      host: env['TEST_DB_HOST'] ?? env['DB_HOST'],
+      port: env['TEST_DB_PORT'] ?? env['DB_PORT'],
+      user: env['TEST_DB_USER'] ?? env['DB_USER'],
+      password: env['TEST_DB_PASSWORD'] ?? env['DB_PASSWORD'],
+      dbName: env['TEST_DB_NAME'],
+      socketPath: env['TEST_DB_SOCKET'] ?? env['DB_SOCKET'],
+    });
+
   if (!testUrl) {
     throw new Error(
-      'TEST_DATABASE_URL must be set to run MySQL integration tests (for example: mysql://nutritrack:pass@127.0.0.1:3306/nutritrack_test).',
+      'TEST_DATABASE_URL or TEST_DB_NAME must be set to run MySQL integration tests (for example: TEST_DB_NAME=nutritrack_test).',
     );
   }
 
