@@ -17,7 +17,7 @@ import {
   Sparkles,
   User,
 } from 'lucide-react';
-import { useState, type ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { HeaderBar, MainTabDock, PageShell } from '../../../components/layout';
 import {
@@ -510,16 +510,38 @@ export function AppearanceScreen(): ReactElement {
 export function SmartLogSettingsScreen(): ReactElement {
   const navigate = useNavigate();
   const [apiKey, setApiKey] = useState('');
-  const [model, setModel] = useState('gemini-2.5-flash-lite');
+  const [hasStoredKey, setHasStoredKey] = useState(false);
+  const [model, setModel] = useState('gemini-2.5-flash');
   const [testing, setTesting] = useState(false);
 
-  const models = ['gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+  const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'];
+
+  useEffect(() => {
+    let active = true;
+    void Promise.all([getSecret('gemini_api_key'), getSecret('gemini_model')]).then(
+      ([storedKey, storedModel]) => {
+        if (!active) return;
+        setHasStoredKey(Boolean(storedKey?.trim()));
+        if (storedModel?.trim()) {
+          setModel(storedModel.trim());
+        }
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleLoadAndTest = async (): Promise<void> => {
     setTesting(true);
     try {
       const candidate = apiKey.trim() || (await getSecret('gemini_api_key')) || '';
       const ok = await testGeminiConnection(candidate, model);
+      if (ok && apiKey.trim()) {
+        await setSecret('gemini_api_key', apiKey.trim());
+        setHasStoredKey(true);
+      }
+      await setSecret('gemini_model', model);
       showToast(ok ? 'Gemini API connected!' : 'Invalid key or offline', {
         tone: ok ? 'success' : 'danger',
       });
@@ -536,13 +558,20 @@ export function SmartLogSettingsScreen(): ReactElement {
           <Input
             label="Google AI Studio API key (Keystore only)"
             type="password"
-            placeholder="AIza..."
+            placeholder={hasStoredKey ? 'Saved in Keystore (enter new to replace)' : 'AIza...'}
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
           />
           <div className="flex flex-wrap gap-2">
             {models.map((m) => (
-              <Chip key={m} selected={model === m} onClick={() => setModel(m)}>
+              <Chip
+                key={m}
+                selected={model === m}
+                onClick={async () => {
+                  setModel(m);
+                  await setSecret('gemini_model', m);
+                }}
+              >
                 {m}
               </Chip>
             ))}
@@ -550,15 +579,18 @@ export function SmartLogSettingsScreen(): ReactElement {
           <Button
             fullWidth
             onClick={async () => {
+              await setSecret('gemini_model', model);
               if (apiKey.trim()) {
                 await setSecret('gemini_api_key', apiKey.trim());
-                await setSecret('gemini_model', model);
-                showToast('Saved key to Keystore', { tone: 'success' });
+                setHasStoredKey(true);
                 setApiKey('');
+                showToast('Saved key & model to Keystore', { tone: 'success' });
+                return;
               }
+              showToast('Saved model preference', { tone: 'success' });
             }}
           >
-            Save key to Keystore
+            Save to Keystore
           </Button>
           <div className="grid grid-cols-2 gap-2">
             <Button variant="secondary" loading={testing} onClick={handleLoadAndTest}>
@@ -568,6 +600,7 @@ export function SmartLogSettingsScreen(): ReactElement {
               variant="ghost"
               onClick={async () => {
                 await removeSecret('gemini_api_key');
+                setHasStoredKey(false);
                 showToast('Key removed from Keystore', { tone: 'default' });
               }}
             >
@@ -579,7 +612,7 @@ export function SmartLogSettingsScreen(): ReactElement {
         <Banner
           tone="info"
           title="Free Gemini setup steps"
-          description="Visit aistudio.google.com -> Sign in with Google (no card needed) -> Get API key -> Paste above and select gemini-2.5-flash-lite."
+          description="Visit aistudio.google.com -> Sign in with Google (no card needed) -> Create API key -> Paste above and use gemini-2.5-flash."
         />
       </div>
     </PageShell>

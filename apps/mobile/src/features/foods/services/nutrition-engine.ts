@@ -62,7 +62,12 @@ export interface NutritionEngine {
   ): Promise<ResolvedMealItemDraft[]>;
 }
 
-const DEFAULT_MODEL = 'gemini-2.5-flash-lite';
+const DEFAULT_MODEL = 'gemini-2.5-flash';
+const MODEL_FALLBACK_ORDER = [
+  'gemini-2.5-flash',
+  'gemini-2.0-flash',
+  'gemini-2.5-flash-lite',
+] as const;
 
 /**
  * Parse natural-language meal descriptions into segments with quantity + food name.
@@ -327,7 +332,11 @@ export class GeminiNutritionEngine implements NutritionEngine {
       });
     }
 
-    const model = (await getSecret('gemini_model'))?.trim() || DEFAULT_MODEL;
+    const preferredModel = (await getSecret('gemini_model'))?.trim() || DEFAULT_MODEL;
+    const candidateModels = [
+      preferredModel,
+      ...MODEL_FALLBACK_ORDER.filter((m) => m !== preferredModel),
+    ];
     const parts: Array<Record<string, unknown>> = [{ text: prompt }];
     if (image) {
       parts.push({
@@ -335,29 +344,43 @@ export class GeminiNutritionEngine implements NutritionEngine {
       });
     }
 
-    let res: Response;
-    try {
-      res = await this.fetchFn(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts }],
-            generationConfig: {
-              temperature: 0,
-              responseMimeType: 'application/json',
-              responseSchema: GEMINI_RESPONSE_SCHEMA,
-            },
-          }),
-        },
-      );
-    } catch (cause) {
+    let res: Response | null = null;
+    for (const model of candidateModels) {
+      try {
+        res = await this.fetchFn(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts }],
+              generationConfig: {
+                temperature: 0,
+                responseMimeType: 'application/json',
+                responseSchema: GEMINI_RESPONSE_SCHEMA,
+              },
+            }),
+          },
+        );
+      } catch (cause) {
+        throw new AppError({
+          code: ErrorCode.OFFLINE,
+          message: 'Cannot reach Gemini while offline.',
+          retryable: true,
+          cause,
+        });
+      }
+
+      if (res.status !== 404) {
+        break;
+      }
+    }
+
+    if (!res) {
       throw new AppError({
-        code: ErrorCode.OFFLINE,
-        message: 'Cannot reach Gemini while offline.',
+        code: ErrorCode.AI_FAILED,
+        message: 'Gemini analysis failed.',
         retryable: true,
-        cause,
       });
     }
 

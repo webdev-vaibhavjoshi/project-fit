@@ -175,7 +175,7 @@ export async function exportJsonBackupFile(snapshot: NutriTrackBackupPayload): P
  */
 export async function testGeminiConnection(
   apiKey: string,
-  model = 'gemini-2.5-flash-lite',
+  model = 'gemini-2.5-flash',
 ): Promise<boolean> {
   if (!apiKey.trim()) return false;
   const res = await fetch(

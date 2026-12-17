@@ -141,4 +141,57 @@ describe('Smart Food Resolver (NutritionEngine)', () => {
     expect(items[0]?.qty).toBe(3);
     expect(items[0]?.resolutionSource).toBe('alias');
   });
+
+  it('automatically falls back to supported Gemini model on 404 model response', async () => {
+    db = new InMemoryNodeSqliteExecutor();
+    setDatabaseForTesting(db);
+    await runMigrations(db);
+
+    const fetchSpy = vi.fn<typeof fetch>(async (url) => {
+      if (String(url).includes('gemini-2.5-flash-lite')) {
+        return new Response(JSON.stringify({ error: { code: 404 } }), { status: 404 });
+      }
+      return new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify([
+                      {
+                        name: 'Boiled Egg',
+                        qty: 2,
+                        unit: 'egg',
+                        gramsPerUnit: 50,
+                        kcalPerUnit: 78,
+                        proteinPerUnit: 6.3,
+                        carbsPerUnit: 0.6,
+                        fatPerUnit: 5.3,
+                        confidence: 0.95,
+                      },
+                    ]),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        { status: 200 },
+      );
+    });
+
+    vi.spyOn(keystore, 'getSecret').mockImplementation(async (k) => {
+      if (k === 'gemini_api_key') return 'AIzaMockKeyForUnitTest';
+      if (k === 'gemini_model') return 'gemini-2.5-flash-lite';
+      if (k === 'device_id') return deviceId;
+      return null;
+    });
+
+    const engine = new GeminiNutritionEngine(fetchSpy);
+    const items = await engine.resolveTextMeal('2 boilded eggs', LOCAL_ANON_USER_ID);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(items[0]?.itemName).toBe('Boiled Egg');
+    expect(items[0]?.kcalPerUnit).toBe(78);
+  });
 });
