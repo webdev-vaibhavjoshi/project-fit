@@ -1,26 +1,25 @@
-PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 17:38 IST
-PHASE: 9 - Verification Pass (Item 1/7 Complete)
-CURRENT TASK: VP-1 MySQL CI service container + *.int.test.ts verified and passing
+PROJECT: NutriTrack AI (project-fit) | UPDATED: 2026-12-17 17:40 IST
+PHASE: 9 - Verification Pass (Item 2/7 Complete)
+CURRENT TASK: VP-2 MySQL API integration tests (Auth/OTP/Refresh Reuse/Sync LWW/Tombstones/Purge) passed
 LAST COMPLETED:
+- VP-2 Added apps/api/src/v1.int.test.ts covering OTP lockout, login + refresh reuse detection, push idempotency, cursor pull, tombstones, two-device conflict & account purge (4/4 tests passing against real SQL)
 - VP-1 Added mysql:8.4 service container in .github/workflows/ci.yml, fixed vitest test:int CLI filter, ran mysql.int.test.ts cleanly (1/1 pass)
-- P9-T1 Hardened bundle splitting, security audit, Playwright e2e, GUIDE.md & Android APK/AAB builds + docs/RELEASE_CHECKLIST.md
-- P8-T1 Built Settings, System States & Dark theme (73/73)
 NEXT (ordered):
-1. VP-2 Add MySQL integration tests for auth/OTP/refresh rotation/reuse/sync idempotency/cursor/tombstones/conflict/delete purge
-2. VP-3 Audit docs/SCREEN_MAP.md vs screens-designs (73 IDs) and add unmapped-ID guard test
-3. VP-4 Expand Playwright E2E flows (onboarding, DB-first meal logging, offline->sync, backup/restore, logout, delete account)
-4. VP-5 Add R8 release smoke-test checklist + ProGuard keep rules review
-5. VP-6 Add docs/SIGNING.md + Play Store readiness checklist
+1. VP-3 Audit docs/SCREEN_MAP.md vs screens-designs (73 IDs) and add unmapped-ID guard test
+2. VP-4 Expand Playwright E2E flows (onboarding, DB-first meal logging, offline->sync, backup/restore, logout, delete account)
+3. VP-5 Add R8 release smoke-test checklist + ProGuard keep rules review
+4. VP-6 Add docs/SIGNING.md + Play Store readiness checklist
+5. VP-7 Explain and fix the 2 moderate npm audit advisories
 DECISIONS:
 - Local MariaDB (/tmp/mysql.sock, database `test`) runs real MySQL SQL integration suite via DATABASE_URL; GitHub Actions uses mysql:8.4 service container.
 BLOCKERS: None
 FILES IN PROGRESS: None
-VERIFIED COMMANDS: DATABASE_URL=... pnpm --filter @nutritrack/api test:int (1/1 pass), pnpm check
-RESUME INSTRUCTIONS: Proceed to VP-2 MySQL API integration tests.
+VERIFIED COMMANDS: DATABASE_URL=... pnpm --filter @nutritrack/api test:int (2 files / 4 tests pass), pnpm check
+RESUME INSTRUCTIONS: Proceed to VP-3 SCREEN_MAP completeness audit & guard test.
 PROGRESS:
 [x] Phase 0..9 Build Complete
 [x] VP-1 MySQL CI Service & Integration Runner Fix
-[ ] VP-2 API Integration Tests (Auth, Sync, Conflicts, Purge)
+[x] VP-2 API Integration Tests (Auth, Sync, Conflicts, Purge)
 [ ] VP-3 SCREEN_MAP Completeness Audit & Guard Test
 [ ] VP-4 Playwright End-to-End Critical User Flows
 [ ] VP-5 R8 Release Smoke Checklist & ProGuard Keep Rules
